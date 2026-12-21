@@ -1,0 +1,473 @@
+{{- if .Values.agents.enabled }}
+{{- $ctx := dict "root" $ "name" "agent" }}
+{{- $a := .Values.agents }}
+{{- $name := include "wafvox.component" $ctx }}
+{{- $stateful := eq $a.workload.kind "StatefulSet" }}
+{{- $claim := eq $a.state.storage "pvc" }}
+{{- $controlUrl := include "wafvox.controlAgentUrl" $ }}
+apiVersion: apps/v1
+kind: {{ $a.workload.kind }}
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  {{- if not $a.autoscaling.enabled }}
+  replicas: {{ $a.replicas }}
+  {{- end }}
+  minReadySeconds: {{ $a.minReadySeconds }}
+  revisionHistoryLimit: {{ $a.revisionHistoryLimit }}
+  selector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+  {{- if $stateful }}
+  serviceName: {{ $name }}-peers
+  podManagementPolicy: Parallel
+  updateStrategy:
+    type: RollingUpdate
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  {{- if $claim }}
+  volumeClaimTemplates:
+    - metadata:
+        name: state
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        {{- with $a.state.storageClassName }}
+        storageClassName: {{ . }}
+        {{- end }}
+        resources:
+          requests:
+            storage: {{ $a.state.size }}
+  {{- end }}
+  {{- else }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: {{ $a.rollingUpdate.maxSurge }}
+      maxUnavailable: 0
+  {{- end }}
+  template:
+    metadata:
+      {{- include "wafvox.podMeta" (dict "ctx" $ctx "settings" $a) | nindent 6 }}
+    spec:
+      serviceAccountName: {{ $name }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: {{ $a.drain.terminationGracePeriodSeconds }}
+      securityContext:
+        {{- include "wafvox.podSecurity" (dict "uid" 65532 "gid" 65532) | nindent 8 }}
+      {{- include "wafvox.scheduling" (dict "root" $ "settings" $a) | nindent 6 }}
+      {{- if or $a.spread.zone.enabled $a.spread.node.enabled }}
+      topologySpreadConstraints:
+        {{- if $a.spread.zone.enabled }}
+        - maxSkew: {{ $a.spread.zone.maxSkew }}
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: {{ $a.spread.zone.whenUnsatisfiable }}
+          labelSelector:
+            matchLabels:
+              {{- include "wafvox.selector" $ctx | nindent 14 }}
+          {{- if not $stateful }}
+          matchLabelKeys:
+            - pod-template-hash
+          {{- end }}
+        {{- end }}
+        {{- if $a.spread.node.enabled }}
+        - maxSkew: {{ $a.spread.node.maxSkew }}
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: {{ $a.spread.node.whenUnsatisfiable }}
+          labelSelector:
+            matchLabels:
+              {{- include "wafvox.selector" $ctx | nindent 14 }}
+          {{- if not $stateful }}
+          matchLabelKeys:
+            - pod-template-hash
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      affinity:
+        podAntiAffinity:
+          {{- if eq $a.antiAffinity "hard" }}
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  {{- include "wafvox.selector" $ctx | nindent 18 }}
+          {{- else }}
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    {{- include "wafvox.selector" $ctx | nindent 20 }}
+            - weight: 50
+              podAffinityTerm:
+                topologyKey: topology.kubernetes.io/zone
+                labelSelector:
+                  matchLabels:
+                    {{- include "wafvox.selector" $ctx | nindent 20 }}
+          {{- end }}
+      containers:
+        - name: agent
+          image: {{ include "wafvox.image" $a.image }}
+          imagePullPolicy: {{ $a.image.pullPolicy }}
+          args:
+            - serve
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: AGENT_NAME
+              value: $(POD_NAME)
+            - name: PRODUCT_NAME
+              value: {{ .Values.productName | quote }}
+            - name: HEALTH_LISTEN
+              value: ":8081"
+            - name: AGENT_TENANT
+              value: {{ .Values.scope.tenant | quote }}
+            - name: AGENT_ENVIRONMENT
+              value: {{ .Values.scope.environment | quote }}
+            {{- with $a.policy.site }}
+            - name: AGENT_SITE
+              value: {{ . | quote }}
+            {{- end }}
+            {{- if eq $a.policy.source "control" }}
+            - name: AGENT_BOOTSTRAP
+              value: "off"
+            {{- end }}
+            - name: AGENT_ORIGIN_URL
+              value: {{ $a.origin.url | quote }}
+            {{- with $a.origin.serverName }}
+            - name: AGENT_ORIGIN_SERVER_NAME
+              value: {{ . | quote }}
+            {{- end }}
+            - name: AGENT_REDIS_ADDR
+              value: {{ include "wafvox.valkeyAddr" $ | quote }}
+            {{- if $controlUrl }}
+            - name: AGENT_CONTROL_URL
+              value: {{ $controlUrl | quote }}
+            {{- with $a.control.serverName }}
+            - name: AGENT_CONTROL_SERVER_NAME
+              value: {{ . | quote }}
+            {{- end }}
+            - name: AGENT_LINK_INTERVAL
+              value: {{ $a.control.linkInterval | quote }}
+            {{- end }}
+            {{- with $a.trustedProxies }}
+            - name: AGENT_TRUSTED_PROXIES
+              value: {{ join "," . | quote }}
+            {{- end }}
+            {{- with $a.decisionClients }}
+            - name: AGENT_API_DECIDERS
+              value: {{ join "," . | quote }}
+            {{- end }}
+            {{- with $a.managementClients }}
+            - name: AGENT_API_MANAGERS
+              value: {{ join "," . | quote }}
+            {{- end }}
+            {{- if not $a.sessions }}
+            - name: AGENT_SESSIONS
+              value: "off"
+            {{- end }}
+            - name: AGENT_UPLOADS
+              value: {{ ternary "on" "off" $a.uploads.enabled | quote }}
+            {{- if $a.uploads.enabled }}
+            - name: AGENT_IMAGE_TIMEOUT
+              value: {{ $a.uploads.imageTimeout | quote }}
+            - name: AGENT_IMAGE_MEMORY_MB
+              value: {{ $a.uploads.imageMemoryMb | quote }}
+            - name: AGENT_IMAGE_CPU_SECONDS
+              value: {{ $a.uploads.imageCpuSeconds | quote }}
+            - name: AGENT_IMAGE_PARALLEL
+              value: {{ $a.uploads.imageParallel | quote }}
+            - name: AGENT_QUARANTINE_JOBS
+              value: {{ $a.uploads.quarantineJobs | quote }}
+            - name: AGENT_QUARANTINE_MB
+              value: {{ $a.uploads.quarantineMb | quote }}
+            {{- end }}
+            - name: AGENT_AUTOMATION
+              value: {{ ternary "1" "0" $a.automation.enabled | quote }}
+            {{- with $a.automation.targets }}
+            - name: AGENT_ENFORCE_TARGETS
+              value: {{ join "," . | quote }}
+            {{- end }}
+            {{- with $a.automation.protectedIps }}
+            - name: AGENT_PROTECTED_IPS
+              value: {{ join "," . | quote }}
+            {{- end }}
+            - name: AGENT_STATE_WAIT
+              value: {{ $a.stateStore.wait | quote }}
+            {{- if $a.enrollment.existingSecret }}
+            - name: AGENT_ENROLL_CODE_FILE
+              value: /run/enroll/code
+            {{- end }}
+            {{- if $a.join.existingSecret }}
+            - name: AGENT_JOIN_TOKEN_FILE
+              value: /run/join/token
+            {{- end }}
+            {{- with $a.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          ports:
+            - name: https
+              containerPort: 8443
+              protocol: TCP
+            - name: proxy
+              containerPort: 8444
+              protocol: TCP
+            - name: decision
+              containerPort: 8445
+              protocol: TCP
+            - name: admin
+              containerPort: 9444
+              protocol: TCP
+            - name: health
+              containerPort: 8081
+              protocol: TCP
+          {{- include "wafvox.probes" (dict "probes" $a.probes "port" "health" "scheme" "HTTP" "startPath" "/healthz" "readyPath" "/readyz" "livePath" "/healthz") | nindent 10 }}
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: {{ $a.drain.preStopSeconds }}
+          resources:
+            {{- toYaml $a.resources | nindent 12 }}
+          securityContext:
+            {{- include "wafvox.containerSecurity" $ | nindent 12 }}
+          volumeMounts:
+            - name: secrets
+              mountPath: /run/secrets/waf
+              readOnly: true
+            - name: state
+              mountPath: /var/lib/waf-agent
+            - name: tmp
+              mountPath: /tmp
+            {{- if $a.enrollment.existingSecret }}
+            - name: enroll
+              mountPath: /run/enroll
+              readOnly: true
+            {{- end }}
+            {{- if $a.join.existingSecret }}
+            - name: join
+              mountPath: /run/join
+              readOnly: true
+            {{- end }}
+      volumes:
+        - name: secrets
+          projected:
+            defaultMode: 288
+            sources:
+              - secret:
+                  name: {{ include "wafvox.secretName" (dict "root" $ "value" $a.secrets.gateway "suffix" "agent-gateway") }}
+                  items:
+                    - key: tls.crt
+                      path: gateway/tls.crt
+                    - key: tls.key
+                      path: gateway/tls.key
+                    - key: ca.crt
+                      path: gateway/ca.crt
+              - secret:
+                  name: {{ include "wafvox.secretName" (dict "root" $ "value" $a.secrets.origin "suffix" "agent-origin") }}
+                  items:
+                    - key: tls.crt
+                      path: origin/tls.crt
+                    - key: tls.key
+                      path: origin/tls.key
+                    - key: ca.crt
+                      path: origin/ca.crt
+              {{- if $controlUrl }}
+              - secret:
+                  name: {{ include "wafvox.secretName" (dict "root" $ "value" $a.secrets.control "suffix" "agent-control") }}
+                  items:
+                    - key: ca.crt
+                      path: control/ca.crt
+              {{- end }}
+              - secret:
+                  name: {{ include "wafvox.secretName" (dict "root" $ "value" .Values.valkey.authSecret "suffix" "state") }}
+                  items:
+                    - key: redis_password
+                      path: state/redis_password
+              {{- if $a.sessions }}
+              - secret:
+                  name: {{ include "wafvox.secretName" (dict "root" $ "value" $a.secrets.session "suffix" "agent-session") }}
+                  items:
+                    - key: hmac.key
+                      path: session/hmac.key
+              {{- end }}
+              - secret:
+                  name: {{ include "wafvox.secretName" (dict "root" $ "value" $a.secrets.policy "suffix" "agent-policy") }}
+                  items:
+                    - key: signing.pub
+                      path: policy/signing.pub
+                    {{- if eq $a.policy.source "bundle" }}
+                    - key: starter.bundle.json
+                      path: policy/starter.bundle.json
+                    {{- end }}
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: {{ $a.tmpSizeLimit }}
+        {{- if $a.enrollment.existingSecret }}
+        - name: enroll
+          secret:
+            secretName: {{ $a.enrollment.existingSecret }}
+            optional: true
+            defaultMode: 288
+            items:
+              - key: code
+                path: code
+        {{- end }}
+        {{- if $a.join.existingSecret }}
+        - name: join
+          secret:
+            secretName: {{ $a.join.existingSecret }}
+            optional: true
+            defaultMode: 288
+            items:
+              - key: {{ $a.join.key }}
+                path: token
+        {{- end }}
+        {{- if not $claim }}
+        - name: state
+          emptyDir:
+            sizeLimit: {{ $a.state.size }}
+        {{- else if not $stateful }}
+        - name: state
+          ephemeral:
+            volumeClaimTemplate:
+              spec:
+                accessModes:
+                  - ReadWriteOnce
+                {{- with $a.state.storageClassName }}
+                storageClassName: {{ . }}
+                {{- end }}
+                resources:
+                  requests:
+                    storage: {{ $a.state.size }}
+        {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+  {{- with $a.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ $a.service.type }}
+  {{- with $a.service.externalTrafficPolicy }}
+  externalTrafficPolicy: {{ . }}
+  {{- end }}
+  selector:
+    {{- include "wafvox.selector" $ctx | nindent 4 }}
+  ports:
+    - name: https
+      port: {{ $a.service.port }}
+      targetPort: https
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}-peers
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  type: ClusterIP
+  clusterIP: None
+  selector:
+    {{- include "wafvox.selector" $ctx | nindent 4 }}
+  ports:
+    - name: proxy
+      port: 8444
+      targetPort: proxy
+      protocol: TCP
+    - name: decision
+      port: 8445
+      targetPort: decision
+      protocol: TCP
+    - name: admin
+      port: 9444
+      targetPort: admin
+      protocol: TCP
+{{- if $a.autoscaling.enabled }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: {{ $a.workload.kind }}
+    name: {{ $name }}
+  minReplicas: {{ $a.autoscaling.minReplicas }}
+  maxReplicas: {{ $a.autoscaling.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ $a.autoscaling.cpuUtilization }}
+    {{- if $a.autoscaling.inflightMetric.enabled }}
+    - type: Pods
+      pods:
+        metric:
+          name: {{ $a.autoscaling.inflightMetric.name }}
+        target:
+          type: AverageValue
+          averageValue: {{ $a.autoscaling.inflightMetric.targetAverageValue | quote }}
+    {{- end }}
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: {{ $a.autoscaling.scaleUp.stabilizationWindowSeconds }}
+      selectPolicy: Max
+      policies:
+        - type: Percent
+          value: {{ $a.autoscaling.scaleUp.percent }}
+          periodSeconds: {{ $a.autoscaling.scaleUp.periodSeconds }}
+        - type: Pods
+          value: {{ $a.autoscaling.scaleUp.pods }}
+          periodSeconds: {{ $a.autoscaling.scaleUp.periodSeconds }}
+    scaleDown:
+      stabilizationWindowSeconds: {{ $a.autoscaling.scaleDown.stabilizationWindowSeconds }}
+      selectPolicy: Min
+      policies:
+        - type: Pods
+          value: {{ $a.autoscaling.scaleDown.pods }}
+          periodSeconds: {{ $a.autoscaling.scaleDown.periodSeconds }}
+{{- end }}
+{{- if $a.podDisruptionBudget.enabled }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  maxUnavailable: {{ $a.podDisruptionBudget.maxUnavailable }}
+  unhealthyPodEvictionPolicy: AlwaysAllow
+  selector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+{{- end }}
+{{- if $a.ingress.enabled }}
+---
+{{ include "wafvox.ingress" (dict "ctx" $ctx "ingress" $a.ingress "service" $name "portName" "https") }}
+{{- end }}
+{{- end }}

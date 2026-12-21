@@ -1,0 +1,104 @@
+{
+  "profile": "local-3500",
+  "status": "PASS",
+  "failures": [],
+  "started_at": "2026-12-19T10:26:54.200075425Z",
+  "finished_at": "2026-12-19T10:27:30.270426076Z",
+  "environment": {
+    "cpus": 8,
+    "generator": "open model, constant arrival rate",
+    "go": "go1.27.5",
+    "gomaxprocs": 8,
+    "note": "Local ceiling step, 3,500 requests/s for 15 seconds. The load generator, agent and origin share the same virtual machine; a pass is not capacity evidence.",
+    "platform": "linux/arm64",
+    "tls": "TLS 1.3, HTTP/1.1 keep-alive",
+    "version": "0.0.0-dev"
+  },
+  "runs": [
+    {
+      "name": "origin-direct",
+      "url": "https://shop:8443",
+      "rate": 3500,
+      "warmup_seconds": 3,
+      "duration_seconds": 15,
+      "max_in_flight": 3584,
+      "planned": 52500,
+      "completed": 52500,
+      "dropped": 0,
+      "errors": 0,
+      "unexpected_status": 0,
+      "achieved_rps": 3500,
+      "max_start_lag_ms": 8.690178,
+      "latency": {
+        "min_ms": 0.03473,
+        "mean_ms": 0.2454052283619041,
+        "p50_ms": 0.072571,
+        "p90_ms": 0.179586,
+        "p95_ms": 0.758114,
+        "p99_ms": 4.15286,
+        "max_ms": 22.270189
+      }
+    },
+    {
+      "name": "agent-inline",
+      "url": "https://agent:8443",
+      "rate": 3500,
+      "warmup_seconds": 3,
+      "duration_seconds": 15,
+      "max_in_flight": 3584,
+      "planned": 52500,
+      "completed": 52500,
+      "dropped": 0,
+      "errors": 0,
+      "unexpected_status": 0,
+      "achieved_rps": 3500,
+      "max_start_lag_ms": 4.199825,
+      "latency": {
+        "min_ms": 0.33535,
+        "mean_ms": 0.763455325276193,
+        "p50_ms": 0.466824,
+        "p90_ms": 1.230213,
+        "p95_ms": 2.124973,
+        "p99_ms": 5.6421,
+        "max_ms": 30.849326
+      }
+    }
+  ],
+  "agent": {
+    "engine": {
+      "count": 63000,
+      "mean_ms": 0.38371493449206345,
+      "p50_ms": 0.2789826153509731,
+      "p95_ms": 0.8554409672830721,
+      "p99_ms": 1.9670731707317066
+    },
+    "overhead": {
+      "count": 63000,
+      "mean_ms": 0.4156662735238095,
+      "p50_ms": 0.286720899788945,
+      "p95_ms": 0.925144880875724,
+      "p99_ms": 2.2295918367346923
+    },
+    "request": {
+      "count": 63000,
+      "mean_ms": 0.5983322423809524,
+      "p50_ms": 0.3812193157908409,
+      "p95_ms": 1.4597264437689963,
+      "p99_ms": 3.8768115942028976
+    },
+    "upstream": {
+      "count": 63000,
+      "mean_ms": 0.18266596885714287,
+      "p50_ms": 0.09589994589010774,
+      "p95_ms": 0.48435483870967694,
+      "p99_ms": 2.0126903553299478
+    }
+  },
+  "targets": {
+    "capacity_8450_rps": "NOT_RUN",
+    "overhead_p95_target_ms": 1,
+    "overhead_p95_within": true,
+    "overhead_p99_target_ms": 2,
+    "overhead_p99_within": false
+  }
+}

@@ -1,0 +1,827 @@
+[
+  {
+    "name": "01 unknown_clause",
+    "text": "q should be safe.",
+    "rejected": [
+      {
+        "text": "q should be safe.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "02 unknown_clause",
+    "text": "block suspicious requests.",
+    "rejected": [
+      {
+        "text": "block suspicious requests.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "03 unknown_clause",
+    "text": "should look like a product name",
+    "rejected": [
+      {
+        "text": "should look like a product name",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "04 unknown_clause",
+    "text": "run fast.",
+    "rejected": [
+      {
+        "text": "run fast.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "05 unknown_clause",
+    "text": "catch SQL injection with AI.",
+    "rejected": [
+      {
+        "text": "catch SQL injection with AI.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "06 unknown_clause",
+    "text": "Suspicious requests are blocked.",
+    "rejected": [
+      {
+        "text": "Suspicious requests are blocked.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "07 conflict",
+    "text": "q is required. 100–1 characters.",
+    "rejected": [
+      {
+        "text": "100–1 characters.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "08 conflict",
+    "text": "100–1 characters.",
+    "rejected": [
+      {
+        "text": "100–1 characters.",
+        "kind": "conflict"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "09 conflict",
+    "text": "page is in the range 100–1.",
+    "rejected": [
+      {
+        "text": "page is in the range 100–1.",
+        "kind": "conflict"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "10 conflict",
+    "text": "q is required. q is optional.",
+    "rejected": [
+      {
+        "text": "q is optional.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "11 conflict",
+    "text": "q is single-valued. q is multi-valued.",
+    "rejected": [
+      {
+        "text": "q is multi-valued.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "12 conflict",
+    "text": "page is an integer. page is at most 10 characters.",
+    "rejected": [
+      {
+        "text": "page is at most 10 characters.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "13 conflict",
+    "text": "page is an integer. Reject HTML tags.",
+    "rejected": [
+      {
+        "text": "Reject HTML tags.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "14 conflict",
+    "text": "q is a string. q is an integer.",
+    "rejected": [
+      {
+        "text": "q is an integer.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "15 conflict",
+    "text": "q is at most 10 characters. q is between 1 and 5.",
+    "rejected": [
+      {
+        "text": "q is between 1 and 5.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 10
+      }
+    ]
+  },
+  {
+    "name": "16 conflict",
+    "text": "q is at most 10 characters. q is at most 20 characters.",
+    "rejected": [
+      {
+        "text": "q is at most 20 characters.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 10
+      }
+    ]
+  },
+  {
+    "name": "17 conflict",
+    "text": "q is at least 50 characters. q is at most 10 characters.",
+    "rejected": [
+      {
+        "text": "q is at most 10 characters.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 50
+      }
+    ]
+  },
+  {
+    "name": "18 conflict",
+    "text": "page is at least 10. page is at most 5.",
+    "rejected": [
+      {
+        "text": "page is at most 5.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 10
+      }
+    ]
+  },
+  {
+    "name": "19 conflict",
+    "text": "active is a boolean. active can only be x or y.",
+    "rejected": [
+      {
+        "text": "active can only be x or y.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "20 unknown_clause",
+    "text": "size is an integer. size can only be single or multiple.",
+    "rejected": [
+      {
+        "text": "size can only be single or multiple.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": [
+      {
+        "name": "size",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "21 conflict",
+    "text": "size is an integer. size can only be s or m.",
+    "rejected": [
+      {
+        "text": "size can only be s or m.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "size",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "22 conflict",
+    "text": "q: allow Turkish letters. q is digits only.",
+    "rejected": [
+      {
+        "text": "q is digits only.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "23 conflict",
+    "text": "code is digits only. code: allow Turkish letters.",
+    "rejected": [
+      {
+        "text": "code: allow Turkish letters.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "pattern": "[0-9]+"
+      }
+    ]
+  },
+  {
+    "name": "24 unsupported_constraint",
+    "text": "q is at most 5000 characters.",
+    "rejected": [
+      {
+        "text": "q is at most 5000 characters.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "25 unsupported_constraint",
+    "text": "q is 1–2,049 characters.",
+    "rejected": [
+      {
+        "text": "q is 1–2,049 characters.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "26 ambiguous_target",
+    "text": "Accept 1–100 characters.",
+    "rejected": [
+      {
+        "text": "Accept 1–100 characters.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "27 ambiguous_target",
+    "text": "It is required.",
+    "rejected": [
+      {
+        "text": "It is required.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "28 ambiguous_target",
+    "text": "q page is required.",
+    "rejected": [
+      {
+        "text": "q page is required.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "29 ambiguous_target",
+    "text": "q is required page is optional.",
+    "rejected": [
+      {
+        "text": "q is required page is optional.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "30 unknown_clause",
+    "text": "q is between 1.5 and 3.",
+    "rejected": [
+      {
+        "text": "q is between 1.5 and 3.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "31 unknown_clause",
+    "text": "q 100 characters.",
+    "rejected": [
+      {
+        "text": "q 100 characters.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "32 unknown_clause",
+    "text": "q is required but only on mobile.",
+    "rejected": [
+      {
+        "text": "q is required but only on mobile.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "33 unknown_clause",
+    "text": "q might be required?",
+    "rejected": [
+      {
+        "text": "q might be required?",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "34 unknown_clause",
+    "text": "q is not at most 100 characters.",
+    "rejected": [
+      {
+        "text": "q is not at most 100 characters.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "35 unknown_clause",
+    "text": "q: allow HTML tags.",
+    "rejected": [
+      {
+        "text": "q: allow HTML tags.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "36 unknown_clause",
+    "text": "q accepts only digits and letters.",
+    "rejected": [
+      {
+        "text": "q accepts only digits and letters.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "37 unknown_clause",
+    "text": "q is one of required or optional.",
+    "rejected": [
+      {
+        "text": "q is one of required or optional.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "38 unknown_clause",
+    "text": "q accepts only Turkish letters.",
+    "rejected": [
+      {
+        "text": "q accepts only Turkish letters.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "39 unknown_clause",
+    "text": "q or page is required.",
+    "rejected": [
+      {
+        "text": "q or page is required.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "40 ambiguous_target",
+    "text": "page exists q is required.",
+    "rejected": [
+      {
+        "text": "page exists q is required.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "41 ambiguous_target",
+    "text": "q is required kindly single-valued.",
+    "rejected": [
+      {
+        "text": "q is required kindly single-valued.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "42 ambiguous_target",
+    "text": "q the response may only contain id.",
+    "rejected": [
+      {
+        "text": "q the response may only contain id.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "43 unknown_clause",
+    "text": "page cannot be between 1 and 100.",
+    "rejected": [
+      {
+        "text": "page cannot be between 1 and 100.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "44 unknown_clause",
+    "text": "page is not an integer.",
+    "rejected": [
+      {
+        "text": "page is not an integer.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "45 unknown_clause",
+    "text": "q must not contain spaces.",
+    "rejected": [
+      {
+        "text": "q must not contain spaces.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "46 unknown_clause",
+    "text": "q.",
+    "rejected": [
+      {
+        "text": "q.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "47 unknown_clause",
+    "text": "q is required. Creates an order.",
+    "rejected": [
+      {
+        "text": "Creates an order.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "48 conflict",
+    "text": "Purpose: product search. Purpose: orders.",
+    "rejected": [
+      {
+        "text": "Purpose: orders.",
+        "kind": "conflict"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "49 unsupported_constraint",
+    "text": "In the body, sku is required.",
+    "rejected": [
+      {
+        "text": "In the body, sku is required.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "50 unsupported_constraint + unsupported_constraint",
+    "text": "In the body, sku is required. sku is at most 20 characters.",
+    "rejected": [
+      {
+        "text": "In the body, sku is required.",
+        "kind": "unsupported_constraint"
+      },
+      {
+        "text": "sku is at most 20 characters.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "51 unsupported_constraint",
+    "text": "GET /search. In the JSON body, sku is required.",
+    "rejected": [
+      {
+        "text": "In the JSON body, sku is required.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "52 unsupported_constraint",
+    "text": "In the path, id is an integer.",
+    "rejected": [
+      {
+        "text": "In the path, id is an integer.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "53 unsupported_constraint",
+    "text": "GET /a/{id}. In the path, slug is a string.",
+    "rejected": [
+      {
+        "text": "In the path, slug is a string.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "54 conflict",
+    "text": "GET /a/{id}. id is optional.",
+    "rejected": [
+      {
+        "text": "id is optional.",
+        "kind": "conflict"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "55 conflict",
+    "text": "GET /a/{id}. id is multi-valued.",
+    "rejected": [
+      {
+        "text": "id is multi-valued.",
+        "kind": "conflict"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "56 conflict",
+    "text": "POST /o. In the body, labels is multi-valued.",
+    "rejected": [
+      {
+        "text": "In the body, labels is multi-valued.",
+        "kind": "conflict"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "57 conflict",
+    "text": "q is required. POST /o. In the body, q is a string.",
+    "rejected": [
+      {
+        "text": "In the body, q is a string.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "58 conflict",
+    "text": "GET /a. POST /b.",
+    "rejected": [
+      {
+        "text": "POST /b.",
+        "kind": "conflict"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "59 unsupported_constraint + ambiguous_target",
+    "text": "GET /a//b required.",
+    "rejected": [
+      {
+        "text": "GET /a//b",
+        "kind": "unsupported_constraint"
+      },
+      {
+        "text": "required.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "60 unsupported_constraint",
+    "text": "GET /search?q=1.",
+    "rejected": [
+      {
+        "text": "GET /search?q=1.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "61 unknown_clause",
+    "text": "q can't be repeated.",
+    "rejected": [
+      {
+        "text": "q can't be repeated.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "62 unknown_clause",
+    "text": "q isn't required.",
+    "rejected": [
+      {
+        "text": "q isn't required.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "63 unknown_clause",
+    "text": "don't allow html tags.",
+    "rejected": [
+      {
+        "text": "don't allow html tags.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  }
+]

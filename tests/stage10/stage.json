@@ -1,0 +1,76 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1800
+    }
+  ],
+  "host": [
+    "tests/stage10/host"
+  ],
+  "go": [
+    {
+      "name": "files",
+      "service": "gotools",
+      "flags": [
+        "-race"
+      ],
+      "timeout": 1500,
+      "packages": [
+        "./internal/imagecheck/...",
+        "./internal/sandbox/...",
+        "./internal/quarantine/..."
+      ]
+    },
+    {
+      "name": "data-path",
+      "service": "gotools",
+      "timeout": 1500,
+      "packages": [
+        "./internal/gateway",
+        "./internal/engine/...",
+        "./internal/policy/...",
+        "./internal/starter/...",
+        "./cmd/agent",
+        "./cmd/shop"
+      ]
+    },
+    {
+      "name": "drafts",
+      "service": "tester",
+      "timeout": 1500,
+      "packages": [
+        "./internal/control/policies"
+      ]
+    },
+    {
+      "name": "end-to-end",
+      "service": "tester",
+      "flags": [
+        "-timeout",
+        "20m"
+      ],
+      "timeout": 1800,
+      "packages": [
+        "./tests/stage10"
+      ]
+    }
+  ],
+  "after": [
+    "tests/stage10/after"
+  ],
+  "stack": [
+    "agent",
+    "worker",
+    "nginx",
+    "apache"
+  ],
+  "inputs": [
+    "deploy/**"
+  ]
+}

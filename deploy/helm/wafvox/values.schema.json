@@ -1,0 +1,1772 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Values of the scale profile chart",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scope",
+    "networkPolicy",
+    "agents",
+    "controlPlane",
+    "migrations",
+    "worker",
+    "web",
+    "postgres",
+    "valkey",
+    "clickhouse",
+    "serviceNames"
+  ],
+  "definitions": {
+    "name": {
+      "type": "string",
+      "pattern": "^$|^[a-z0-9]([-a-z0-9.]{0,61}[a-z0-9])?$"
+    },
+    "label": {
+      "type": "string",
+      "pattern": "^[a-z0-9]([a-z0-9_-]{0,62}[a-z0-9])?$"
+    },
+    "duration": {
+      "type": "string",
+      "pattern": "^[0-9]+(ms|s|m)$"
+    },
+    "quantity": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)?(m|Ki|Mi|Gi|Ti|k|M|G|T)?$"
+    },
+    "port": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "names": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "uniqueItems": true
+    },
+    "strings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "map": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "httpsUrl": {
+      "type": "string",
+      "pattern": "^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?$"
+    },
+    "optionalHttpsUrl": {
+      "type": "string",
+      "pattern": "^$|^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?$"
+    },
+    "image": {
+      "type": "object",
+      "description": "Image reference. A tag, a digest or both must be set. The latest tag is refused.",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "tag",
+        "digest",
+        "pullPolicy"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._/:-]*[a-z0-9]$"
+        },
+        "tag": {
+          "type": "string",
+          "pattern": "^$|^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$",
+          "not": {
+            "enum": [
+              "latest"
+            ]
+          }
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^$|^sha256:[a-f0-9]{64}$"
+        },
+        "pullPolicy": {
+          "enum": [
+            "IfNotPresent",
+            "Always",
+            "Never"
+          ]
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "tag": {
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "digest": {
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "resources": {
+      "type": "object",
+      "description": "Requests and limits are both required so that every pod has a quality of service class and a hard ceiling.",
+      "additionalProperties": false,
+      "required": [
+        "requests",
+        "limits"
+      ],
+      "properties": {
+        "requests": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cpu",
+            "memory"
+          ],
+          "properties": {
+            "cpu": {
+              "$ref": "#/definitions/quantity"
+            },
+            "memory": {
+              "$ref": "#/definitions/quantity"
+            }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "memory"
+          ],
+          "properties": {
+            "cpu": {
+              "$ref": "#/definitions/quantity"
+            },
+            "memory": {
+              "$ref": "#/definitions/quantity"
+            }
+          }
+        }
+      }
+    },
+    "probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "periodSeconds",
+        "timeoutSeconds",
+        "failureThreshold"
+      ],
+      "properties": {
+        "periodSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "failureThreshold": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600
+        }
+      }
+    },
+    "probes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startup",
+        "readiness",
+        "liveness"
+      ],
+      "properties": {
+        "startup": {
+          "$ref": "#/definitions/probe"
+        },
+        "readiness": {
+          "$ref": "#/definitions/probe"
+        },
+        "liveness": {
+          "$ref": "#/definitions/probe"
+        }
+      }
+    },
+    "serviceType": {
+      "enum": [
+        "ClusterIP",
+        "NodePort",
+        "LoadBalancer"
+      ]
+    },
+    "ingress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "className",
+        "annotations",
+        "hosts",
+        "tls"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "className": {
+          "type": "string"
+        },
+        "annotations": {
+          "$ref": "#/definitions/map"
+        },
+        "hosts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "host"
+            ],
+            "properties": {
+              "host": {
+                "type": "string",
+                "minLength": 1
+              },
+              "paths": {
+                "$ref": "#/definitions/strings"
+              }
+            }
+          }
+        },
+        "tls": {
+          "$ref": "#/definitions/objects"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "maxUnavailable"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "maxUnavailable": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "storageClassName"
+      ],
+      "properties": {
+        "size": {
+          "$ref": "#/definitions/quantity"
+        },
+        "storageClassName": {
+          "type": "string"
+        }
+      }
+    },
+    "env": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          }
+        }
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "maxSkew",
+        "whenUnsatisfiable"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "maxSkew": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "whenUnsatisfiable": {
+          "enum": [
+            "DoNotSchedule",
+            "ScheduleAnyway"
+          ]
+        }
+      }
+    }
+  },
+  "properties": {
+    "global": {
+      "type": "object"
+    },
+    "nameOverride": {
+      "$ref": "#/definitions/name"
+    },
+    "fullnameOverride": {
+      "$ref": "#/definitions/name"
+    },
+    "productName": {
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^[\\p{L}\\p{N} .-]*$",
+      "description": "Passed as PRODUCT_NAME. Empty keeps the built-in neutral name."
+    },
+    "rolloutToken": {
+      "type": "string",
+      "maxLength": 63,
+      "description": "Any change restarts every pod of the release, used after Secrets were rotated."
+    },
+    "commonLabels": {
+      "$ref": "#/definitions/map"
+    },
+    "imagePullSecrets": {
+      "$ref": "#/definitions/objects"
+    },
+    "serviceNames": {
+      "type": "object",
+      "description": "Optional fixed Service names so that existing certificates with short names stay valid.",
+      "additionalProperties": false,
+      "required": [
+        "agent",
+        "control",
+        "worker",
+        "web"
+      ],
+      "properties": {
+        "agent": {
+          "$ref": "#/definitions/name"
+        },
+        "control": {
+          "$ref": "#/definitions/name"
+        },
+        "worker": {
+          "$ref": "#/definitions/name"
+        },
+        "web": {
+          "$ref": "#/definitions/name"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "description": "Tenant and environment labels shared by the agents and the worker. They partition the shared state store.",
+      "additionalProperties": false,
+      "required": [
+        "tenant",
+        "environment"
+      ],
+      "properties": {
+        "tenant": {
+          "$ref": "#/definitions/label"
+        },
+        "environment": {
+          "$ref": "#/definitions/label"
+        }
+      }
+    },
+    "networkPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "dns"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "dns": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "to"
+          ],
+          "properties": {
+            "to": {
+              "$ref": "#/definitions/objects"
+            }
+          }
+        }
+      }
+    },
+    "agents": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "image",
+        "workload",
+        "replicas",
+        "minReadySeconds",
+        "revisionHistoryLimit",
+        "rollingUpdate",
+        "policy",
+        "origin",
+        "control",
+        "enrollment",
+        "join",
+        "stateStore",
+        "trustedProxies",
+        "decisionClients",
+        "managementClients",
+        "sessions",
+        "uploads",
+        "automation",
+        "state",
+        "tmpSizeLimit",
+        "secrets",
+        "resources",
+        "probes",
+        "drain",
+        "autoscaling",
+        "podDisruptionBudget",
+        "spread",
+        "antiAffinity",
+        "service",
+        "ingress",
+        "networkPolicy"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "image": {
+          "$ref": "#/definitions/image"
+        },
+        "workload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "Deployment",
+                "StatefulSet"
+              ],
+              "description": "StatefulSet keeps one enrolled identity per ordinal across restarts and rollouts, at the price of one pod being unavailable during an update."
+            }
+          }
+        },
+        "replicas": {
+          "type": "integer",
+          "minimum": 2,
+          "description": "Used when autoscaling is off. The data plane never runs with fewer than two agents."
+        },
+        "minReadySeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "revisionHistoryLimit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "rollingUpdate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "maxSurge"
+          ],
+          "properties": {
+            "maxSurge": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]?%$|^100%$"
+                }
+              ],
+              "description": "maxUnavailable is fixed to zero and cannot be configured."
+            }
+          }
+        },
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "site"
+          ],
+          "properties": {
+            "source": {
+              "enum": [
+                "control",
+                "bundle"
+              ],
+              "description": "control waits for a policy from the control plane. bundle starts from the signed bundle in the policy Secret."
+            },
+            "site": {
+              "type": "string",
+              "pattern": "^$|^[a-z0-9]([a-z0-9_-]{0,62}[a-z0-9])?$"
+            }
+          }
+        },
+        "origin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "serverName",
+            "egress",
+            "isolate"
+          ],
+          "properties": {
+            "url": {
+              "$ref": "#/definitions/httpsUrl"
+            },
+            "serverName": {
+              "type": "string"
+            },
+            "egress": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "to",
+                "ports"
+              ],
+              "properties": {
+                "to": {
+                  "$ref": "#/definitions/objects",
+                  "description": "NetworkPolicy peers of the origin. Empty means the agents cannot reach any origin while NetworkPolicies are on."
+                },
+                "ports": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "#/definitions/port"
+                  }
+                }
+              }
+            },
+            "isolate": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "podSelector"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "podSelector": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "control": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "serverName",
+            "linkInterval",
+            "egress"
+          ],
+          "properties": {
+            "url": {
+              "$ref": "#/definitions/optionalHttpsUrl"
+            },
+            "serverName": {
+              "type": "string"
+            },
+            "linkInterval": {
+              "$ref": "#/definitions/duration"
+            },
+            "egress": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "to",
+                "port"
+              ],
+              "properties": {
+                "to": {
+                  "$ref": "#/definitions/objects"
+                },
+                "port": {
+                  "$ref": "#/definitions/port"
+                }
+              }
+            }
+          }
+        },
+        "enrollment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "existingSecret"
+          ],
+          "properties": {
+            "existingSecret": {
+              "$ref": "#/definitions/name"
+            }
+          }
+        },
+        "join": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "existingSecret",
+            "key"
+          ],
+          "properties": {
+            "existingSecret": {
+              "$ref": "#/definitions/name",
+              "description": "Existing Secret that holds a join token of the site. Mounted as a file; the chart never creates it."
+            },
+            "key": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,252}$"
+            }
+          }
+        },
+        "stateStore": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "wait"
+          ],
+          "properties": {
+            "wait": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,4}(s|m|h))$",
+              "description": "0 keeps a starting agent not ready until the state store was read. A duration lets it become ready in degraded mode after that time."
+            }
+          }
+        },
+        "trustedProxies": {
+          "$ref": "#/definitions/names"
+        },
+        "decisionClients": {
+          "$ref": "#/definitions/names"
+        },
+        "managementClients": {
+          "$ref": "#/definitions/names"
+        },
+        "sessions": {
+          "type": "boolean"
+        },
+        "uploads": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "imageTimeout",
+            "imageMemoryMb",
+            "imageCpuSeconds",
+            "imageParallel",
+            "quarantineJobs",
+            "quarantineMb"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "imageTimeout": {
+              "$ref": "#/definitions/duration"
+            },
+            "imageMemoryMb": {
+              "type": "integer",
+              "minimum": 32,
+              "maximum": 16384
+            },
+            "imageCpuSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 600
+            },
+            "imageParallel": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "quarantineJobs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4096
+            },
+            "quarantineMb": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65536
+            }
+          }
+        },
+        "automation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "targets",
+            "protectedIps"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "targets": {
+              "$ref": "#/definitions/strings"
+            },
+            "protectedIps": {
+              "$ref": "#/definitions/strings"
+            }
+          }
+        },
+        "state": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "storage",
+            "size",
+            "storageClassName"
+          ],
+          "properties": {
+            "storage": {
+              "enum": [
+                "emptyDir",
+                "pvc"
+              ]
+            },
+            "size": {
+              "$ref": "#/definitions/quantity"
+            },
+            "storageClassName": {
+              "type": "string"
+            }
+          }
+        },
+        "tmpSizeLimit": {
+          "$ref": "#/definitions/quantity"
+        },
+        "secrets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "gateway",
+            "origin",
+            "control",
+            "session",
+            "policy"
+          ],
+          "properties": {
+            "gateway": {
+              "$ref": "#/definitions/name"
+            },
+            "origin": {
+              "$ref": "#/definitions/name"
+            },
+            "control": {
+              "$ref": "#/definitions/name"
+            },
+            "session": {
+              "$ref": "#/definitions/name"
+            },
+            "policy": {
+              "$ref": "#/definitions/name"
+            }
+          }
+        },
+        "resources": {
+          "$ref": "#/definitions/resources"
+        },
+        "probes": {
+          "$ref": "#/definitions/probes"
+        },
+        "drain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "preStopSeconds",
+            "terminationGracePeriodSeconds"
+          ],
+          "properties": {
+            "preStopSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 300
+            },
+            "terminationGracePeriodSeconds": {
+              "type": "integer",
+              "minimum": 26,
+              "maximum": 900
+            }
+          }
+        },
+        "autoscaling": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "minReplicas",
+            "maxReplicas",
+            "cpuUtilization",
+            "inflightMetric",
+            "scaleUp",
+            "scaleDown"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "minReplicas": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "maxReplicas": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "cpuUtilization": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 90
+            },
+            "inflightMetric": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "name",
+                "targetAverageValue"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "name": {
+                  "type": "string",
+                  "pattern": "^waf_inflight_requests(_[a-z0-9_]+)?$"
+                },
+                "targetAverageValue": {
+                  "$ref": "#/definitions/quantity"
+                }
+              }
+            },
+            "scaleUp": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "stabilizationWindowSeconds",
+                "percent",
+                "pods",
+                "periodSeconds"
+              ],
+              "properties": {
+                "stabilizationWindowSeconds": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3600
+                },
+                "percent": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "pods": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "periodSeconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1800
+                }
+              }
+            },
+            "scaleDown": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "stabilizationWindowSeconds",
+                "pods",
+                "periodSeconds"
+              ],
+              "properties": {
+                "stabilizationWindowSeconds": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3600
+                },
+                "pods": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "periodSeconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1800
+                }
+              }
+            }
+          }
+        },
+        "podDisruptionBudget": {
+          "$ref": "#/definitions/budget"
+        },
+        "spread": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "zone",
+            "node"
+          ],
+          "properties": {
+            "zone": {
+              "$ref": "#/definitions/constraint"
+            },
+            "node": {
+              "$ref": "#/definitions/constraint"
+            }
+          }
+        },
+        "antiAffinity": {
+          "enum": [
+            "soft",
+            "hard"
+          ]
+        },
+        "service": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "port",
+            "externalTrafficPolicy",
+            "annotations"
+          ],
+          "properties": {
+            "type": {
+              "$ref": "#/definitions/serviceType"
+            },
+            "port": {
+              "$ref": "#/definitions/port"
+            },
+            "externalTrafficPolicy": {
+              "enum": [
+                "",
+                "Cluster",
+                "Local"
+              ]
+            },
+            "annotations": {
+              "$ref": "#/definitions/map"
+            }
+          }
+        },
+        "ingress": {
+          "$ref": "#/definitions/ingress"
+        },
+        "networkPolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dataFrom",
+            "proxyFrom",
+            "decisionFrom",
+            "adminFrom"
+          ],
+          "properties": {
+            "dataFrom": {
+              "$ref": "#/definitions/objects",
+              "description": "Peers allowed on the public data listener. Empty allows any source."
+            },
+            "proxyFrom": {
+              "$ref": "#/definitions/objects",
+              "description": "Peers allowed on the mutual TLS proxy listener. Empty closes the port."
+            },
+            "decisionFrom": {
+              "$ref": "#/definitions/objects",
+              "description": "Peers allowed on the decision service listener. Empty closes the port."
+            },
+            "adminFrom": {
+              "$ref": "#/definitions/objects",
+              "description": "Peers allowed on the management and metrics listener. Empty closes the port."
+            }
+          }
+        },
+        "podAnnotations": {
+          "$ref": "#/definitions/map"
+        },
+        "podLabels": {
+          "$ref": "#/definitions/map"
+        },
+        "nodeSelector": {
+          "$ref": "#/definitions/map"
+        },
+        "tolerations": {
+          "$ref": "#/definitions/objects"
+        },
+        "priorityClassName": {
+          "type": "string"
+        },
+        "extraEnv": {
+          "$ref": "#/definitions/env"
+        }
+      }
+    },
+    "controlPlane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "image",
+        "replicas",
+        "revisionHistoryLimit",
+        "publicUrl",
+        "allowedOrigins",
+        "trustedProxies",
+        "canaryAgents",
+        "agentRetention",
+        "secrets",
+        "resources",
+        "probes",
+        "terminationGracePeriodSeconds",
+        "podDisruptionBudget",
+        "service",
+        "ingress",
+        "networkPolicy"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "image": {
+          "$ref": "#/definitions/image"
+        },
+        "replicas": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "More than one replica has not been exercised by a test in this repository."
+        },
+        "revisionHistoryLimit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "publicUrl": {
+          "$ref": "#/definitions/httpsUrl"
+        },
+        "allowedOrigins": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/httpsUrl"
+          }
+        },
+        "trustedProxies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F:.]+/[0-9]{1,3}$"
+          }
+        },
+        "canaryAgents": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "agentRetention": {
+          "type": "string",
+          "pattern": "^(off|[1-9][0-9]{0,3}(h|d))$",
+          "description": "How long after its last certificate expired an agent record is kept. off disables the cleanup."
+        },
+        "secrets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tls",
+            "material"
+          ],
+          "properties": {
+            "tls": {
+              "$ref": "#/definitions/name"
+            },
+            "material": {
+              "$ref": "#/definitions/name"
+            }
+          }
+        },
+        "resources": {
+          "$ref": "#/definitions/resources"
+        },
+        "probes": {
+          "$ref": "#/definitions/probes"
+        },
+        "terminationGracePeriodSeconds": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 600
+        },
+        "podDisruptionBudget": {
+          "$ref": "#/definitions/budget"
+        },
+        "service": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "port",
+            "agentPort",
+            "annotations"
+          ],
+          "properties": {
+            "type": {
+              "$ref": "#/definitions/serviceType"
+            },
+            "port": {
+              "$ref": "#/definitions/port"
+            },
+            "agentPort": {
+              "$ref": "#/definitions/port"
+            },
+            "annotations": {
+              "$ref": "#/definitions/map"
+            }
+          }
+        },
+        "ingress": {
+          "$ref": "#/definitions/ingress"
+        },
+        "networkPolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "apiFrom",
+            "agentsFrom",
+            "verificationEgress"
+          ],
+          "properties": {
+            "apiFrom": {
+              "$ref": "#/definitions/objects"
+            },
+            "agentsFrom": {
+              "$ref": "#/definitions/objects"
+            },
+            "verificationEgress": {
+              "type": "object",
+              "description": "Outbound HTTP and HTTPS used only to verify domain ownership of a site.",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "except"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "except": {
+                  "$ref": "#/definitions/strings"
+                }
+              }
+            }
+          }
+        },
+        "podAnnotations": {
+          "$ref": "#/definitions/map"
+        },
+        "podLabels": {
+          "$ref": "#/definitions/map"
+        },
+        "nodeSelector": {
+          "$ref": "#/definitions/map"
+        },
+        "tolerations": {
+          "$ref": "#/definitions/objects"
+        },
+        "priorityClassName": {
+          "type": "string"
+        },
+        "extraEnv": {
+          "$ref": "#/definitions/env"
+        }
+      }
+    },
+    "migrations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "existingSecret",
+        "backoffLimit",
+        "activeDeadlineSeconds",
+        "ttlSecondsAfterFinished",
+        "resources"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "hook",
+            "job",
+            "none"
+          ],
+          "description": "hook runs before install and before upgrade, so the schema exists before any pod of the release starts; it needs a database outside the release. job creates one plain Job per release revision. none leaves migrations to the operator."
+        },
+        "existingSecret": {
+          "$ref": "#/definitions/name"
+        },
+        "backoffLimit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "activeDeadlineSeconds": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 3600
+        },
+        "ttlSecondsAfterFinished": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resources": {
+          "$ref": "#/definitions/resources"
+        }
+      }
+    },
+    "worker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "image",
+        "replicas",
+        "revisionHistoryLimit",
+        "liveWrites",
+        "egressAllow",
+        "allowPrivate",
+        "feedUrl",
+        "scopeRecheck",
+        "vault",
+        "secrets",
+        "resources",
+        "probes",
+        "terminationGracePeriodSeconds",
+        "service",
+        "networkPolicy"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "image": {
+          "$ref": "#/definitions/image"
+        },
+        "replicas": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "revisionHistoryLimit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "liveWrites": {
+          "type": "boolean",
+          "description": "Provider writes stay off unless this is true."
+        },
+        "egressAllow": {
+          "$ref": "#/definitions/strings"
+        },
+        "allowPrivate": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F:.]+/[0-9]{1,3}$"
+          }
+        },
+        "feedUrl": {
+          "$ref": "#/definitions/optionalHttpsUrl"
+        },
+        "scopeRecheck": {
+          "$ref": "#/definitions/duration"
+        },
+        "vault": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "existingSecret",
+            "copyImage"
+          ],
+          "properties": {
+            "existingSecret": {
+              "$ref": "#/definitions/name"
+            },
+            "copyImage": {
+              "$ref": "#/definitions/image"
+            }
+          }
+        },
+        "secrets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "server"
+          ],
+          "properties": {
+            "server": {
+              "$ref": "#/definitions/name"
+            }
+          }
+        },
+        "resources": {
+          "$ref": "#/definitions/resources"
+        },
+        "probes": {
+          "$ref": "#/definitions/probes"
+        },
+        "terminationGracePeriodSeconds": {
+          "type": "integer",
+          "minimum": 15,
+          "maximum": 600
+        },
+        "service": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "port",
+            "annotations"
+          ],
+          "properties": {
+            "type": {
+              "$ref": "#/definitions/serviceType"
+            },
+            "port": {
+              "$ref": "#/definitions/port"
+            },
+            "annotations": {
+              "$ref": "#/definitions/map"
+            }
+          }
+        },
+        "networkPolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "feedFrom",
+            "adminFrom",
+            "providerEgress"
+          ],
+          "properties": {
+            "feedFrom": {
+              "$ref": "#/definitions/objects"
+            },
+            "adminFrom": {
+              "$ref": "#/definitions/objects"
+            },
+            "providerEgress": {
+              "$ref": "#/definitions/objects",
+              "description": "Complete NetworkPolicy egress rules for provider APIs. Empty keeps provider egress closed."
+            }
+          }
+        },
+        "podAnnotations": {
+          "$ref": "#/definitions/map"
+        },
+        "podLabels": {
+          "$ref": "#/definitions/map"
+        },
+        "nodeSelector": {
+          "$ref": "#/definitions/map"
+        },
+        "tolerations": {
+          "$ref": "#/definitions/objects"
+        },
+        "priorityClassName": {
+          "type": "string"
+        },
+        "extraEnv": {
+          "$ref": "#/definitions/env"
+        }
+      }
+    },
+    "web": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "image",
+        "replicas",
+        "revisionHistoryLimit",
+        "controlUrl",
+        "secrets",
+        "resources",
+        "probes",
+        "terminationGracePeriodSeconds",
+        "podDisruptionBudget",
+        "service",
+        "ingress",
+        "networkPolicy"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "image": {
+          "$ref": "#/definitions/image"
+        },
+        "replicas": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "revisionHistoryLimit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "controlUrl": {
+          "$ref": "#/definitions/optionalHttpsUrl"
+        },
+        "secrets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tls"
+          ],
+          "properties": {
+            "tls": {
+              "$ref": "#/definitions/name"
+            }
+          }
+        },
+        "resources": {
+          "$ref": "#/definitions/resources"
+        },
+        "probes": {
+          "$ref": "#/definitions/probes"
+        },
+        "terminationGracePeriodSeconds": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 600
+        },
+        "podDisruptionBudget": {
+          "$ref": "#/definitions/budget"
+        },
+        "service": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "port",
+            "annotations"
+          ],
+          "properties": {
+            "type": {
+              "$ref": "#/definitions/serviceType"
+            },
+            "port": {
+              "$ref": "#/definitions/port"
+            },
+            "annotations": {
+              "$ref": "#/definitions/map"
+            }
+          }
+        },
+        "ingress": {
+          "$ref": "#/definitions/ingress"
+        },
+        "networkPolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "controlEgress"
+          ],
+          "properties": {
+            "from": {
+              "$ref": "#/definitions/objects"
+            },
+            "controlEgress": {
+              "$ref": "#/definitions/objects"
+            }
+          }
+        },
+        "podAnnotations": {
+          "$ref": "#/definitions/map"
+        },
+        "podLabels": {
+          "$ref": "#/definitions/map"
+        },
+        "nodeSelector": {
+          "$ref": "#/definitions/map"
+        },
+        "tolerations": {
+          "$ref": "#/definitions/objects"
+        },
+        "priorityClassName": {
+          "type": "string"
+        },
+        "extraEnv": {
+          "$ref": "#/definitions/env"
+        }
+      }
+    },
+    "postgres": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "external",
+        "demo"
+      ],
+      "properties": {
+        "external": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "host",
+            "port",
+            "database",
+            "superuser",
+            "egress"
+          ],
+          "properties": {
+            "host": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$"
+            },
+            "port": {
+              "const": 5432,
+              "description": "The control plane connects on 5432 only. The port is listed for NetworkPolicies and cannot be changed yet."
+            },
+            "database": {
+              "type": "string",
+              "pattern": "^[a-z_][a-z0-9_]{0,62}$"
+            },
+            "superuser": {
+              "type": "string",
+              "pattern": "^[a-z_][a-z0-9_]{0,62}$"
+            },
+            "egress": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "to"
+              ],
+              "properties": {
+                "to": {
+                  "$ref": "#/definitions/objects"
+                }
+              }
+            }
+          }
+        },
+        "demo": {
+          "type": "object",
+          "description": "Single replica PostgreSQL inside the cluster. Demo only, no backup and no failover.",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "image",
+            "existingSecret",
+            "storage",
+            "resources"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "image": {
+              "$ref": "#/definitions/image"
+            },
+            "existingSecret": {
+              "$ref": "#/definitions/name"
+            },
+            "storage": {
+              "$ref": "#/definitions/storage"
+            },
+            "resources": {
+              "$ref": "#/definitions/resources"
+            }
+          }
+        }
+      }
+    },
+    "valkey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authSecret",
+        "external",
+        "demo"
+      ],
+      "properties": {
+        "authSecret": {
+          "$ref": "#/definitions/name"
+        },
+        "external": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "host",
+            "port",
+            "egress"
+          ],
+          "properties": {
+            "host": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$"
+            },
+            "port": {
+              "$ref": "#/definitions/port"
+            },
+            "egress": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "to"
+              ],
+              "properties": {
+                "to": {
+                  "$ref": "#/definitions/objects"
+                }
+              }
+            }
+          }
+        },
+        "demo": {
+          "type": "object",
+          "description": "Single replica Valkey inside the cluster. Demo only, no replication and no failover.",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "image",
+            "existingSecret",
+            "maxmemory",
+            "storage",
+            "resources"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "image": {
+              "$ref": "#/definitions/image"
+            },
+            "existingSecret": {
+              "$ref": "#/definitions/name"
+            },
+            "maxmemory": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*(mb|gb)$"
+            },
+            "storage": {
+              "$ref": "#/definitions/storage"
+            },
+            "resources": {
+              "$ref": "#/definitions/resources"
+            }
+          }
+        }
+      }
+    },
+    "clickhouse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "external",
+        "secrets"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "external": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "database",
+            "egress"
+          ],
+          "properties": {
+            "url": {
+              "type": "string"
+            },
+            "database": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,62}$"
+            },
+            "egress": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "to": {
+                  "$ref": "#/definitions/objects"
+                },
+                "port": {
+                  "$ref": "#/definitions/port"
+                }
+              }
+            }
+          }
+        },
+        "secrets": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "credentials": {
+              "$ref": "#/definitions/name"
+            }
+          }
+        }
+      }
+    }
+  }
+}

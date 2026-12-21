@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "seed": 20261219,
+  "digests": {
+    "check": "sha256:f614f07358038177a0acdfdc87894341e3e9d8aa67f36d228f6e600b1a252b1b",
+    "tuning": "sha256:c0b7d5e455b07332e0ba820d31169d8b35344497a34e74d5b3c905460ec8f1fa"
+  },
+  "counts": {
+    "check": 34400,
+    "tuning": 44800
+  }
+}

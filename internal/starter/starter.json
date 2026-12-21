@@ -1,0 +1,495 @@
+{
+  "format": 1,
+  "version": "rev-1",
+  "tenant": "demo",
+  "environment": "test",
+  "issued_at": "2026-12-17T00:00:00Z",
+  "site": {
+    "id": "shop",
+    "hosts": [
+      "shop.example.com",
+      "localhost"
+    ],
+    "origin": {
+      "url": "https://shop:8443",
+      "server_name": "shop"
+    }
+  },
+  "security": {
+    "crs_version": "4.25.0",
+    "paranoia": 1,
+    "anomaly_threshold": 5
+  },
+  "routes": [
+    {
+      "id": "search-v1",
+      "method": "GET",
+      "path": "/search",
+      "mode": "enforce",
+      "additional_query": "reject",
+      "query": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "multi": false,
+          "min_length": 1,
+          "max_length": 100,
+          "deny": [
+            "html_tag",
+            "control"
+          ],
+          "purpose": "Free text product search term",
+          "review": true
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "multi": false,
+          "minimum": 1,
+          "maximum": 100
+        }
+      ],
+      "exclusions": [
+        {
+          "rule": 932230,
+          "field": "query.q",
+          "reason": "This free text is never passed to a shell. Ordinary words that are also command names caused false refusals in the labelled tuning set."
+        },
+        {
+          "rule": 932250,
+          "field": "query.q",
+          "reason": "The search text is never executed in a shell. Product names that start with a command name cause false rejections."
+        },
+        {
+          "rule": 932260,
+          "field": "query.q",
+          "reason": "The search text is never executed in a shell. Product names that start with a command name cause false rejections."
+        },
+        {
+          "rule": 932340,
+          "field": "query.q",
+          "reason": "This free text is never passed to a shell. Ordinary words that are also command names caused false refusals in the labelled tuning set."
+        },
+        {
+          "rule": 932370,
+          "field": "query.q",
+          "reason": "This free text is never passed to a shell. Ordinary words that are also command names caused false refusals in the labelled tuning set."
+        },
+        {
+          "rule": 942140,
+          "field": "query.q",
+          "reason": "This free text is never used as a database identifier. A brand name that equals a sample database name caused false refusals in the labelled tuning set."
+        },
+        {
+          "rule": 942100,
+          "field": "query.q",
+          "when": "plain_text",
+          "reason": "Plain search words such as phone case (red) look like an SQL expression to the injection library; quotes, comment marks and other symbols keep the rule active."
+        },
+        {
+          "rule": 932235,
+          "field": "query.q",
+          "when": "plain_text",
+          "reason": "Product words such as watch and knife are also command names; the search text is never passed to a shell, and any shell symbol keeps the rule active."
+        }
+      ],
+      "response": {
+        "fields": [
+          "query",
+          "page",
+          "items[].id",
+          "items[].name",
+          "items[].price"
+        ]
+      }
+    },
+    {
+      "id": "orders-create-v1",
+      "method": "POST",
+      "path": "/orders",
+      "mode": "enforce",
+      "additional_query": "reject",
+      "query": [],
+      "body": {
+        "kind": "json",
+        "max_bytes": 4096,
+        "required": true,
+        "additional": "reject",
+        "fields": [
+          {
+            "name": "sku",
+            "type": "string",
+            "required": true,
+            "multi": false,
+            "pattern": "[A-Z]{3}-[0-9]{4}"
+          },
+          {
+            "name": "quantity",
+            "type": "integer",
+            "required": true,
+            "multi": false,
+            "minimum": 1,
+            "maximum": 10
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "required": false,
+            "multi": false,
+            "max_length": 200,
+            "deny": [
+              "html_tag",
+              "control"
+            ]
+          },
+          {
+            "name": "gift",
+            "type": "boolean",
+            "required": false,
+            "multi": false
+          }
+        ]
+      },
+      "exclusions": [
+        {
+          "rule": 932230,
+          "field": "body.note",
+          "reason": "This free text is never passed to a shell. Ordinary words that are also command names caused false refusals in the labelled tuning set."
+        },
+        {
+          "rule": 932235,
+          "field": "body.note",
+          "reason": "This free text is never passed to a shell. Ordinary words that are also command names caused false refusals in the labelled tuning set."
+        },
+        {
+          "rule": 932340,
+          "field": "body.note",
+          "reason": "This free text is never passed to a shell. Ordinary words that are also command names caused false refusals in the labelled tuning set."
+        },
+        {
+          "rule": 932370,
+          "field": "body.note",
+          "reason": "This free text is never passed to a shell. Ordinary words that are also command names caused false refusals in the labelled tuning set."
+        },
+        {
+          "rule": 942140,
+          "field": "body.note",
+          "reason": "This free text is never used as a database identifier. A brand name that equals a sample database name caused false refusals in the labelled tuning set."
+        },
+        {
+          "rule": 932250,
+          "field": "body.note",
+          "when": "plain_text",
+          "reason": "Delivery notes that name a watch are refused as a command; the note is never passed to a shell, and any shell symbol keeps the rule active."
+        }
+      ]
+    },
+    {
+      "id": "contact-v1",
+      "method": "POST",
+      "path": "/contact",
+      "mode": "enforce",
+      "additional_query": "reject",
+      "query": [],
+      "body": {
+        "kind": "form",
+        "max_bytes": 4096,
+        "required": true,
+        "additional": "reject",
+        "fields": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "multi": false,
+            "min_length": 1,
+            "max_length": 80,
+            "deny": [
+              "html_tag",
+              "control"
+            ]
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "required": true,
+            "multi": false,
+            "max_length": 254,
+            "pattern": "[^@\\s]+@[^@\\s]+\\.[^@\\s]+"
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "required": true,
+            "multi": false,
+            "min_length": 1,
+            "max_length": 1000,
+            "deny": [
+              "html_tag"
+            ],
+            "purpose": "Message from a visitor to the shop team",
+            "review": true
+          }
+        ]
+      },
+      "exclusions": [
+        {
+          "rule": 932230,
+          "field": "body.message",
+          "reason": "This free text is never passed to a shell. Ordinary words that are also command names caused false refusals in the labelled tuning set."
+        },
+        {
+          "rule": 932235,
+          "field": "body.message",
+          "reason": "This free text is never passed to a shell. Ordinary words that are also command names caused false refusals in the labelled tuning set."
+        },
+        {
+          "rule": 932250,
+          "field": "body.message",
+          "reason": "This free text is never passed to a shell. Ordinary words that are also command names caused false refusals in the labelled tuning set."
+        },
+        {
+          "rule": 932340,
+          "field": "body.message",
+          "reason": "This free text is never passed to a shell. Ordinary words that are also command names caused false refusals in the labelled tuning set."
+        },
+        {
+          "rule": 932370,
+          "field": "body.message",
+          "reason": "This free text is never passed to a shell. Ordinary words that are also command names caused false refusals in the labelled tuning set."
+        },
+        {
+          "rule": 942140,
+          "field": "body.message",
+          "reason": "This free text is never used as a database identifier. A brand name that equals a sample database name caused false refusals in the labelled tuning set."
+        }
+      ]
+    },
+    {
+      "id": "redirect-v1",
+      "method": "GET",
+      "path": "/redirect",
+      "mode": "enforce",
+      "additional_query": "reject",
+      "query": [
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "multi": false,
+          "enum": [
+            "internal",
+            "relative"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catalog-v1",
+      "method": "GET",
+      "path": "/catalog.json",
+      "mode": "enforce",
+      "additional_query": "reject",
+      "query": []
+    },
+    {
+      "id": "cookies-v1",
+      "method": "GET",
+      "path": "/cookies",
+      "mode": "enforce",
+      "additional_query": "reject",
+      "query": []
+    },
+    {
+      "id": "feedback-v1",
+      "method": "POST",
+      "path": "/feedback",
+      "mode": "observe",
+      "additional_query": "reject",
+      "query": [],
+      "body": {
+        "kind": "json",
+        "max_bytes": 4096,
+        "required": true,
+        "additional": "reject",
+        "fields": [
+          {
+            "name": "rating",
+            "type": "integer",
+            "required": true,
+            "multi": false,
+            "minimum": 1,
+            "maximum": 5
+          },
+          {
+            "name": "comment",
+            "type": "string",
+            "required": false,
+            "multi": false,
+            "max_length": 500,
+            "deny": [
+              "html_tag",
+              "control"
+            ],
+            "purpose": "Visitor comment about the shop",
+            "review": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "images-v1",
+      "method": "POST",
+      "path": "/images",
+      "mode": "enforce",
+      "additional_query": "reject",
+      "query": [],
+      "body": {
+        "kind": "multipart",
+        "max_bytes": 6291456,
+        "required": true,
+        "additional": "reject",
+        "fields": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "multi": false,
+            "min_length": 1,
+            "max_length": 80,
+            "deny": [
+              "html_tag",
+              "control"
+            ],
+            "purpose": "Caption shown under the uploaded picture",
+            "review": true
+          }
+        ],
+        "files": [
+          {
+            "name": "image",
+            "required": true,
+            "types": [
+              "image/jpeg",
+              "image/png"
+            ],
+            "max_bytes": 5242880,
+            "max_pixels": 16000000,
+            "max_width": 8000,
+            "max_height": 8000
+          }
+        ],
+        "upload": {
+          "async_over_bytes": 1048576,
+          "job_ttl_seconds": 120
+        }
+      }
+    },
+    {
+      "id": "account-v1",
+      "method": "GET",
+      "path": "/account",
+      "mode": "enforce",
+      "additional_query": "reject",
+      "query": [],
+      "response": {
+        "fields": [
+          "id",
+          "name",
+          "locale"
+        ],
+        "statuses": [
+          200
+        ],
+        "max_bytes": 4096,
+        "unchecked": "hold"
+      }
+    },
+    {
+      "id": "ws-echo-v1",
+      "method": "GET",
+      "path": "/ws/echo",
+      "mode": "enforce",
+      "description": "WebSocket echo. Only the opening request is inspected, frames are tunnelled.",
+      "stream": "websocket",
+      "additional_query": "reject",
+      "query": [
+        {
+          "name": "room",
+          "type": "string",
+          "required": false,
+          "multi": false,
+          "min_length": 1,
+          "max_length": 32,
+          "pattern": "^[a-z0-9-]+$"
+        }
+      ]
+    },
+    {
+      "id": "events-v1",
+      "method": "GET",
+      "path": "/events",
+      "mode": "enforce",
+      "description": "Server-sent events. Only the opening request is inspected, events are streamed.",
+      "stream": "sse",
+      "additional_query": "reject",
+      "query": [
+        {
+          "name": "count",
+          "type": "integer",
+          "required": false,
+          "multi": false,
+          "minimum": 1,
+          "maximum": 50
+        },
+        {
+          "name": "gap",
+          "type": "integer",
+          "required": false,
+          "multi": false,
+          "minimum": 0,
+          "maximum": 5000
+        }
+      ]
+    },
+    {
+      "id": "limited-v1",
+      "method": "GET",
+      "path": "/limited",
+      "mode": "enforce",
+      "additional_query": "reject",
+      "query": [],
+      "rate_limit": {
+        "requests": 5,
+        "window_seconds": 10,
+        "key": "address"
+      }
+    },
+    {
+      "id": "writes-v1",
+      "method": "POST",
+      "path": "/writes",
+      "mode": "enforce",
+      "additional_query": "reject",
+      "query": [],
+      "body": {
+        "kind": "json",
+        "max_bytes": 1024,
+        "required": true,
+        "additional": "reject",
+        "fields": [
+          {
+            "name": "write_id",
+            "type": "string",
+            "required": true,
+            "multi": false,
+            "min_length": 1,
+            "max_length": 128
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1800
+    }
+  ],
+  "host": [
+    "tests/stage15/host"
+  ],
+  "go": [
+    {
+      "name": "agent-side",
+      "service": "gotools",
+      "flags": [
+        "-race"
+      ],
+      "timeout": 1500,
+      "packages": [
+        "./internal/enroll/...",
+        "./tests/cmd/probe/..."
+      ]
+    },
+    {
+      "name": "end-to-end",
+      "service": "tester",
+      "flags": [
+        "-timeout",
+        "20m"
+      ],
+      "timeout": 1800,
+      "packages": [
+        "./tests/stage15"
+      ]
+    }
+  ],
+  "stack": [
+    "agent",
+    "control",
+    "setup",
+    "shop",
+    "adapter",
+    "worker",
+    "sims",
+    "web",
+    "nginx",
+    "apache",
+    "helm"
+  ],
+  "inputs": [
+    "cmd/**",
+    "internal/**",
+    "migrations/**",
+    "scripts/**",
+    "deploy/**",
+    "web/**",
+    "api/**",
+    "docs/scaling-and-resilience.md",
+    "docs/backup-and-restore.md"
+  ]
+}

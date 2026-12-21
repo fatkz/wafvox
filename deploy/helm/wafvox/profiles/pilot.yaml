@@ -1,0 +1,92 @@
+scope:
+  tenant: acme
+  environment: pilot
+
+agents:
+  image:
+    repository: registry.example.com/waf/agent
+    tag: 0.0.0-dev
+  replicas: 2
+  autoscaling:
+    enabled: false
+  origin:
+    url: https://shop.apps.svc.cluster.local:8443
+    serverName: shop
+    egress:
+      to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: apps
+          podSelector:
+            matchLabels:
+              app: shop
+      ports:
+        - 8443
+  resources:
+    requests:
+      cpu: 500m
+      memory: 768Mi
+    limits:
+      cpu: "2"
+      memory: 3Gi
+
+controlPlane:
+  image:
+    repository: registry.example.com/waf/control
+    tag: 0.0.0-dev
+  publicUrl: https://control.pilot.example.com
+  allowedOrigins:
+    - https://panel.pilot.example.com
+  trustedProxies:
+    - 10.244.0.0/16
+
+worker:
+  image:
+    repository: registry.example.com/waf/worker
+    tag: 0.0.0-dev
+
+web:
+  image:
+    repository: registry.example.com/waf/web
+    tag: 0.0.0-dev
+  ingress:
+    enabled: true
+    className: nginx
+    annotations:
+      nginx.ingress.kubernetes.io/backend-protocol: HTTPS
+    hosts:
+      - host: panel.pilot.example.com
+    tls:
+      - hosts:
+          - panel.pilot.example.com
+        secretName: panel-edge-tls
+  networkPolicy:
+    from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: ingress-nginx
+
+postgres:
+  external:
+    host: postgres.data.svc.cluster.local
+    egress:
+      to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: data
+          podSelector:
+            matchLabels:
+              app: postgres
+
+valkey:
+  external:
+    host: valkey.data.svc.cluster.local
+    port: 6379
+    egress:
+      to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: data
+          podSelector:
+            matchLabels:
+              app: valkey

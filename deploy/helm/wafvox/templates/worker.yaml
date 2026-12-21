@@ -1,0 +1,193 @@
+{{- if .Values.worker.enabled }}
+{{- $ctx := dict "root" $ "name" "worker" }}
+{{- $w := .Values.worker }}
+{{- $name := include "wafvox.component" $ctx }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  replicas: {{ $w.replicas }}
+  revisionHistoryLimit: {{ $w.revisionHistoryLimit }}
+  selector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      {{- include "wafvox.podMeta" (dict "ctx" $ctx "settings" $w) | nindent 6 }}
+    spec:
+      serviceAccountName: {{ $name }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: {{ $w.terminationGracePeriodSeconds }}
+      securityContext:
+        {{- include "wafvox.podSecurity" (dict "uid" 65532 "gid" 65532) | nindent 8 }}
+      {{- include "wafvox.scheduling" (dict "root" $ "settings" $w) | nindent 6 }}
+      {{- if $w.vault.existingSecret }}
+      initContainers:
+        - name: vault-copy
+          image: {{ include "wafvox.image" $w.vault.copyImage }}
+          imagePullPolicy: {{ $w.vault.copyImage.pullPolicy }}
+          command:
+            - sh
+            - -c
+            - >-
+              set -eu;
+              umask 077;
+              rm -rf /work/vault;
+              mkdir /work/vault;
+              for item in /source/*; do
+              if [ -f "$item" ]; then
+              cp "$item" "/work/vault/$(basename "$item")";
+              chmod 0400 "/work/vault/$(basename "$item")";
+              fi;
+              done;
+              chmod 0500 /work/vault
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 32Mi
+          securityContext:
+            {{- include "wafvox.containerSecurity" $ | nindent 12 }}
+          volumeMounts:
+            - name: vault-source
+              mountPath: /source
+              readOnly: true
+            - name: vault
+              mountPath: /work
+      {{- end }}
+      containers:
+        - name: worker
+          image: {{ include "wafvox.image" $w.image }}
+          imagePullPolicy: {{ $w.image.pullPolicy }}
+          args:
+            - serve
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: WORKER_ID
+              value: $(POD_NAME)
+            - name: PRODUCT_NAME
+              value: {{ .Values.productName | quote }}
+            - name: HEALTH_LISTEN
+              value: ":8081"
+            - name: WORKER_TENANT
+              value: {{ .Values.scope.tenant | quote }}
+            - name: WORKER_ENVIRONMENT
+              value: {{ .Values.scope.environment | quote }}
+            - name: WORKER_REDIS_ADDR
+              value: {{ include "wafvox.valkeyAddr" $ | quote }}
+            - name: WORKER_VAULT_DIR
+              value: /var/lib/waf-worker/vault
+            - name: WORKER_LIVE_WRITES
+              value: {{ ternary "1" "0" $w.liveWrites | quote }}
+            - name: WORKER_EGRESS_ALLOW
+              value: {{ join "," $w.egressAllow | quote }}
+            {{- with $w.allowPrivate }}
+            - name: WORKER_ALLOW_PRIVATE
+              value: {{ join "," . | quote }}
+            {{- end }}
+            {{- with $w.feedUrl }}
+            - name: WORKER_FEED_URL
+              value: {{ . | quote }}
+            {{- end }}
+            - name: WORKER_SCOPE_RECHECK
+              value: {{ $w.scopeRecheck | quote }}
+            {{- with $w.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          ports:
+            - name: feed
+              containerPort: 8447
+              protocol: TCP
+            - name: admin
+              containerPort: 9447
+              protocol: TCP
+            - name: health
+              containerPort: 8081
+              protocol: TCP
+          {{- include "wafvox.probes" (dict "probes" $w.probes "port" "health" "scheme" "HTTP" "startPath" "/healthz" "readyPath" "/readyz" "livePath" "/healthz") | nindent 10 }}
+          resources:
+            {{- toYaml $w.resources | nindent 12 }}
+          securityContext:
+            {{- include "wafvox.containerSecurity" $ | nindent 12 }}
+          volumeMounts:
+            - name: secrets
+              mountPath: /run/secrets/waf
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            {{- if $w.vault.existingSecret }}
+            - name: vault
+              mountPath: /var/lib/waf-worker/vault
+              subPath: vault
+              readOnly: true
+            {{- end }}
+      volumes:
+        - name: secrets
+          projected:
+            defaultMode: 288
+            sources:
+              - secret:
+                  name: {{ include "wafvox.secretName" (dict "root" $ "value" $w.secrets.server "suffix" "worker-server") }}
+                  items:
+                    - key: tls.crt
+                      path: server/tls.crt
+                    - key: tls.key
+                      path: server/tls.key
+                    - key: ca.crt
+                      path: server/ca.crt
+              - secret:
+                  name: {{ include "wafvox.secretName" (dict "root" $ "value" .Values.valkey.authSecret "suffix" "state") }}
+                  items:
+                    - key: redis_password
+                      path: state/redis_password
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Mi
+        {{- if $w.vault.existingSecret }}
+        - name: vault-source
+          secret:
+            secretName: {{ $w.vault.existingSecret }}
+            defaultMode: 288
+        - name: vault
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Mi
+        {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+  {{- with $w.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ $w.service.type }}
+  selector:
+    {{- include "wafvox.selector" $ctx | nindent 4 }}
+  ports:
+    - name: feed
+      port: {{ $w.service.port }}
+      targetPort: feed
+      protocol: TCP
+{{- end }}

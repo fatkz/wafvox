@@ -1,0 +1,30 @@
+x-own-application: &own-application
+  AGENT_ORIGIN_TRUST: ${ORIGIN_TRUST:-installation}
+  AGENT_ORIGIN_CA_FILE: ${ORIGIN_CA_PATH:-}
+  AGENT_TRUSTED_PROXIES: nginx,apache
+  AGENT_PROXY_CERT_DIR: entry
+  AGENT_MODEL_DECISION: ${MODEL_DECISION:-enforce}
+  AGENT_MODEL_DECISION_THRESHOLD: ${MODEL_DECISION_THRESHOLD:-0.80}
+  AGENT_MODEL_DECISION_FIELDS: ${MODEL_DECISION_FIELDS:-all}
+
+services:
+  agent:
+    environment:
+      <<: *own-application
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${PUBLISH_ADDRESS:-127.0.0.1}:${GATEWAY_PORT:-7445}:8443"
+      - "${ENTRY_PUBLISH_ADDRESS:-127.0.0.1}:${AGENT_PROXY_PORT:-7448}:8444"
+    volumes:
+      - ${ORIGIN_CA_DIR:-./.local/install/origin-ca}:/run/origin-ca:ro
+
+  agent2:
+    environment:
+      <<: *own-application
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${ENTRY_PUBLISH_ADDRESS:-127.0.0.1}:${AGENT2_PROXY_PORT:-7449}:8444"
+    volumes:
+      - ${ORIGIN_CA_DIR:-./.local/install/origin-ca}:/run/origin-ca:ro

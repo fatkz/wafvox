@@ -1,0 +1,110 @@
+[
+  {
+    "id": "00",
+    "name": "Repository and test infrastructure",
+    "build": "Review the existing files and instructions. Set up test targets, version pins, prerequisite and secret checks, local CI, and the Go and web skeletons.",
+    "verify": "The prerequisite test reads the real tool and dependency versions. Build and format checks pass. A real JUnit report is written."
+  },
+  {
+    "id": "01",
+    "name": "Installation and shop",
+    "build": "Compose network, HTTPS, health checks, migrations, sample GET /search and POST /echo, and a request counter reachable only from tests.",
+    "verify": "The same installation runs a second time. Secret keys are preserved. Direct origin, database and Redis are unreachable from the host. A valid request is measured on the test network."
+  },
+  {
+    "id": "02",
+    "name": "Agent and basic decision",
+    "build": "Go reverse proxy, CEL, Coraza and CRS. A single route with a signed initial bundle. Private request and response identifiers.",
+    "verify": "A valid search returns 200 and origin +1. An invalid page returns 400, a security refusal 403, and each origin +0. Measure total time and engine time for the first time."
+  },
+  {
+    "id": "03",
+    "name": "NGINX connection",
+    "build": "Real NGINX container, upstream pool, proxy_pass, trusted IP, TLS, request limits and temporary file budget.",
+    "verify": "Pass nginx -t and the shared integration matrix. Allow and refusal decisions must differ by body. Show that a sensitive request does not reach the origin while the agent is unreachable."
+  },
+  {
+    "id": "04",
+    "name": "Apache HTTP Server connection",
+    "build": "Real Apache HTTP Server 2.4, mod_proxy, mod_proxy_http, ProxyPass, ProxyPassReverse, balancer where needed, and mod_remoteip.",
+    "verify": "httpd -t or apachectl configtest passes. Run the same cases as with NGINX. Compare redirect, cookie, body, IP and origin results between the two profiles."
+  },
+  {
+    "id": "05",
+    "name": "Private decision service",
+    "build": "Appendix A contract, mTLS, server adapter, observe and enforce modes, deduplication, timed result records. Use a local store for action operations.",
+    "verify": "Contract, permission, repeat and 409 tests on five endpoints. A block inside HTTP 200 produces no forwarding. The HTTP adapter and the in-process engine choose the same action for the same inputs."
+  },
+  {
+    "id": "06",
+    "name": "Organisation, account and agent registration",
+    "build": "Organisation, team, invitation, MFA, first administrator, environment, site ownership, role and agent registration. PostgreSQL isolation and identity revocation.",
+    "verify": "Even when A and B use the same route, IP and user name, queries, events, exports and caches are separate. An invalid certificate and a second registration attempt fail."
+  },
+  {
+    "id": "07",
+    "name": "Endpoint policies",
+    "build": "Manual entry, OpenAPI import, Turkish policy draft, compilation, simulation, staged rollout and rollback.",
+    "verify": "The product name examples pass. Type mismatches are rejected. Preview has no side effects. A broken signature keeps the old version. Versions do not mix during concurrent requests."
+  },
+  {
+    "id": "08",
+    "name": "Session and enforcement counters",
+    "build": "Pseudonymous sessions, key rotation, Redis sliding windows and local restrictions. Artificial clock and concurrent report support.",
+    "verify": "Each of the 18 examples in Appendix B is a separate test. In addition a race of two agents, multiple signals, the boundary moment and a restart are checked. A single job and an unchanged end time are proven."
+  },
+  {
+    "id": "09",
+    "name": "WAF actions",
+    "build": "09A–09F in order: persistent queue, clients for 13 provider profiles, custom REST, webhook, list pull, scope and rollback management.",
+    "verify": "A separate contract test for every connector. Tests for delayed confirmation, partial errors, 429, lost permission, undeletable records, late jobs, existing membership, cross-tenant access, private targets and the panel. No live writes."
+  },
+  {
+    "id": "10",
+    "name": "File and response checks",
+    "build": "JPEG/PNG validation, bounded re-encoding, quarantine, small JSON response schema and streaming policy.",
+    "verify": "Try a valid and a broken synthetic file on both HTTP servers. Not a single byte of an unexpected private field may leave. An exceeded size or time must not unfairly penalise the client."
+  },
+  {
+    "id": "11",
+    "name": "Background AI",
+    "build": "Local provider, Celeris draft and decision adapter, optional offline comparison with Jev, masking and budget.",
+    "verify": "Zero external calls in the keyless flow. On the test server: contract, 401/402/429, outage, malformed response and budget checks. The test secret cannot be found in provider data or logs."
+  },
+  {
+    "id": "12",
+    "name": "Analytics and notifications",
+    "build": "Unsampled counters, bounded event queue, histograms, archive, usage ledger, webhook and a local email test inbox.",
+    "verify": "Reconcile traffic totals with origin and refusal records. A second delivery does not produce a double charge. Slow consumers, deletion, alert deduplication and tenant fairness are measured."
+  },
+  {
+    "id": "13",
+    "name": "SaaS subscriptions",
+    "build": "Trial, plan entitlements, usage, plan changes, payment states, self-service portal, local billing provider and Paddle sandbox adapter.",
+    "verify": "An unsigned event is rejected. The same event cannot be applied twice. Tests for out-of-order events, downgrade, end of term and cancellation. Existing local protection continues during a payment failure."
+  },
+  {
+    "id": "14",
+    "name": "Modern website and panel",
+    "build": "Complete the previously built flows in a single design system. Landing page, sign-in, panel, live data, policy editor, integrations and billing.",
+    "verify": "Run the registration → connection → rule → refusal → event → action → rollback flow in a browser. 390/768/1024/1440 px, two themes, keyboard, accessibility, unauthorised and empty states."
+  },
+  {
+    "id": "15",
+    "name": "Horizontal scale and resilience",
+    "build": "Two or more agents, separate control and data planes, Helm, HPA, zero-downtime updates, shared state, backup and restore.",
+    "verify": "Shut down an agent under traffic. No new traffic reaches a replica that is not ready. Loss/duplication, downtime, queue and counter consistency are reported. Panel and Redis outages are tried separately."
+  },
+  {
+    "id": "16",
+    "name": "Performance and quality",
+    "build": "Combine the earlier small comparisons. Automate the short NGINX and Apache profiles, the candidate and reference distributions and the quality metrics.",
+    "verify": "The isolated small profile really runs. The result reader fails on dropped requests, wrong decisions or missing measurements. Long profiles that were not run do not count as capacity evidence."
+  },
+  {
+    "id": "17",
+    "name": "Clean installation and delivery",
+    "build": "Repeat every earlier stage with a fresh working copy. Full demo, local upgrade, rollback, documents, CI and support flow.",
+    "verify": "An empty data store and a version upgrade pass separately. User data is preserved. JUnit, screenshots, resource profile, measurements and a list of missing evidence must be present."
+  }
+]

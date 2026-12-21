@@ -1,0 +1,148 @@
+openapi: 3.0.3
+info:
+  title: Shop API
+  version: 1.4.0
+servers:
+  - url: https://shop.example.com
+paths:
+  /search:
+    get:
+      operationId: search
+      summary: Product search
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+        - name: page
+          in: query
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Matching products
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResult'
+        '400':
+          $ref: '#/components/responses/Problem'
+  /products/{id}:
+    parameters:
+      - $ref: '#/components/parameters/ProductId'
+    get:
+      operationId: getProduct
+      parameters:
+        - name: X-Tenant
+          in: header
+          schema:
+            type: string
+            pattern: '^[a-z0-9-]{1,32}$'
+        - name: fields
+          in: query
+          description: |-
+            Returned fields.
+            Repeat the parameter for several.
+          schema:
+            type: array
+            items:
+              type: string
+              enum: [id, name, price]
+      responses:
+        '200':
+          description: One product
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+  /orders:
+    post:
+      operationId: createOrder
+      requestBody:
+        $ref: '#/components/requestBodies/Order'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  id:
+                    type: integer
+                  status:
+                    type: string
+components:
+  parameters:
+    ProductId:
+      name: id
+      in: path
+      required: true
+      description: Product number
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 999999
+  requestBodies:
+    Order:
+      required: true
+      x-waf-max-bytes: 4096
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Order'
+  responses:
+    Problem:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+  schemas:
+    Order:
+      type: object
+      additionalProperties: false
+      required: [sku, quantity]
+      properties:
+        sku:
+          type: string
+          pattern: '^[A-Z]{3}-[0-9]{4}$'
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 10
+        note:
+          type: string
+          maxLength: 200
+        gift:
+          type: boolean
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        price:
+          type: number
+    SearchResult:
+      type: object
+      properties:
+        query:
+          type: string
+        page:
+          type: integer
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'

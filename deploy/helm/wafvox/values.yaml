@@ -1,0 +1,439 @@
+nameOverride: ""
+fullnameOverride: ""
+productName: ""
+rolloutToken: ""
+commonLabels: {}
+imagePullSecrets: []
+
+serviceNames:
+  agent: ""
+  control: ""
+  worker: ""
+  web: ""
+
+scope:
+  tenant: example
+  environment: production
+
+networkPolicy:
+  enabled: true
+  dns:
+    to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+
+agents:
+  enabled: true
+  image:
+    repository: registry.invalid/waf-agent
+    tag: 0.0.0-dev
+    digest: ""
+    pullPolicy: IfNotPresent
+  workload:
+    kind: Deployment
+  replicas: 2
+  minReadySeconds: 5
+  revisionHistoryLimit: 5
+  rollingUpdate:
+    maxSurge: 1
+  policy:
+    source: control
+    site: ""
+  origin:
+    url: https://origin.invalid:8443
+    serverName: ""
+    egress:
+      to: []
+      ports:
+        - 8443
+    isolate:
+      enabled: false
+      podSelector: {}
+  control:
+    url: ""
+    serverName: ""
+    linkInterval: 15s
+    egress:
+      to: []
+      port: 8444
+  enrollment:
+    existingSecret: ""
+  join:
+    existingSecret: ""
+    key: token
+  stateStore:
+    wait: "0"
+  trustedProxies: []
+  decisionClients: []
+  managementClients:
+    - control
+  sessions: true
+  uploads:
+    enabled: true
+    imageTimeout: 15s
+    imageMemoryMb: 768
+    imageCpuSeconds: 10
+    imageParallel: 2
+    quarantineJobs: 64
+    quarantineMb: 256
+  automation:
+    enabled: false
+    targets: []
+    protectedIps: []
+  state:
+    storage: emptyDir
+    size: 2Gi
+    storageClassName: ""
+  tmpSizeLimit: 64Mi
+  secrets:
+    gateway: ""
+    origin: ""
+    control: ""
+    session: ""
+    policy: ""
+  resources:
+    requests:
+      cpu: "1"
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 3Gi
+  probes:
+    startup:
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 60
+    readiness:
+      periodSeconds: 5
+      timeoutSeconds: 3
+      failureThreshold: 2
+    liveness:
+      periodSeconds: 10
+      timeoutSeconds: 3
+      failureThreshold: 3
+  drain:
+    preStopSeconds: 10
+    terminationGracePeriodSeconds: 45
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    cpuUtilization: 60
+    inflightMetric:
+      enabled: false
+      name: waf_inflight_requests
+      targetAverageValue: "50"
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      percent: 100
+      pods: 2
+      periodSeconds: 30
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      pods: 1
+      periodSeconds: 120
+  podDisruptionBudget:
+    enabled: true
+    maxUnavailable: 1
+  spread:
+    zone:
+      enabled: true
+      maxSkew: 1
+      whenUnsatisfiable: ScheduleAnyway
+    node:
+      enabled: true
+      maxSkew: 1
+      whenUnsatisfiable: DoNotSchedule
+  antiAffinity: soft
+  service:
+    type: ClusterIP
+    port: 443
+    externalTrafficPolicy: ""
+    annotations: {}
+  ingress:
+    enabled: false
+    className: ""
+    annotations: {}
+    hosts: []
+    tls: []
+  networkPolicy:
+    dataFrom: []
+    proxyFrom: []
+    decisionFrom: []
+    adminFrom: []
+  podAnnotations: {}
+  podLabels: {}
+  nodeSelector: {}
+  tolerations: []
+  priorityClassName: ""
+  extraEnv: []
+
+controlPlane:
+  enabled: true
+  image:
+    repository: registry.invalid/waf-control
+    tag: 0.0.0-dev
+    digest: ""
+    pullPolicy: IfNotPresent
+  replicas: 1
+  revisionHistoryLimit: 5
+  publicUrl: https://control.invalid
+  allowedOrigins:
+    - https://panel.invalid
+  trustedProxies: []
+  canaryAgents: 1
+  agentRetention: 7d
+  secrets:
+    tls: ""
+    material: ""
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+  probes:
+    startup:
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 60
+    readiness:
+      periodSeconds: 5
+      timeoutSeconds: 3
+      failureThreshold: 2
+    liveness:
+      periodSeconds: 10
+      timeoutSeconds: 3
+      failureThreshold: 3
+  terminationGracePeriodSeconds: 30
+  podDisruptionBudget:
+    enabled: false
+    maxUnavailable: 1
+  service:
+    type: ClusterIP
+    port: 8443
+    agentPort: 8444
+    annotations: {}
+  ingress:
+    enabled: false
+    className: ""
+    annotations: {}
+    hosts: []
+    tls: []
+  networkPolicy:
+    apiFrom: []
+    agentsFrom: []
+    verificationEgress:
+      enabled: true
+      except:
+        - 10.0.0.0/8
+        - 172.16.0.0/12
+        - 192.168.0.0/16
+        - 100.64.0.0/10
+        - 169.254.0.0/16
+        - 127.0.0.0/8
+  podAnnotations: {}
+  podLabels: {}
+  nodeSelector: {}
+  tolerations: []
+  priorityClassName: ""
+  extraEnv: []
+
+migrations:
+  mode: hook
+  existingSecret: ""
+  backoffLimit: 3
+  activeDeadlineSeconds: 300
+  ttlSecondsAfterFinished: 86400
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+worker:
+  enabled: true
+  image:
+    repository: registry.invalid/waf-worker
+    tag: 0.0.0-dev
+    digest: ""
+    pullPolicy: IfNotPresent
+  replicas: 1
+  revisionHistoryLimit: 5
+  liveWrites: false
+  egressAllow: []
+  allowPrivate: []
+  feedUrl: ""
+  scopeRecheck: 60s
+  vault:
+    existingSecret: ""
+    copyImage:
+      repository: busybox
+      tag: 1.37.0
+      digest: sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+      pullPolicy: IfNotPresent
+  secrets:
+    server: ""
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+  probes:
+    startup:
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 60
+    readiness:
+      periodSeconds: 5
+      timeoutSeconds: 3
+      failureThreshold: 2
+    liveness:
+      periodSeconds: 10
+      timeoutSeconds: 3
+      failureThreshold: 3
+  terminationGracePeriodSeconds: 30
+  service:
+    type: ClusterIP
+    port: 8447
+    annotations: {}
+  networkPolicy:
+    feedFrom: []
+    adminFrom: []
+    providerEgress: []
+  podAnnotations: {}
+  podLabels: {}
+  nodeSelector: {}
+  tolerations: []
+  priorityClassName: ""
+  extraEnv: []
+
+web:
+  enabled: true
+  image:
+    repository: registry.invalid/waf-web
+    tag: 0.0.0-dev
+    digest: ""
+    pullPolicy: IfNotPresent
+  replicas: 1
+  revisionHistoryLimit: 5
+  controlUrl: ""
+  secrets:
+    tls: ""
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+  probes:
+    startup:
+      periodSeconds: 2
+      timeoutSeconds: 4
+      failureThreshold: 60
+    readiness:
+      periodSeconds: 5
+      timeoutSeconds: 4
+      failureThreshold: 2
+    liveness:
+      periodSeconds: 10
+      timeoutSeconds: 4
+      failureThreshold: 3
+  terminationGracePeriodSeconds: 30
+  podDisruptionBudget:
+    enabled: false
+    maxUnavailable: 1
+  service:
+    type: ClusterIP
+    port: 8443
+    annotations: {}
+  ingress:
+    enabled: false
+    className: ""
+    annotations: {}
+    hosts: []
+    tls: []
+  networkPolicy:
+    from: []
+    controlEgress: []
+  podAnnotations: {}
+  podLabels: {}
+  nodeSelector: {}
+  tolerations: []
+  priorityClassName: ""
+  extraEnv: []
+
+postgres:
+  external:
+    host: postgres.invalid
+    port: 5432
+    database: waf
+    superuser: postgres
+    egress:
+      to: []
+  demo:
+    enabled: false
+    image:
+      repository: postgres
+      tag: 18.7-alpine3.25
+      digest: sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+      pullPolicy: IfNotPresent
+    existingSecret: ""
+    storage:
+      size: 5Gi
+      storageClassName: ""
+    resources:
+      requests:
+        cpu: 250m
+        memory: 256Mi
+      limits:
+        cpu: "1"
+        memory: 1Gi
+
+valkey:
+  authSecret: ""
+  external:
+    host: valkey.invalid
+    port: 6379
+    egress:
+      to: []
+  demo:
+    enabled: false
+    image:
+      repository: valkey/valkey
+      tag: 9.2.2-alpine3.25
+      digest: sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a
+      pullPolicy: IfNotPresent
+    existingSecret: ""
+    maxmemory: 256mb
+    storage:
+      size: 1Gi
+      storageClassName: ""
+    resources:
+      requests:
+        cpu: 100m
+        memory: 320Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+clickhouse:
+  enabled: false
+  external:
+    url: https://clickhouse.invalid:8443
+    database: waf_analytics
+    egress:
+      to: []
+      port: 8443
+  secrets:
+    credentials: ""

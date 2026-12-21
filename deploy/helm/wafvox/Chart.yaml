@@ -1,0 +1,11 @@
+apiVersion: v2
+name: wafvox
+description: Scale profile for the endpoint-aware web application firewall with agents, control plane, worker and panel
+type: application
+version: 0.1.0
+appVersion: "0.0.0-dev"
+kubeVersion: ">=1.30.0-0"
+keywords:
+  - waf
+  - reverse-proxy
+  - security

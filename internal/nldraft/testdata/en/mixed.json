@@ -1,0 +1,11 @@
+{
+  "texts": [
+    "q is required ve single-valued",
+    "q zorunlu is required",
+    "page is an optional tam sayı",
+    "q must be at most 100 karakter",
+    "the q field is gerekli",
+    "accept only rakam",
+    "q is required ama page is optional"
+  ]
+}

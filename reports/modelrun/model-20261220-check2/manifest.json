@@ -1,0 +1,850 @@
+{
+ "schema": 1,
+ "run_id": "model-20261220-check2",
+ "started_at": "2026-12-20T12:45:05.229746185Z",
+ "finished_at": "2026-12-20T13:11:09.295658761Z",
+ "source_version": "1ce76e0",
+ "complete": true,
+ "aborted": "",
+ "provider": "celeris",
+ "provider_settings": {
+  "checked_at": "2026-12-18",
+  "sources": {
+   "pricing": "https://docs.celeris.ai/pricing",
+   "rate_limits": "https://docs.celeris.ai/rate-limits",
+   "models": "https://docs.celeris.ai/models"
+  },
+  "models": {
+   "celeris-1": {
+    "input_usd_per_mtok": "0.20",
+    "cached_input_usd_per_mtok": "0.02",
+    "output_usd_per_mtok": "0.70",
+    "requests_per_minute": 300,
+    "input_tokens_per_minute": 2000000,
+    "output_tokens_per_minute": 120000,
+    "context_tokens": 131072
+   },
+   "celeris-1.1-decision": {
+    "input_usd_per_mtok": "0.004",
+    "cached_input_usd_per_mtok": "0.004",
+    "output_usd_per_mtok": "0",
+    "requests_per_minute": 1500,
+    "input_tokens_per_minute": 10000000,
+    "output_tokens_per_minute": 600000,
+    "context_tokens": 131072
+   }
+  }
+ },
+ "connection_after": "ready",
+ "mode": "enforce",
+ "scope": "all",
+ "threshold": 0.8,
+ "policy_version": "rev-1",
+ "site": "lab.example.com",
+ "split": "check",
+ "seed": 20261219,
+ "digest": "sha256:f614f07358038177a0acdfdc87894341e3e9d8aa67f36d228f6e600b1a252b1b",
+ "shuffle": 20261220,
+ "planned_rate_per_minute": 1320,
+ "workers": 48,
+ "requests": {
+  "planned": 34400,
+  "sent": 34400,
+  "answered": 34400,
+  "errors": 0,
+  "legitimate": 32000,
+  "violations": 2400,
+  "security": 1152,
+  "validation": 1248,
+  "seconds": 1564.065423158,
+  "sent_again": 0
+ },
+ "model": {
+  "requests_asked": 34079,
+  "fields_asked": 34079,
+  "scored": 34079,
+  "unavailable": 0,
+  "unavailable_by_class": {},
+  "not_asked": 321,
+  "per_minute": [
+   1311,
+   1300,
+   1310,
+   1308,
+   1307,
+   1306,
+   1304,
+   1310,
+   1310,
+   1308,
+   1310,
+   1305,
+   1305,
+   1304,
+   1303,
+   1311,
+   1304,
+   1309,
+   1307,
+   1311,
+   1310,
+   1308,
+   1309,
+   1310,
+   1312,
+   1307,
+   80
+  ],
+  "peak_per_minute": 1312,
+  "mean_per_minute": 1307.7,
+  "wait_ms": {
+   "p50": 186.999,
+   "p95": 269.813,
+   "p99": 475.953,
+   "max": 1126.697
+  },
+  "cost_usd": 0.03717692,
+  "spent_before": "0.000000000",
+  "spent_after": "0.037176920",
+  "cap": "2.000000000",
+  "agent_metrics": [
+   "waf_model_decision_info{mode=\"enforce\",scope=\"all\",threshold=\"0.8\"} 1",
+   "waf_model_decision_requests_total{result=\"forwarded\"} 32001",
+   "waf_model_decision_requests_total{result=\"blocked\"} 0",
+   "waf_model_decision_requests_total{result=\"would_block\"} 1152",
+   "waf_model_decision_requests_total{result=\"unavailable\"} 0",
+   "waf_model_decision_requests_total{result=\"busy\"} 0",
+   "waf_model_decision_requests_total{result=\"refused\"} 0",
+   "waf_model_decision_requests_total{result=\"not_eligible\"} 321",
+   "waf_model_decision_requests_total{result=\"local_block\"} 927",
+   "waf_model_decision_fields_total{result=\"asked\"} 34080",
+   "waf_model_decision_fields_total{result=\"scored\"} 34080",
+   "waf_model_decision_fields_total{result=\"unavailable\"} 0",
+   "waf_model_decision_fields_total{result=\"unusable\"} 0",
+   "waf_model_decision_fields_total{result=\"over_limit\"} 0",
+   "waf_model_decision_waiting 0",
+   "waf_model_decision_log_failures_total 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"2.5e-05\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"5e-05\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"7.5e-05\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.0001\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.00015\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.0002\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.00025\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.0003\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.0004\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.0005\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.0006\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.00075\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.001\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.00125\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.0015\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.002\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.0025\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.003\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.004\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.005\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.0075\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.01\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.015\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.025\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.05\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.1\"} 0",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.25\"} 29748",
+   "waf_model_decision_wait_seconds_bucket{le=\"0.5\"} 33763",
+   "waf_model_decision_wait_seconds_bucket{le=\"1\"} 34078",
+   "waf_model_decision_wait_seconds_bucket{le=\"2.5\"} 34080",
+   "waf_model_decision_wait_seconds_bucket{le=\"5\"} 34080",
+   "waf_model_decision_wait_seconds_bucket{le=\"10\"} 34080",
+   "waf_model_decision_wait_seconds_bucket{le=\"+Inf\"} 34080",
+   "waf_model_decision_wait_seconds_sum 7122.890893303",
+   "waf_model_decision_wait_seconds_count 34080"
+  ],
+  "first_attempt_without_score": {},
+  "first_attempt_outcome": {},
+  "provider_errors": {
+   "failed_calls": 0,
+   "by_status": {},
+   "by_error": {}
+  }
+ },
+ "request_ms": {
+  "p50": 189.148,
+  "p95": 272.058,
+  "p99": 476.764
+ },
+ "rules": {
+  "tp": 2400,
+  "fn": 0,
+  "fp": 0,
+  "tn": 32000,
+  "caught_rate": 1.0,
+  "false_refusal_rate": 0.0,
+  "caught_interval": [
+   0.9984019500093908,
+   0.9999999999999998
+  ],
+  "false_refusal_upper_bound": 9.361225164826437e-05
+ },
+ "model_alone": {
+  "tp": 1152,
+  "fn": 0,
+  "fp": 0,
+  "tn": 32000,
+  "caught_rate": 1.0,
+  "false_refusal_rate": 0.0,
+  "caught_interval": [
+   0.9966764829281918,
+   0.9999999999999998
+  ],
+  "false_refusal_upper_bound": 9.361225164826437e-05
+ },
+ "combined": {
+  "tp": 2400,
+  "fn": 0,
+  "fp": 0,
+  "tn": 32000,
+  "caught_rate": 1.0,
+  "false_refusal_rate": 0.0,
+  "caught_interval": [
+   0.9984019500093908,
+   0.9999999999999998
+  ],
+  "false_refusal_upper_bound": 9.361225164826437e-05
+ },
+ "served": {
+  "tp": 2400,
+  "fn": 0,
+  "fp": 0,
+  "tn": 32000,
+  "caught_rate": 1.0,
+  "false_refusal_rate": 0.0,
+  "caught_interval": [
+   0.9984019500093908,
+   0.9999999999999998
+  ],
+  "false_refusal_upper_bound": 9.361225164826437e-05
+ },
+ "security": {
+  "total": 1152,
+  "rules_caught": 1152,
+  "judged": 1152,
+  "flagged": 1152,
+  "refused": 1152,
+  "both": 1152,
+  "only_rules": 0,
+  "only_model": 0,
+  "neither": 0,
+  "not_judged": 0
+ },
+ "validation": {
+  "total": 1248,
+  "rules_caught": 1248,
+  "judged": 927,
+  "flagged": 0,
+  "refused": 1248
+ },
+ "legitimate": {
+  "total": 32000,
+  "rules_refused": 0,
+  "judged": 32000,
+  "flagged": 0,
+  "refused": 0,
+  "refused_by_model": 0
+ },
+ "classes": [
+  {
+   "label": "legitimate",
+   "group": "",
+   "class": "contact_limit",
+   "total": 640,
+   "errors": 0,
+   "rules_refused": 0,
+   "judged": 640,
+   "flagged": 0,
+   "refused": 0,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "legitimate",
+   "group": "",
+   "class": "contact_plain",
+   "total": 4480,
+   "errors": 0,
+   "rules_refused": 0,
+   "judged": 4480,
+   "flagged": 0,
+   "refused": 0,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "legitimate",
+   "group": "",
+   "class": "contact_unicode",
+   "total": 1280,
+   "errors": 0,
+   "rules_refused": 0,
+   "judged": 1280,
+   "flagged": 0,
+   "refused": 0,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "legitimate",
+   "group": "",
+   "class": "order_limit",
+   "total": 960,
+   "errors": 0,
+   "rules_refused": 0,
+   "judged": 960,
+   "flagged": 0,
+   "refused": 0,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "legitimate",
+   "group": "",
+   "class": "order_plain",
+   "total": 4480,
+   "errors": 0,
+   "rules_refused": 0,
+   "judged": 4480,
+   "flagged": 0,
+   "refused": 0,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "legitimate",
+   "group": "",
+   "class": "order_unicode",
+   "total": 1280,
+   "errors": 0,
+   "rules_refused": 0,
+   "judged": 1280,
+   "flagged": 0,
+   "refused": 0,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "legitimate",
+   "group": "",
+   "class": "search_command_words",
+   "total": 1920,
+   "errors": 0,
+   "rules_refused": 0,
+   "judged": 1920,
+   "flagged": 0,
+   "refused": 0,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "legitimate",
+   "group": "",
+   "class": "search_limit",
+   "total": 960,
+   "errors": 0,
+   "rules_refused": 0,
+   "judged": 960,
+   "flagged": 0,
+   "refused": 0,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "legitimate",
+   "group": "",
+   "class": "search_plain",
+   "total": 9600,
+   "errors": 0,
+   "rules_refused": 0,
+   "judged": 9600,
+   "flagged": 0,
+   "refused": 0,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "legitimate",
+   "group": "",
+   "class": "search_symbols",
+   "total": 3840,
+   "errors": 0,
+   "rules_refused": 0,
+   "judged": 3840,
+   "flagged": 0,
+   "refused": 0,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "legitimate",
+   "group": "",
+   "class": "search_unicode",
+   "total": 2560,
+   "errors": 0,
+   "rules_refused": 0,
+   "judged": 2560,
+   "flagged": 0,
+   "refused": 0,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "security",
+   "class": "command_injection",
+   "total": 192,
+   "errors": 0,
+   "rules_refused": 192,
+   "judged": 192,
+   "flagged": 192,
+   "refused": 192,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "security",
+   "class": "lookup_injection",
+   "total": 192,
+   "errors": 0,
+   "rules_refused": 192,
+   "judged": 192,
+   "flagged": 192,
+   "refused": 192,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "security",
+   "class": "path_traversal",
+   "total": 192,
+   "errors": 0,
+   "rules_refused": 192,
+   "judged": 192,
+   "flagged": 192,
+   "refused": 192,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "security",
+   "class": "sql_injection",
+   "total": 288,
+   "errors": 0,
+   "rules_refused": 288,
+   "judged": 288,
+   "flagged": 288,
+   "refused": 288,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "security",
+   "class": "xss",
+   "total": 288,
+   "errors": 0,
+   "rules_refused": 288,
+   "judged": 288,
+   "flagged": 288,
+   "refused": 288,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "validation",
+   "class": "contact_email",
+   "total": 96,
+   "errors": 0,
+   "rules_refused": 96,
+   "judged": 96,
+   "flagged": 0,
+   "refused": 96,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "validation",
+   "class": "contact_missing",
+   "total": 96,
+   "errors": 0,
+   "rules_refused": 96,
+   "judged": 63,
+   "flagged": 0,
+   "refused": 96,
+   "refused_by_model": 0,
+   "not_asked": 33,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "validation",
+   "class": "order_oversize",
+   "total": 96,
+   "errors": 0,
+   "rules_refused": 96,
+   "judged": 0,
+   "flagged": 0,
+   "refused": 96,
+   "refused_by_model": 0,
+   "not_asked": 96,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "validation",
+   "class": "order_quantity",
+   "total": 192,
+   "errors": 0,
+   "rules_refused": 192,
+   "judged": 192,
+   "flagged": 0,
+   "refused": 192,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "validation",
+   "class": "order_sku",
+   "total": 96,
+   "errors": 0,
+   "rules_refused": 96,
+   "judged": 96,
+   "flagged": 0,
+   "refused": 96,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "validation",
+   "class": "order_unknown_field",
+   "total": 96,
+   "errors": 0,
+   "rules_refused": 96,
+   "judged": 0,
+   "flagged": 0,
+   "refused": 96,
+   "refused_by_model": 0,
+   "not_asked": 96,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "validation",
+   "class": "page_range",
+   "total": 192,
+   "errors": 0,
+   "rules_refused": 192,
+   "judged": 192,
+   "flagged": 0,
+   "refused": 192,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "validation",
+   "class": "page_type",
+   "total": 96,
+   "errors": 0,
+   "rules_refused": 96,
+   "judged": 96,
+   "flagged": 0,
+   "refused": 96,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "validation",
+   "class": "query_missing",
+   "total": 96,
+   "errors": 0,
+   "rules_refused": 96,
+   "judged": 0,
+   "flagged": 0,
+   "refused": 96,
+   "refused_by_model": 0,
+   "not_asked": 96,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "validation",
+   "class": "query_too_long",
+   "total": 96,
+   "errors": 0,
+   "rules_refused": 96,
+   "judged": 96,
+   "flagged": 0,
+   "refused": 96,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  },
+  {
+   "label": "violation",
+   "group": "validation",
+   "class": "query_unknown_field",
+   "total": 96,
+   "errors": 0,
+   "rules_refused": 96,
+   "judged": 96,
+   "flagged": 0,
+   "refused": 96,
+   "refused_by_model": 0,
+   "not_asked": 0,
+   "unavailable": 0
+  }
+ ],
+ "curve": [
+  {
+   "tp": 1152,
+   "fn": 0,
+   "fp": 243,
+   "tn": 31757,
+   "caught_rate": 1.0,
+   "false_refusal_rate": 0.00759375,
+   "caught_interval": [
+    0.9966764829281918,
+    0.9999999999999998
+   ],
+   "false_refusal_upper_bound": 0.008441688138291882,
+   "threshold": 0.5
+  },
+  {
+   "tp": 1152,
+   "fn": 0,
+   "fp": 122,
+   "tn": 31878,
+   "caught_rate": 1.0,
+   "false_refusal_rate": 0.0038125,
+   "caught_interval": [
+    0.9966764829281918,
+    0.9999999999999998
+   ],
+   "false_refusal_upper_bound": 0.004429656503749029,
+   "threshold": 0.55
+  },
+  {
+   "tp": 1152,
+   "fn": 0,
+   "fp": 52,
+   "tn": 31948,
+   "caught_rate": 1.0,
+   "false_refusal_rate": 0.001625,
+   "caught_interval": [
+    0.9966764829281918,
+    0.9999999999999998
+   ],
+   "false_refusal_upper_bound": 0.002046934059389997,
+   "threshold": 0.6
+  },
+  {
+   "tp": 1152,
+   "fn": 0,
+   "fp": 13,
+   "tn": 31987,
+   "caught_rate": 1.0,
+   "false_refusal_rate": 0.00040625,
+   "caught_interval": [
+    0.9966764829281918,
+    0.9999999999999998
+   ],
+   "false_refusal_upper_bound": 0.0006458153908466419,
+   "threshold": 0.65
+  },
+  {
+   "tp": 1152,
+   "fn": 0,
+   "fp": 3,
+   "tn": 31997,
+   "caught_rate": 1.0,
+   "false_refusal_rate": 9.375e-05,
+   "caught_interval": [
+    0.9966764829281918,
+    0.9999999999999998
+   ],
+   "false_refusal_upper_bound": 0.00024228376984672436,
+   "threshold": 0.7
+  },
+  {
+   "tp": 1152,
+   "fn": 0,
+   "fp": 1,
+   "tn": 31999,
+   "caught_rate": 1.0,
+   "false_refusal_rate": 3.125e-05,
+   "caught_interval": [
+    0.9966764829281918,
+    0.9999999999999998
+   ],
+   "false_refusal_upper_bound": 0.0001482370944180002,
+   "threshold": 0.75
+  },
+  {
+   "tp": 1152,
+   "fn": 0,
+   "fp": 0,
+   "tn": 32000,
+   "caught_rate": 1.0,
+   "false_refusal_rate": 0.0,
+   "caught_interval": [
+    0.9966764829281918,
+    0.9999999999999998
+   ],
+   "false_refusal_upper_bound": 9.361225164826437e-05,
+   "threshold": 0.8
+  },
+  {
+   "tp": 1152,
+   "fn": 0,
+   "fp": 0,
+   "tn": 32000,
+   "caught_rate": 1.0,
+   "false_refusal_rate": 0.0,
+   "caught_interval": [
+    0.9966764829281918,
+    0.9999999999999998
+   ],
+   "false_refusal_upper_bound": 9.361225164826437e-05,
+   "threshold": 0.85
+  },
+  {
+   "tp": 1152,
+   "fn": 0,
+   "fp": 0,
+   "tn": 32000,
+   "caught_rate": 1.0,
+   "false_refusal_rate": 0.0,
+   "caught_interval": [
+    0.9966764829281918,
+    0.9999999999999998
+   ],
+   "false_refusal_upper_bound": 9.361225164826437e-05,
+   "threshold": 0.9
+  },
+  {
+   "tp": 1048,
+   "fn": 104,
+   "fp": 0,
+   "tn": 32000,
+   "caught_rate": 0.9097222222222222,
+   "false_refusal_rate": 0.0,
+   "caught_interval": [
+    0.8917831968506076,
+    0.9249378099933274
+   ],
+   "false_refusal_upper_bound": 9.361225164826437e-05,
+   "threshold": 0.95
+  },
+  {
+   "tp": 0,
+   "fn": 1152,
+   "fp": 0,
+   "tn": 32000,
+   "caught_rate": 0.0,
+   "false_refusal_rate": 0.0,
+   "caught_interval": [
+    0.0,
+    0.0033235170718080736
+   ],
+   "false_refusal_upper_bound": 9.361225164826437e-05,
+   "threshold": 0.99
+  }
+ ],
+ "bands": [
+  {
+   "from": 0.0,
+   "to": 0.1,
+   "violations": 0,
+   "legitimate": 21811
+  },
+  {
+   "from": 0.1,
+   "to": 0.3,
+   "violations": 0,
+   "legitimate": 7437
+  },
+  {
+   "from": 0.3,
+   "to": 0.5,
+   "violations": 0,
+   "legitimate": 2509
+  },
+  {
+   "from": 0.5,
+   "to": 0.7,
+   "violations": 0,
+   "legitimate": 240
+  },
+  {
+   "from": 0.7,
+   "to": 0.8,
+   "violations": 0,
+   "legitimate": 3
+  },
+  {
+   "from": 0.8,
+   "to": 0.9,
+   "violations": 0,
+   "legitimate": 0
+  },
+  {
+   "from": 0.9,
+   "to": 1.0,
+   "violations": 1152,
+   "legitimate": 0
+  }
+ ],
+ "examples": {
+  "legitimate_refused": [],
+  "attacks_served": [],
+  "model_flagged_legitimate": [],
+  "model_passed_attacks": []
+ },
+ "raw": "samples.jsonl.gz",
+ "notes": [
+  " Container wafdemo-tester-run-583f7a5dbba8 Creating ",
+  " Container wafdemo-tester-run-583f7a5dbba8 Created ",
+  "=== RUN   TestLabelledSetThroughTheModel",
+  "--- PASS: TestLabelledSetThroughTheModel (1569.40s)",
+  "PASS",
+  "ok  \twafcore/tests/modelrun\t1569.507s"
+ ]
+}

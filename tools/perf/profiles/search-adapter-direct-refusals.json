@@ -1,0 +1,53 @@
+{
+  "id": "search-adapter-direct-refusals",
+  "title": "Search through the custom decision adapter with labelled refusals",
+  "section": "14.1 item 1 path 3, validation and security refusal mix",
+  "tier": "short",
+  "path": "decision-adapter",
+  "entry": "adapter",
+  "target": {
+    "service": "adapter",
+    "url_env": "ADAPTER_URL",
+    "server_name": "host",
+    "host_header": true,
+    "identity": false
+  },
+  "workload": {
+    "class": "search",
+    "mix": {
+      "normal": 0.8,
+      "validation": 0.1,
+      "security": 0.1
+    },
+    "seed": 20261244,
+    "body_bytes": [
+      0,
+      0
+    ],
+    "oversize_bytes": [
+      0,
+      0
+    ]
+  },
+  "rates": [
+    50,
+    250
+  ],
+  "duration_seconds": 15,
+  "warmup_seconds": 3,
+  "repetitions": 3,
+  "max_in_flight": 512,
+  "deadline_ms": 1000,
+  "sessions": 200,
+  "requires": [
+    "rates",
+    "latency",
+    "generator_cpu",
+    "origin_counter"
+  ],
+  "enforce_overhead_target": false,
+  "stack": {
+    "runnable": true,
+    "basis": "the adapter service listens on adapter:8443 on the edge network; a block decision inside an HTTP 200 answer of the decision service must not reach the shop"
+  }
+}

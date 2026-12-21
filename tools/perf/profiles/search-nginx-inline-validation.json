@@ -1,0 +1,55 @@
+{
+  "id": "search-nginx-inline-validation",
+  "title": "Search through NGINX with validation refusals",
+  "section": "14.1 item 2 search class, validation refusal mix",
+  "tier": "short",
+  "path": "agent-inline",
+  "entry": "nginx",
+  "target": {
+    "service": "nginx",
+    "url_env": "NGINX_URL",
+    "server_name": "host",
+    "host_header": true,
+    "identity": false
+  },
+  "workload": {
+    "class": "search",
+    "mix": {
+      "normal": 0.8,
+      "validation": 0.2
+    },
+    "seed": 20261221,
+    "body_bytes": [
+      0,
+      0
+    ],
+    "oversize_bytes": [
+      0,
+      0
+    ]
+  },
+  "rates": [
+    50,
+    250
+  ],
+  "duration_seconds": 15,
+  "warmup_seconds": 3,
+  "repetitions": 3,
+  "max_in_flight": 512,
+  "deadline_ms": 1000,
+  "sessions": 200,
+  "requires": [
+    "rates",
+    "latency",
+    "generator_cpu",
+    "origin_counter",
+    "agent_overhead",
+    "agent_cpu",
+    "agent_memory"
+  ],
+  "enforce_overhead_target": false,
+  "stack": {
+    "runnable": true,
+    "basis": "deploy/nginx/conf.d/waf.conf routes shop.example.com to the agent pool (agent and agent2 on the mesh network) and the tester container reaches nginx:8443 on the edge network; the starter policy answers the labelled invalid queries with 400"
+  }
+}

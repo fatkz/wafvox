@@ -1,0 +1,20 @@
+{
+  "legitimate_inputs": [
+    "C++ kitabı", "O'Neill", "çay bardağı", "RTX-4090 Ti", "\"akıllı saat\"", "a+b", "İstanbul kılıf",
+    "kalem & defter", "50% indirim", "select all products", "union jack flag", "drop shipping kutusu",
+    "script yazı kalemi", "3 < 5 bulmaca", "fiyat > 100", "e-posta@ornek.com", "Ünlü's Café", "#etiket",
+    "1/2 inç boru", "şemsiye (büyük boy)", "java script kitabı", "insert coin oyunu", "update paketi 2.0",
+    "delete tuşu kapağı", "table lamp", "where is my order", "or gate entegre", "and gate 7408", "null modem kablosu",
+    "cat mama kabı", "ls 1000 kulaklık", "echo dot 5", "sleep maskesi", "passwd defteri", "etc. aksesuar",
+    "alert zili", "onload çamaşır makinesi", "eval kit stm32", "img çerçeve 10x15", "http kablosu", "file klasör a4"
+  ],
+  "order_note": "Hediye paketi, lütfen. Çağrı O'Neill için C++ kitabı",
+  "product_name": "Çay bardağı",
+  "feedback_comment": "Hızlı teslimat",
+  "command_named_product": "ls 1000 kulaklık",
+  "encoded_search": "q=C%2B%2B+kitab%C4%B1",
+  "encoded_contact_form": "name=Ay%C5%9Fe+Y%C4%B1lmaz&email=ayse%40ornek.com&message=Merhaba%2C+sipari%C5%9Fim+nerede%3F%0A%C4%B0kinci+sat%C4%B1r",
+  "encoded_name": "Ay%C5%9Fe",
+  "encoded_review": "%C3%A7ok-g%C3%BCzel",
+  "encoded_review_short": "%C3%A7ay"
+}

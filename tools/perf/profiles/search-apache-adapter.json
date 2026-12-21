@@ -1,0 +1,52 @@
+{
+  "id": "search-apache-adapter",
+  "title": "Search through Apache and the custom decision adapter",
+  "section": "14.1 item 1 path 3",
+  "tier": "short",
+  "path": "decision-adapter",
+  "entry": "apache",
+  "target": {
+    "service": "apache",
+    "url_env": "APACHE_URL",
+    "server_name": "host",
+    "host_header": true,
+    "identity": false
+  },
+  "workload": {
+    "class": "search",
+    "mix": {
+      "normal": 1
+    },
+    "seed": 20261239,
+    "body_bytes": [
+      0,
+      0
+    ],
+    "oversize_bytes": [
+      0,
+      0
+    ]
+  },
+  "rates": [
+    50,
+    250
+  ],
+  "duration_seconds": 15,
+  "warmup_seconds": 3,
+  "repetitions": 3,
+  "max_in_flight": 512,
+  "deadline_ms": 1000,
+  "sessions": 200,
+  "requires": [
+    "rates",
+    "latency",
+    "generator_cpu",
+    "origin_counter"
+  ],
+  "enforce_overhead_target": false,
+  "stack": {
+    "runnable": false,
+    "basis": "deploy/apache/httpd.conf proxies only to the agent pool; the adapter is its own entry on the edge network and no upstream in Apache points at it",
+    "needs": "an upstream in Apache that proxies to adapter:8443 with the front certificate, in an isolated comparison stack"
+  }
+}

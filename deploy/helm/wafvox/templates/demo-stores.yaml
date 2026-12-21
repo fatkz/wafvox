@@ -1,0 +1,267 @@
+{{- if .Values.postgres.demo.enabled }}
+{{- $ctx := dict "root" $ "name" "postgres" }}
+{{- $p := .Values.postgres.demo }}
+{{- $name := include "wafvox.component" $ctx }}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+    deployment-profile: demo-only
+  annotations:
+    deployment-profile/notice: Single replica without backup or failover. Demo only, never for production data.
+spec:
+  replicas: 1
+  serviceName: {{ $name }}
+  selector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "wafvox.selector" $ctx | nindent 8 }}
+        deployment-profile: demo-only
+    spec:
+      serviceAccountName: {{ $name }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        {{- include "wafvox.podSecurity" (dict "uid" 70 "gid" 70) | nindent 8 }}
+      containers:
+        - name: postgres
+          image: {{ include "wafvox.image" $p.image }}
+          imagePullPolicy: {{ $p.image.pullPolicy }}
+          env:
+            - name: POSTGRES_DB
+              value: {{ .Values.postgres.external.database | quote }}
+            - name: POSTGRES_USER
+              value: {{ .Values.postgres.external.superuser | quote }}
+            - name: POSTGRES_PASSWORD_FILE
+              value: /run/secrets/waf/superuser_password
+            - name: POSTGRES_INITDB_ARGS
+              value: --auth-host=scram-sha-256 --auth-local=trust --encoding=UTF8 --locale=C.UTF-8
+          ports:
+            - name: postgres
+              containerPort: 5432
+              protocol: TCP
+          startupProbe:
+            exec:
+              command: ["pg_isready", "-q", "-U", {{ .Values.postgres.external.superuser | quote }}, "-d", {{ .Values.postgres.external.database | quote }}, "-h", "127.0.0.1"]
+            periodSeconds: 2
+            timeoutSeconds: 3
+            failureThreshold: 60
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-q", "-U", {{ .Values.postgres.external.superuser | quote }}, "-d", {{ .Values.postgres.external.database | quote }}, "-h", "127.0.0.1"]
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command: ["pg_isready", "-q", "-U", {{ .Values.postgres.external.superuser | quote }}, "-d", {{ .Values.postgres.external.database | quote }}, "-h", "127.0.0.1"]
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 6
+          resources:
+            {{- toYaml $p.resources | nindent 12 }}
+          securityContext:
+            {{- include "wafvox.containerSecurity" $ | nindent 12 }}
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql
+            - name: secrets
+              mountPath: /run/secrets/waf
+              readOnly: true
+            - name: run
+              mountPath: /var/run/postgresql
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: secrets
+          secret:
+            secretName: {{ include "wafvox.secretName" (dict "root" $ "value" $p.existingSecret "suffix" "postgres") }}
+            defaultMode: 288
+            items:
+              - key: superuser_password
+                path: superuser_password
+        - name: run
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Mi
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 64Mi
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        {{- with $p.storage.storageClassName }}
+        storageClassName: {{ . }}
+        {{- end }}
+        resources:
+          requests:
+            storage: {{ $p.storage.size }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+    deployment-profile: demo-only
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "wafvox.selector" $ctx | nindent 4 }}
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: postgres
+      protocol: TCP
+{{- end }}
+{{- if .Values.valkey.demo.enabled }}
+{{- $ctx := dict "root" $ "name" "valkey" }}
+{{- $v := .Values.valkey.demo }}
+{{- $name := include "wafvox.component" $ctx }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+    deployment-profile: demo-only
+data:
+  valkey.conf: |
+    bind 0.0.0.0
+    protected-mode yes
+    port 6379
+    dir /data
+    appendonly yes
+    appendfsync everysec
+    maxmemory {{ $v.maxmemory }}
+    maxmemory-policy noeviction
+    include /run/secrets/waf/auth.conf
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+    deployment-profile: demo-only
+  annotations:
+    deployment-profile/notice: Single replica without backup or failover. Demo only, never for production data.
+spec:
+  replicas: 1
+  serviceName: {{ $name }}
+  selector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "wafvox.selector" $ctx | nindent 8 }}
+        deployment-profile: demo-only
+      annotations:
+        checksum/config: {{ $v.maxmemory | sha256sum }}
+    spec:
+      serviceAccountName: {{ $name }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        {{- include "wafvox.podSecurity" (dict "uid" 999 "gid" 1000) | nindent 8 }}
+      containers:
+        - name: valkey
+          image: {{ include "wafvox.image" $v.image }}
+          imagePullPolicy: {{ $v.image.pullPolicy }}
+          command:
+            - valkey-server
+            - /etc/valkey/valkey.conf
+          ports:
+            - name: valkey
+              containerPort: 6379
+              protocol: TCP
+          startupProbe:
+            exec:
+              command: ["sh", "-c", "valkey-cli -h 127.0.0.1 ping 2>&1 | grep -Eq 'PONG|NOAUTH'"]
+            periodSeconds: 2
+            timeoutSeconds: 3
+            failureThreshold: 60
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "valkey-cli -h 127.0.0.1 ping 2>&1 | grep -Eq 'PONG|NOAUTH'"]
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command: ["sh", "-c", "valkey-cli -h 127.0.0.1 ping 2>&1 | grep -Eq 'PONG|NOAUTH'"]
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 6
+          resources:
+            {{- toYaml $v.resources | nindent 12 }}
+          securityContext:
+            {{- include "wafvox.containerSecurity" $ | nindent 12 }}
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: config
+              mountPath: /etc/valkey
+              readOnly: true
+            - name: secrets
+              mountPath: /run/secrets/waf
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: {{ $name }}
+        - name: secrets
+          secret:
+            secretName: {{ include "wafvox.secretName" (dict "root" $ "value" $v.existingSecret "suffix" "valkey") }}
+            defaultMode: 288
+            items:
+              - key: auth.conf
+                path: auth.conf
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        {{- with $v.storage.storageClassName }}
+        storageClassName: {{ . }}
+        {{- end }}
+        resources:
+          requests:
+            storage: {{ $v.storage.size }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+    deployment-profile: demo-only
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "wafvox.selector" $ctx | nindent 4 }}
+  ports:
+    - name: valkey
+      port: 6379
+      targetPort: valkey
+      protocol: TCP
+{{- end }}

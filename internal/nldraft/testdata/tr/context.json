@@ -1,0 +1,63 @@
+{
+  "cases": [
+    {
+      "text": "q zorunlu. şüpheli istekleri engelle. En fazla 10 karakter.",
+      "query": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "multi": false,
+          "max_length": 10
+        }
+      ]
+    },
+    {
+      "text": "q zorunlu. page güvenli olsun. En fazla 10 karakter.",
+      "query": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "multi": false
+        },
+        {
+          "name": "page",
+          "type": "string",
+          "required": false,
+          "multi": false,
+          "max_length": 10
+        }
+      ]
+    },
+    {
+      "text": "q zorunlu. page isteğe bağlı. Bu alan tam sayı.",
+      "query": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "multi": false
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "multi": false
+        }
+      ]
+    },
+    {
+      "text": "q zorunlu. q isteğe bağlı. tek değerli.",
+      "query": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "multi": false
+        }
+      ]
+    }
+  ],
+  "ambiguous": "q zorunlu. lutfen hizli calissin. En fazla 10 karakter."
+}

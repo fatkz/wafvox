@@ -1,0 +1,303 @@
+name: waf
+
+x-core-build: &core-build
+  context: .
+  dockerfile: deploy/docker/core.Dockerfile
+  args:
+    GO_IMAGE: ${GO_IMAGE}
+    RUNTIME_IMAGE: ${RUNTIME_IMAGE}
+    VERSION: ${WAF_VERSION:-0.0.0-dev}
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  restart: unless-stopped
+
+services:
+  setup:
+    build:
+      <<: *core-build
+      target: setup
+    image: local/waf-setup:dev
+    profiles:
+      - setup
+    user: "0:0"
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      SETUP_DIR: /secrets
+    volumes:
+      - secrets:/secrets
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 256m
+
+  postgres:
+    image: ${POSTGRES_IMAGE}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: waf
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/waf/superuser_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=trust --encoding=UTF8 --locale=C.UTF-8
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: postgres
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-U", "postgres", "-d", "waf", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 2g
+
+  redis:
+    image: ${VALKEY_IMAGE}
+    restart: unless-stopped
+    command: ["valkey-server", "/etc/valkey/valkey.conf"]
+    volumes:
+      - ./deploy/valkey/valkey.conf:/etc/valkey/valkey.conf:ro
+      - redisdata:/data
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: redis
+    networks:
+      - state
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli -h 127.0.0.1 ping 2>&1 | grep -Eq 'PONG|NOAUTH'"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512m
+
+  migrate:
+    build:
+      <<: *core-build
+      target: control
+    image: local/waf-control:dev
+    profiles:
+      - setup
+    command: ["migrate"]
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PGHOST: postgres
+      PGDATABASE: waf
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: migrate
+    networks:
+      - data
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 256m
+
+  control:
+    <<: *hardening
+    build:
+      <<: *core-build
+      target: control
+    image: local/waf-control:dev
+    environment:
+      PRODUCT_NAME: ${PRODUCT_NAME:-}
+      PGHOST: postgres
+      PGDATABASE: waf
+      CONTROL_PUBLIC_URL: ${CONTROL_PUBLIC_URL:?set CONTROL_PUBLIC_URL to the address users reach the control plane at}
+      CONTROL_LINK_URL: ${PANEL_PUBLIC_URL:?set PANEL_PUBLIC_URL to the address users reach the panel at}
+      CONTROL_ALLOWED_ORIGINS: ${PANEL_PUBLIC_URL:?set PANEL_PUBLIC_URL to the address users reach the panel at}
+      CONTROL_TRUSTED_PROXIES: ${PANEL_SUBNET:-172.31.248.0/28}
+      CONTROL_AI_MONTHLY_CAP_USD: ${CONTROL_AI_MONTHLY_CAP_USD:-0}
+      CONTROL_AI_WORKERS: ${CONTROL_AI_WORKERS:-2}
+      CONTROL_AI_ENDPOINT_ALLOW: ${CONTROL_AI_ENDPOINT_ALLOW:-}
+      CONTROL_AI_PANEL_CONNECTIONS: ${CONTROL_AI_PANEL_CONNECTIONS:-}
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    ports:
+      - "${PUBLISH_ADDRESS:-127.0.0.1}:${CONTROL_PORT:-8443}:8443"
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: control
+      - controlstate:/var/lib/waf-control
+    networks:
+      - edge
+      - data
+      - ctl
+      - panel
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/app/control", "healthcheck"]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 1g
+
+  worker:
+    <<: *hardening
+    build:
+      <<: *core-build
+      target: worker
+    image: local/waf-worker:dev
+    command: ["serve"]
+    environment:
+      PRODUCT_NAME: ${PRODUCT_NAME:-}
+      WORKER_TENANT: ${WAF_TENANT:?set WAF_TENANT to the tenant label of the protected scope}
+      WORKER_ENVIRONMENT: ${WAF_ENVIRONMENT:?set WAF_ENVIRONMENT to the environment label of the protected scope}
+      WORKER_REDIS_ADDR: redis:6379
+      WORKER_VAULT_DIR: /var/lib/waf-worker/vault
+      WORKER_EGRESS_ALLOW: ${WORKER_EGRESS_ALLOW:-}
+      WORKER_LIVE_WRITES: ${WORKER_LIVE_WRITES:-0}
+      WORKER_FEED_URL: ${WORKER_FEED_URL:-}
+    tmpfs:
+      - /tmp:size=16m,mode=1777,noexec,nosuid,nodev
+    ports:
+      - "${PUBLISH_ADDRESS:-127.0.0.1}:${FEED_PORT:-9447}:8447"
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: worker
+      - workervault:/var/lib/waf-worker/vault
+    networks:
+      - state
+      - worker_edge
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/app/worker", "healthcheck"]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512m
+
+  web:
+    <<: *hardening
+    build:
+      context: web
+      dockerfile: Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE}
+    image: local/waf-web:dev
+    environment:
+      PRODUCT_NAME: ${PRODUCT_NAME:-}
+      CONTROL_INTERNAL_URL: https://control:8443
+      NODE_EXTRA_CA_CERTS: /run/secrets/waf/ca.crt
+      TLS_CERT_FILE: /run/secrets/waf/tls.crt
+      TLS_KEY_FILE: /run/secrets/waf/tls.key
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+      - /app/.next/cache:size=64m,mode=1777,noexec,nosuid,nodev
+    ports:
+      - "${PUBLISH_ADDRESS:-127.0.0.1}:${WEB_PORT:-8442}:8443"
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: web
+    networks:
+      - edge
+      - panel
+    depends_on:
+      control:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "server.mjs", "healthcheck"]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 768m
+
+networks:
+  edge: {}
+  worker_edge: {}
+  panel:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+        - subnet: ${PANEL_SUBNET:-172.31.248.0/28}
+  data:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  state:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  ctl:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+
+volumes:
+  secrets: {}
+  pgdata: {}
+  redisdata: {}
+  controlstate: {}
+  workervault: {}

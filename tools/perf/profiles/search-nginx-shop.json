@@ -1,0 +1,51 @@
+{
+  "id": "search-nginx-shop",
+  "title": "Search through NGINX straight to the shop, without an agent",
+  "section": "14.1 item 1 path 1, item 2 search class",
+  "tier": "short",
+  "path": "reference",
+  "entry": "nginx",
+  "target": {
+    "service": "nginx",
+    "url_env": "NGINX_URL",
+    "server_name": "host",
+    "host_header": true,
+    "identity": false
+  },
+  "workload": {
+    "class": "search",
+    "mix": {
+      "normal": 1
+    },
+    "seed": 20261219,
+    "body_bytes": [
+      0,
+      0
+    ],
+    "oversize_bytes": [
+      0,
+      0
+    ]
+  },
+  "rates": [
+    50,
+    250
+  ],
+  "duration_seconds": 15,
+  "warmup_seconds": 3,
+  "repetitions": 3,
+  "max_in_flight": 512,
+  "deadline_ms": 1000,
+  "sessions": 200,
+  "requires": [
+    "rates",
+    "latency",
+    "generator_cpu"
+  ],
+  "enforce_overhead_target": false,
+  "stack": {
+    "runnable": false,
+    "basis": "deploy/nginx/conf.d/waf.conf has no route to the shop, the nginx container is not on the origin network and the shop accepts only the client certificates of agent, adapter and tester",
+    "needs": "an isolated reference stack in which NGINX holds an origin client certificate and a virtual host that proxies to shop:8443; it must never exist in the production profile"
+  }
+}

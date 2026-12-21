@@ -1,0 +1,13 @@
+wafvox
+Copyright 2026 The wafvox authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes or depends on third-party software under their own licences, among them:
+- OWASP Coraza and the OWASP Core Rule Set (Apache-2.0)
+- cel-go (Apache-2.0)
+- pgx (MIT)
+- go-redis (BSD-2-Clause)
+- Next.js, React and Tailwind CSS (MIT)
+
+The complete, machine-checked list is produced by `tools/licenses` and `web/scripts/licenses.mjs`.

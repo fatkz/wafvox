@@ -1,0 +1,60 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1200
+    }
+  ],
+  "host": [
+    "tests/stage02/host"
+  ],
+  "go": [
+    {
+      "service": "gotools",
+      "packages": [
+        "./internal/ids",
+        "./internal/policy",
+        "./internal/starter",
+        "./internal/telemetry",
+        "./cmd/loadgen"
+      ]
+    },
+    {
+      "name": "engine allocations without the race detector",
+      "service": "gotools",
+      "flags": [
+        "-run",
+        "^(TestPromptScanDoesNotAllocate|TestAdversarialInputIsScannedInBoundedWork|TestSentenceMarksDoNotGrowTheScanState)$"
+      ],
+      "packages": [
+        "./internal/engine"
+      ]
+    },
+    {
+      "service": "gotools",
+      "flags": [
+        "-race",
+        "-skip",
+        "^(TestPromptScanDoesNotAllocate|TestAdversarialInputIsScannedInBoundedWork|TestSentenceMarksDoNotGrowTheScanState)$"
+      ],
+      "packages": [
+        "./internal/engine",
+        "./internal/gateway"
+      ]
+    },
+    {
+      "service": "tester",
+      "packages": [
+        "./tests/stage02"
+      ]
+    }
+  ],
+  "stack": [
+    "agent"
+  ]
+}

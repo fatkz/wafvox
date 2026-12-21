@@ -1,0 +1,370 @@
+x-agent-test-env: &agent-test-env
+  AGENT_API_DECIDERS: adapter,tester-decider,tester-limited
+  AGENT_API_MANAGERS: control,tester-manager
+  AGENT_API_QUOTAS: tester-limited=5
+  AGENT_REVIEW_POLL: 2s
+
+x-own: &own
+  - /bin/sh
+  - -c
+  - >-
+    status=0; "$$@" || status=$$?; owner=$$(stat -c %u:%g .);
+    [ "$$owner" = 0:0 ] || find . \( -name node_modules -o -name .next -o -name .git -o -name .local \) -prune -o -user 0 -exec chown -h "$$owner" {} + 2>/dev/null || true;
+    exit $$status
+  - own
+
+services:
+  setup:
+    environment:
+      CELERIS_API_KEY: ""
+  control:
+    environment:
+      CONTROL_TEST_HOOKS: "1"
+      CONTROL_SIGNUP: open
+      CONTROL_DEMO_HOSTS: shop.example.com,lab.example.com
+      CONTROL_ATTEMPT_SCALE: "200"
+      CONTROL_LINK_URL: https://localhost:${WEB_PORT:-8442}
+      CONTROL_ALLOWED_ORIGINS: https://localhost:${WEB_PORT:-8442},https://web:8443
+      CELERIS_KEY_FILE: /run/secrets/waf/test/celeris_api_key
+      CONTROL_AI_MONTHLY_CAP_USD: "5"
+      SSL_CERT_FILE: /run/secrets/waf/ca.crt
+      CONTROL_ALERT_WEBHOOK_ALLOW: hooksim:8443
+      CONTROL_AI_ENDPOINT_ALLOW: aisim:443
+      CONTROL_ALERT_INTERVAL: ${CONTROL_ALERT_INTERVAL:-2s}
+      CONTROL_ALERT_POLL: 1s
+      CONTROL_USAGE_SETTLE: 3s
+      CONTROL_USAGE_REQUESTS_PER_MINUTE: 600
+      CONTROL_SIGNAL_LAG: 1m
+      CONTROL_SIGNAL_GAP_AFTER: 2s
+    networks:
+      - model
+      - hooks
+    depends_on:
+      aisim:
+        condition: service_healthy
+      hooksim:
+        condition: service_healthy
+  agent:
+    environment: *agent-test-env
+  agent2:
+    environment: *agent-test-env
+  labagent:
+    extends:
+      file: docker-compose.yml
+      service: agent2
+    environment:
+      <<: *agent-test-env
+      AGENT_BOOTSTRAP: "off"
+      AGENT_TENANT: lab
+      AGENT_ENVIRONMENT: lab
+      AGENT_SITE: lab
+      AGENT_ORIGIN_URL: https://shop:8443
+      AGENT_ORIGIN_SERVER_NAME: shop
+      AGENT_DEMO_ENROLL: "0"
+      AGENT_NAME: lab-1
+      AGENT_ENTRY_ADDRESS: shop.example.com:443=nginx:8443,shop.example.com:8443=labagent:8443
+      AGENT_LINK_INTERVAL: 1s
+      AGENT_TEST_HOOKS: "1"
+      AGENT_HEALTH_PATH: /healthz
+      AGENT_AUTOMATION: "1"
+      AGENT_ENFORCE_TARGETS: sim-waf
+      AGENT_PROTECTED_IPS: none
+      AGENT_IMAGE_TIMEOUT: 400ms
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: agent
+      - labstate:/var/lib/waf-agent
+    networks:
+      mesh:
+        ipv4_address: ${LAB_MESH_ADDRESS-172.31.251.13}
+  wafsim:
+    image: ${GO_IMAGE}
+    working_dir: /src
+    user: "0:0"
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    command: ["sh", "-c", "go build -o /run/sim/wafsim ./tests/cmd/wafsim && exec /run/sim/wafsim"]
+    environment:
+      GOFLAGS: -mod=readonly -buildvcs=false
+      GOCACHE: /cache/build
+      GOMODCACHE: /cache/mod
+      CGO_ENABLED: "0"
+      SIM_TLS_CERT: /run/secrets/waf/sim/tls.crt
+      SIM_TLS_KEY: /run/secrets/waf/sim/tls.key
+      SIM_CA_FILE: /run/secrets/waf/ca.crt
+      SIM_BASE_URL: https://wafsim.test:8443
+      SIM_HOST: lab.example.com
+      SIM_ENVIRONMENT: lab
+      SIM_VAULT_DIR: /sim/vault
+      SIM_ENDPOINTS_FILE: /sim/endpoints.json
+      SIM_FEED_URL: https://labworker:8447
+    tmpfs:
+      - /tmp:size=256m,mode=1777,nosuid,nodev
+      - /run/sim:size=128m,mode=0755,exec,nosuid,nodev
+    volumes:
+      - .:/src:ro
+      - gocache:/cache
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: tester
+      - simshare:/sim
+    networks:
+      sim:
+        aliases:
+          - wafsim.test
+    healthcheck:
+      test: ["CMD", "/run/sim/wafsim", "healthcheck"]
+      interval: 3s
+      timeout: 5s
+      retries: 100
+  aisim:
+    image: ${GO_IMAGE}
+    working_dir: /src
+    user: "0:0"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    command: ["sh", "-c", "go build -o /run/sim/aisim ./tests/cmd/aisim && exec /run/sim/aisim"]
+    environment:
+      GOFLAGS: -mod=readonly -buildvcs=false
+      GOCACHE: /cache/build
+      GOMODCACHE: /cache/mod
+      CGO_ENABLED: "0"
+      AISIM_LISTEN: ":443"
+      AISIM_CERT_FILE: /run/secrets/waf/aisim/tls.crt
+      AISIM_KEY_PEM_FILE: /run/secrets/waf/aisim/tls.key
+      AISIM_KEY_FILE: /run/secrets/waf/aisim/api_key
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: "0"
+    tmpfs:
+      - /tmp:size=256m,mode=1777,nosuid,nodev
+      - /run/sim:size=128m,mode=0755,exec,nosuid,nodev
+    volumes:
+      - .:/src:ro
+      - gocache:/cache
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: tester
+    networks:
+      model:
+        aliases:
+          - inference.celeris.ai
+    healthcheck:
+      test: ["CMD", "/run/sim/aisim", "healthcheck"]
+      interval: 3s
+      timeout: 5s
+      retries: 100
+  hooksim:
+    image: ${GO_IMAGE}
+    working_dir: /src
+    user: "0:0"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    command: ["sh", "-c", "go build -o /run/sim/hooksim ./tests/cmd/hooksim && exec /run/sim/hooksim"]
+    environment:
+      GOFLAGS: -mod=readonly -buildvcs=false
+      GOCACHE: /cache/build
+      GOMODCACHE: /cache/mod
+      CGO_ENABLED: "0"
+      HOOKSIM_LISTEN: ":8443"
+      HOOKSIM_CERT_FILE: /run/secrets/waf/tls.crt
+      HOOKSIM_KEY_PEM_FILE: /run/secrets/waf/tls.key
+    tmpfs:
+      - /tmp:size=256m,mode=1777,nosuid,nodev
+      - /run/sim:size=128m,mode=0755,exec,nosuid,nodev
+    volumes:
+      - .:/src:ro
+      - gocache:/cache
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: tester/hooksim
+    networks:
+      - hooks
+    healthcheck:
+      test: ["CMD", "/run/sim/hooksim", "healthcheck"]
+      interval: 3s
+      timeout: 5s
+      retries: 100
+  labworker:
+    extends:
+      file: docker-compose.yml
+      service: worker
+    ports: !reset []
+    environment:
+      WORKER_TENANT: lab
+      WORKER_ENVIRONMENT: lab
+      WORKER_ID: lab-worker-1
+      WORKER_VAULT_DIR: /sim/vault
+      WORKER_ENDPOINTS_FILE: /sim/endpoints.json
+      WORKER_EXTRA_CA_FILE: /run/secrets/waf/server/ca.crt
+      WORKER_EGRESS_ALLOW: wafsim.test:8443
+      WORKER_ALLOW_PRIVATE: ${SIM_SUBNET:-172.31.249.0/24}
+      WORKER_LIVE_WRITES: "1"
+      WORKER_SCOPE_RECHECK: 1s
+      WORKER_TEST_HOOKS: "1"
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: worker
+      - simshare:/sim:ro
+    networks:
+      - state
+      - sim
+    depends_on:
+      redis:
+        condition: service_healthy
+      wafsim:
+        condition: service_healthy
+  labworker2:
+    extends:
+      service: labworker
+    ports: !reset []
+    environment:
+      WORKER_ID: lab-worker-2
+    depends_on:
+      redis:
+        condition: service_healthy
+      wafsim:
+        condition: service_healthy
+  browser:
+    image: ${PLAYWRIGHT_IMAGE}
+    profiles:
+      - test
+    working_dir: /web
+    init: true
+    entrypoint: *own
+    ipc: host
+    environment:
+      CI: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      npm_config_update_notifier: "false"
+      npm_config_fund: "false"
+      npm_config_audit: "false"
+    volumes:
+      - ./web:/web
+      - browsermodules:/web/node_modules
+      - browsernext:/web/.next
+      - browsernpm:/root/.npm
+    networks:
+      - edge
+      - sim
+  tester:
+    image: ${GO_IMAGE}
+    profiles:
+      - test
+    working_dir: /src
+    environment:
+      GOFLAGS: -mod=readonly -buildvcs=false
+      GOCACHE: /cache/build
+      GOMODCACHE: /cache/mod
+      CGO_ENABLED: "0"
+      SECRETS_DIR: /run/secrets/waf
+      SHOP_URL: https://shop:8443
+      SHOP_HOOKS_URL: https://shop:9443
+      GATEWAY_URL: https://agent:8443
+      GATEWAY_HOST: shop.example.com
+      AGENT_ADMIN_URL: https://agent:9444
+      AGENT_ADMIN_URLS: https://agent:9444,https://agent2:9444
+      NGINX_URL: https://nginx:8443
+      NGINX_TRUSTED_URL: https://nginx-cdn:8443
+      APACHE_URL: https://apache:8443
+      APACHE_TRUSTED_URL: https://apache-cdn:8443
+      ADAPTER_URL: https://adapter:8443
+      CONTROL_URL: https://control:8443
+      CONTROL_AGENT_URL: https://control:8444
+      CONTROL_HOOKS_URL: https://control:9443
+      CONTROL_PUBLIC_URL: https://localhost:${CONTROL_PORT:-8443}
+      AGENT_API_URLS: https://agent:8445,https://agent2:8445
+      LAB_AGENT_URL: https://labagent:8443
+      LAB_AGENT_ADMIN_URL: https://labagent:9444
+      LAB_WORKER_ADMIN_URLS: https://labworker:9447,https://labworker2:9447
+      WAFSIM_URL: https://wafsim:8443
+      AISIM_URL: https://aisim:443
+      HOOKSIM_URL: https://hooksim:8443
+      WEB_URL: https://web:8443
+      PGHOST: postgres
+      PGDATABASE: waf
+      PGDATABASE_SCRATCH: wafscratch
+      REDIS_ADDR: redis:6379
+    volumes:
+      - .:/src:ro
+      - gocache:/cache
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: tester
+    networks:
+      - edge
+      - origin
+      - data
+      - state
+      - cdn
+      - ctl
+      - sim
+      - model
+      - hooks
+
+networks:
+  hooks:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+        - subnet: ${HOOKS_SUBNET:-172.31.246.0/28}
+  model:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+        - subnet: ${MODEL_SUBNET:-172.31.247.0/28}
+  sim:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+        - subnet: ${SIM_SUBNET:-172.31.249.0/24}
+
+volumes:
+  gocache: {}
+  labstate: {}
+  simshare: {}
+  browsermodules: {}
+  browsernext: {}
+  browsernpm: {}

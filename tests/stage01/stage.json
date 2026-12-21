@@ -1,0 +1,39 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1200
+    }
+  ],
+  "host": [
+    "tests/stage01/host"
+  ],
+  "go": [
+    {
+      "service": "gotools",
+      "packages": [
+        "./internal/localpki",
+        "./internal/tlsx",
+        "./internal/store",
+        "./migrations",
+        "./cmd/setup",
+        "./cmd/shop"
+      ]
+    },
+    {
+      "service": "tester",
+      "packages": [
+        "./tests/stage01"
+      ]
+    }
+  ],
+  "inputs": [
+    "deploy/**",
+    "scripts/**"
+  ]
+}

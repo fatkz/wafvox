@@ -1,0 +1,1574 @@
+[
+  {
+    "name": "01 required",
+    "text": "q zorunlu.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "02 required",
+    "text": "q gerekli.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "03 required",
+    "text": "q şart.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "04 required",
+    "text": "q zorunludur",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "05 required",
+    "text": "`q` zorunlu olsun.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "06 required",
+    "text": "\"q\" parametresi zorunludur.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "07 required",
+    "text": "q boş bırakılamaz.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "08 required + single",
+    "text": "q ZORUNLU VE TEK DEĞERLİ.",
+    "kinds": [
+      "required",
+      "single"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "09 optional",
+    "text": "page isteğe bağlı.",
+    "kinds": [
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "10 optional",
+    "text": "page İSTEĞE BAĞLI.",
+    "kinds": [
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "11 optional",
+    "text": "page opsiyonel.",
+    "kinds": [
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "12 optional",
+    "text": "page zorunlu değil.",
+    "kinds": [
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "13 optional",
+    "text": "page'in değeri isteğe bağlıdır.",
+    "kinds": [
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "14 single",
+    "text": "q tek değerli.",
+    "kinds": [
+      "single"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "15 single",
+    "text": "q bir kez gönderilebilir.",
+    "kinds": [
+      "single"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "16 single",
+    "text": "q yalnızca bir kez gönderilebilir.",
+    "kinds": [
+      "single"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "17 single",
+    "text": "q tekrarlanamaz.",
+    "kinds": [
+      "single"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "18 multi",
+    "text": "tag çok değerli.",
+    "kinds": [
+      "multi"
+    ],
+    "query": [
+      {
+        "name": "tag",
+        "type": "string",
+        "required": false,
+        "multi": true
+      }
+    ]
+  },
+  {
+    "name": "19 multi",
+    "text": "tag birden fazla değer alabilir.",
+    "kinds": [
+      "multi"
+    ],
+    "query": [
+      {
+        "name": "tag",
+        "type": "string",
+        "required": false,
+        "multi": true
+      }
+    ]
+  },
+  {
+    "name": "20 multi",
+    "text": "tag tekrarlanabilir.",
+    "kinds": [
+      "multi"
+    ],
+    "query": [
+      {
+        "name": "tag",
+        "type": "string",
+        "required": false,
+        "multi": true
+      }
+    ]
+  },
+  {
+    "name": "21 multi",
+    "text": "tag birden çok kez gönderilebilir.",
+    "kinds": [
+      "multi"
+    ],
+    "query": [
+      {
+        "name": "tag",
+        "type": "string",
+        "required": false,
+        "multi": true
+      }
+    ]
+  },
+  {
+    "name": "22 type",
+    "text": "q metin.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "23 type",
+    "text": "q yazıdır.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "24 type",
+    "text": "q string türünde olmalı.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "25 type",
+    "text": "page tam sayı.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "26 type",
+    "text": "page tamsayıdır.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "27 type",
+    "text": "page integer.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "28 type",
+    "text": "page bir tam sayıdır.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "29 type",
+    "text": "price sayı.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "price",
+        "type": "number",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "30 type",
+    "text": "price ondalık sayıdır.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "price",
+        "type": "number",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "31 type",
+    "text": "price number tipinde.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "price",
+        "type": "number",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "32 type",
+    "text": "active mantıksal.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "33 type",
+    "text": "active boolean.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "34 type",
+    "text": "active evet-hayır değeridir.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "35 length",
+    "text": "q 1–100 karakter.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 1,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "36 length",
+    "text": "q 1-100 karakter olmalı.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 1,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "37 length",
+    "text": "q 1—100 karakter kabul et.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 1,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "38 length",
+    "text": "q 1 - 100 karakter uzunluğunda olmalıdır.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 1,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "39 length",
+    "text": "q 1 ile 100 karakter arasında olmalı.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 1,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "40 length",
+    "text": "q 1 ile 100 arası karakter.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 1,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "41 length",
+    "text": "q en fazla 100 karakter.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "42 length",
+    "text": "q en az 3 karakter olsun.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 3
+      }
+    ]
+  },
+  {
+    "name": "43 length",
+    "text": "q 100 karakteri geçmesin.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "44 length",
+    "text": "q'nun uzunluğu 1.000 karakteri geçmesin.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 1000
+      }
+    ]
+  },
+  {
+    "name": "45 length",
+    "text": "q en az 3, en fazla 20 karakter olmalı.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 3,
+        "max_length": 20
+      }
+    ]
+  },
+  {
+    "name": "46 length + length",
+    "text": "q en az 3 karakter ve en fazla 20 karakter olmalı.",
+    "kinds": [
+      "length",
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 3,
+        "max_length": 20
+      }
+    ]
+  },
+  {
+    "name": "47 length",
+    "text": "q tam 8 karakter olmalı.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 8,
+        "max_length": 8
+      }
+    ]
+  },
+  {
+    "name": "48 length",
+    "text": "q 100 karakterden uzun olamaz.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "49 length",
+    "text": "q 3 karakterden kısa olamaz.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 3
+      }
+    ]
+  },
+  {
+    "name": "50 length",
+    "text": "q en fazla 2048 karakter.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 2048
+      }
+    ]
+  },
+  {
+    "name": "51 type + range",
+    "text": "page tam sayı. 1–100 aralığında.",
+    "kinds": [
+      "type",
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 100
+      }
+    ]
+  },
+  {
+    "name": "52 range",
+    "text": "page 1 ile 100 arasında olmalı.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 100
+      }
+    ]
+  },
+  {
+    "name": "53 range",
+    "text": "page 1-100 arası.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 100
+      }
+    ]
+  },
+  {
+    "name": "54 range",
+    "text": "page 1 ve 100 arasındadır.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 100
+      }
+    ]
+  },
+  {
+    "name": "55 range",
+    "text": "page en az 1.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1
+      }
+    ]
+  },
+  {
+    "name": "56 range",
+    "text": "page en fazla 1.000.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "maximum": 1000
+      }
+    ]
+  },
+  {
+    "name": "57 range",
+    "text": "page 1'den küçük olamaz.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1
+      }
+    ]
+  },
+  {
+    "name": "58 range",
+    "text": "page’in değeri 1’den küçük olamaz.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1
+      }
+    ]
+  },
+  {
+    "name": "59 range",
+    "text": "page 100'ü geçmesin.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "maximum": 100
+      }
+    ]
+  },
+  {
+    "name": "60 range",
+    "text": "page'in değeri en az 1 ve en fazla 50 olsun.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 50
+      }
+    ]
+  },
+  {
+    "name": "61 range",
+    "text": "offset -10 ile 10 arasında.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "offset",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": -10,
+        "maximum": 10
+      }
+    ]
+  },
+  {
+    "name": "62 type + range",
+    "text": "price ondalık. price 0 ile 1.000.000 arasında.",
+    "kinds": [
+      "type",
+      "range"
+    ],
+    "query": [
+      {
+        "name": "price",
+        "type": "number",
+        "required": false,
+        "multi": false,
+        "minimum": 0,
+        "maximum": 1000000
+      }
+    ]
+  },
+  {
+    "name": "63 enum",
+    "text": "sort yalnızca asc veya desc olabilir.",
+    "kinds": [
+      "enum"
+    ],
+    "query": [
+      {
+        "name": "sort",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "64 enum",
+    "text": "sort değerleri: asc, desc, newest.",
+    "kinds": [
+      "enum"
+    ],
+    "query": [
+      {
+        "name": "sort",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "enum": [
+          "asc",
+          "desc",
+          "newest"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "65 enum",
+    "text": "sort sadece \"price asc\", 'price desc' ya da name olabilir.",
+    "kinds": [
+      "enum"
+    ],
+    "query": [
+      {
+        "name": "sort",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "enum": [
+          "price asc",
+          "price desc",
+          "name"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "66 enum",
+    "text": "size yalnızca 10, 20 veya 50 olabilir.",
+    "kinds": [
+      "enum"
+    ],
+    "query": [
+      {
+        "name": "size",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "enum": [
+          "10",
+          "20",
+          "50"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "67 type + enum",
+    "text": "size tam sayı. size yalnızca 10, 20 veya 50 olabilir.",
+    "kinds": [
+      "type",
+      "enum"
+    ],
+    "query": [
+      {
+        "name": "size",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "enum": [
+          "10",
+          "20",
+          "50"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "68 enum",
+    "text": "sort-by izinli değerler: name, price.",
+    "kinds": [
+      "enum"
+    ],
+    "query": [
+      {
+        "name": "sort-by",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "enum": [
+          "name",
+          "price"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "69 deny_html",
+    "text": "q HTML içermesin.",
+    "kinds": [
+      "deny_html"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "deny": [
+          "html_tag"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "70 required + deny_html",
+    "text": "q zorunlu. HTML etiketi kabul etme.",
+    "kinds": [
+      "required",
+      "deny_html"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false,
+        "deny": [
+          "html_tag"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "71 deny_html",
+    "text": "q html etiketlerine izin verme.",
+    "kinds": [
+      "deny_html"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "deny": [
+          "html_tag"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "72 deny_control",
+    "text": "q kontrol karakteri kabul etme.",
+    "kinds": [
+      "deny_control"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "deny": [
+          "control"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "73 deny_html + deny_control",
+    "text": "q HTML etiketi ve kontrol karakteri içermesin.",
+    "kinds": [
+      "deny_html",
+      "deny_control"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "deny": [
+          "html_tag",
+          "control"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "74 pattern_digits",
+    "text": "code sadece rakam.",
+    "kinds": [
+      "pattern_digits"
+    ],
+    "query": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "pattern": "[0-9]+"
+      }
+    ]
+  },
+  {
+    "name": "75 pattern_digits",
+    "text": "code yalnızca rakamlardan oluşsun.",
+    "kinds": [
+      "pattern_digits"
+    ],
+    "query": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "pattern": "[0-9]+"
+      }
+    ]
+  },
+  {
+    "name": "76 pattern_digits",
+    "text": "code rakamlardan oluşur.",
+    "kinds": [
+      "pattern_digits"
+    ],
+    "query": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "pattern": "[0-9]+"
+      }
+    ]
+  },
+  {
+    "name": "77 allow_chars",
+    "text": "q Türkçe karakterlere izin ver.",
+    "kinds": [
+      "allow_chars"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "78 allow_chars",
+    "text": "q boşluk ve tire içerebilir.",
+    "kinds": [
+      "allow_chars"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "79 required",
+    "text": "user_id'nin değeri zorunlu.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "user_id",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "80 optional",
+    "text": "sort-by isteğe bağlı.",
+    "kinds": [
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "sort-by",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "81 length",
+    "text": "`q`'nun uzunluğu en fazla 50 karakter olsun.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 50
+      }
+    ]
+  },
+  {
+    "name": "82 required",
+    "text": "q ve page zorunlu.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      },
+      {
+        "name": "page",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "83 required + optional + type",
+    "text": "q zorunlu, page isteğe bağlı tam sayı.",
+    "kinds": [
+      "required",
+      "optional",
+      "type"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "84 required + length",
+    "text": "q zorunlu. En fazla 50 karakter olsun.",
+    "kinds": [
+      "required",
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false,
+        "max_length": 50
+      }
+    ]
+  },
+  {
+    "name": "85 required + optional + type",
+    "text": "- q zorunlu\n- page isteğe bağlı\n1. limit tam sayı",
+    "kinds": [
+      "required",
+      "optional",
+      "type"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      },
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "multi": false
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "86 required + single + length",
+    "text": "q: zorunlu, tek değerli; en fazla 80 karakter",
+    "kinds": [
+      "required",
+      "single",
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false,
+        "max_length": 80
+      }
+    ]
+  },
+  {
+    "name": "87 range",
+    "text": "page sadece 1 ile 100 arasında olabilir.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 100
+      }
+    ]
+  },
+  {
+    "name": "88 type + length",
+    "text": "q parametresi metin türündedir ve en çok 64 karakter uzunluğunda olabilir.",
+    "kinds": [
+      "type",
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 64
+      }
+    ]
+  },
+  {
+    "name": "89 enum",
+    "text": "sort alanı yalnızca \"asc\" veya \"desc\" değerlerini alabilir.",
+    "kinds": [
+      "enum"
+    ],
+    "query": [
+      {
+        "name": "sort",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "90 range + range",
+    "text": "limit 10'dan küçük olamaz, 1.000'i geçmesin.",
+    "kinds": [
+      "range",
+      "range"
+    ],
+    "query": [
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 10,
+        "maximum": 1000
+      }
+    ]
+  },
+  {
+    "name": "91 optional + optional",
+    "text": "q zorunlu olmasın, page zorunlu olmamalı.",
+    "kinds": [
+      "optional",
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      },
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "92 required + single + deny_html",
+    "text": "q hem zorunlu hem tek değerli, ayrıca HTML yasak.",
+    "kinds": [
+      "required",
+      "single",
+      "deny_html"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false,
+        "deny": [
+          "html_tag"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "93 required + optional",
+    "text": "url zorunlu. `path` isteğe bağlı.",
+    "kinds": [
+      "required",
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "url",
+        "type": "string",
+        "required": true,
+        "multi": false
+      },
+      {
+        "name": "path",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "94 allow_chars",
+    "text": "q tek tırnak ve çift tırnak içerebilir.",
+    "kinds": [
+      "allow_chars"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  }
+]

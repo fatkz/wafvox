@@ -1,0 +1,1724 @@
+[
+  {
+    "name": "01 required",
+    "text": "q is required.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "02 required",
+    "text": "q is mandatory.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "03 required",
+    "text": "q must be provided.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "04 required",
+    "text": "q required",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "05 required",
+    "text": "`q` should be required.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "06 required",
+    "text": "The \"q\" parameter is required.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "07 required",
+    "text": "q cannot be left empty.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "08 required + single",
+    "text": "q IS REQUIRED AND SINGLE-VALUED.",
+    "kinds": [
+      "required",
+      "single"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "09 optional",
+    "text": "page is optional.",
+    "kinds": [
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "10 optional",
+    "text": "page IS OPTIONAL.",
+    "kinds": [
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "11 optional",
+    "text": "page may be omitted.",
+    "kinds": [
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "12 optional",
+    "text": "page is not required.",
+    "kinds": [
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "13 optional",
+    "text": "page's value is optional.",
+    "kinds": [
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "14 single",
+    "text": "q is single-valued.",
+    "kinds": [
+      "single"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "15 single",
+    "text": "q may be sent once.",
+    "kinds": [
+      "single"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "16 single",
+    "text": "q can only be sent once.",
+    "kinds": [
+      "single"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "17 single",
+    "text": "q cannot be repeated.",
+    "kinds": [
+      "single"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "18 multi",
+    "text": "tag is multi-valued.",
+    "kinds": [
+      "multi"
+    ],
+    "query": [
+      {
+        "name": "tag",
+        "type": "string",
+        "required": false,
+        "multi": true
+      }
+    ]
+  },
+  {
+    "name": "19 multi",
+    "text": "tag may have multiple values.",
+    "kinds": [
+      "multi"
+    ],
+    "query": [
+      {
+        "name": "tag",
+        "type": "string",
+        "required": false,
+        "multi": true
+      }
+    ]
+  },
+  {
+    "name": "20 multi",
+    "text": "tag is repeatable.",
+    "kinds": [
+      "multi"
+    ],
+    "query": [
+      {
+        "name": "tag",
+        "type": "string",
+        "required": false,
+        "multi": true
+      }
+    ]
+  },
+  {
+    "name": "21 multi",
+    "text": "tag may be sent more than once.",
+    "kinds": [
+      "multi"
+    ],
+    "query": [
+      {
+        "name": "tag",
+        "type": "string",
+        "required": false,
+        "multi": true
+      }
+    ]
+  },
+  {
+    "name": "22 type",
+    "text": "q is text.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "23 type",
+    "text": "q is a string.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "24 type",
+    "text": "q must be of type string.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "25 type",
+    "text": "page is an integer.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "26 type",
+    "text": "page is a whole number.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "27 type",
+    "text": "page integer.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "28 type",
+    "text": "page must be an integer.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "29 type",
+    "text": "price is a number.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "price",
+        "type": "number",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "30 type",
+    "text": "price is a decimal number.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "price",
+        "type": "number",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "31 type",
+    "text": "price is of type number.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "price",
+        "type": "number",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "32 type",
+    "text": "active is a boolean.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "33 type",
+    "text": "active boolean.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "34 type",
+    "text": "active is a true/false value.",
+    "kinds": [
+      "type"
+    ],
+    "query": [
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "35 length",
+    "text": "q is 1–100 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 1,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "36 length",
+    "text": "q must be 1-100 characters long.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 1,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "37 length",
+    "text": "q: accept 1—100 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 1,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "38 length",
+    "text": "q should be 1 - 100 characters in length.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 1,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "39 length",
+    "text": "q must be between 1 and 100 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 1,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "40 length",
+    "text": "q has 1 to 100 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 1,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "41 length",
+    "text": "q is at most 100 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "42 length",
+    "text": "q must be at least 3 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 3
+      }
+    ]
+  },
+  {
+    "name": "43 length",
+    "text": "q must not exceed 100 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "44 length",
+    "text": "q's length cannot exceed 1,000 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 1000
+      }
+    ]
+  },
+  {
+    "name": "45 length",
+    "text": "q must be at least 3 and at most 20 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 3,
+        "max_length": 20
+      }
+    ]
+  },
+  {
+    "name": "46 length + length",
+    "text": "q must be at least 3 characters and at most 20 characters.",
+    "kinds": [
+      "length",
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 3,
+        "max_length": 20
+      }
+    ]
+  },
+  {
+    "name": "47 length",
+    "text": "q must be exactly 8 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 8,
+        "max_length": 8
+      }
+    ]
+  },
+  {
+    "name": "48 length",
+    "text": "q cannot be longer than 100 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 100
+      }
+    ]
+  },
+  {
+    "name": "49 length",
+    "text": "q cannot be shorter than 3 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 3
+      }
+    ]
+  },
+  {
+    "name": "50 length",
+    "text": "q is up to 2048 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 2048
+      }
+    ]
+  },
+  {
+    "name": "51 type + range",
+    "text": "page is an integer. In the range 1–100.",
+    "kinds": [
+      "type",
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 100
+      }
+    ]
+  },
+  {
+    "name": "52 range",
+    "text": "page must be between 1 and 100.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 100
+      }
+    ]
+  },
+  {
+    "name": "53 range",
+    "text": "page ranges from 1 to 100.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 100
+      }
+    ]
+  },
+  {
+    "name": "54 range",
+    "text": "page is in the range 1 to 100.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 100
+      }
+    ]
+  },
+  {
+    "name": "55 range",
+    "text": "page is at least 1.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1
+      }
+    ]
+  },
+  {
+    "name": "56 range",
+    "text": "page is at most 1,000.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "maximum": 1000
+      }
+    ]
+  },
+  {
+    "name": "57 range",
+    "text": "page cannot be less than 1.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1
+      }
+    ]
+  },
+  {
+    "name": "58 range",
+    "text": "page’s value must not be lower than 1.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1
+      }
+    ]
+  },
+  {
+    "name": "59 range",
+    "text": "page must not exceed 100.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "maximum": 100
+      }
+    ]
+  },
+  {
+    "name": "60 range",
+    "text": "page's value must be at least 1 and at most 50.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 50
+      }
+    ]
+  },
+  {
+    "name": "61 range",
+    "text": "offset is between -10 and 10.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "offset",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": -10,
+        "maximum": 10
+      }
+    ]
+  },
+  {
+    "name": "62 type + range",
+    "text": "price is a decimal. price is between 0 and 1,000,000.",
+    "kinds": [
+      "type",
+      "range"
+    ],
+    "query": [
+      {
+        "name": "price",
+        "type": "number",
+        "required": false,
+        "multi": false,
+        "minimum": 0,
+        "maximum": 1000000
+      }
+    ]
+  },
+  {
+    "name": "63 enum",
+    "text": "sort can only be asc or desc.",
+    "kinds": [
+      "enum"
+    ],
+    "query": [
+      {
+        "name": "sort",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "64 enum",
+    "text": "sort values: asc, desc, newest.",
+    "kinds": [
+      "enum"
+    ],
+    "query": [
+      {
+        "name": "sort",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "enum": [
+          "asc",
+          "desc",
+          "newest"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "65 enum",
+    "text": "sort must be one of \"price asc\", 'price desc' or name.",
+    "kinds": [
+      "enum"
+    ],
+    "query": [
+      {
+        "name": "sort",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "enum": [
+          "price asc",
+          "price desc",
+          "name"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "66 enum",
+    "text": "size is one of 10, 20 or 50.",
+    "kinds": [
+      "enum"
+    ],
+    "query": [
+      {
+        "name": "size",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "enum": [
+          "10",
+          "20",
+          "50"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "67 type + enum",
+    "text": "size is an integer. size must be either 10, 20 or 50.",
+    "kinds": [
+      "type",
+      "enum"
+    ],
+    "query": [
+      {
+        "name": "size",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "enum": [
+          "10",
+          "20",
+          "50"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "68 enum",
+    "text": "sort-by allowed values: name, price.",
+    "kinds": [
+      "enum"
+    ],
+    "query": [
+      {
+        "name": "sort-by",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "enum": [
+          "name",
+          "price"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "69 deny_html",
+    "text": "q must not contain HTML.",
+    "kinds": [
+      "deny_html"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "deny": [
+          "html_tag"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "70 required + deny_html",
+    "text": "q is required. Reject HTML tags.",
+    "kinds": [
+      "required",
+      "deny_html"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false,
+        "deny": [
+          "html_tag"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "71 deny_html",
+    "text": "q: do not allow html tags.",
+    "kinds": [
+      "deny_html"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "deny": [
+          "html_tag"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "72 deny_control",
+    "text": "q rejects control characters.",
+    "kinds": [
+      "deny_control"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "deny": [
+          "control"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "73 deny_html + deny_control",
+    "text": "q must not contain HTML tags or control characters.",
+    "kinds": [
+      "deny_html",
+      "deny_control"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "deny": [
+          "html_tag",
+          "control"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "74 pattern_digits",
+    "text": "code is digits only.",
+    "kinds": [
+      "pattern_digits"
+    ],
+    "query": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "pattern": "[0-9]+"
+      }
+    ]
+  },
+  {
+    "name": "75 pattern_digits",
+    "text": "code must consist only of digits.",
+    "kinds": [
+      "pattern_digits"
+    ],
+    "query": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "pattern": "[0-9]+"
+      }
+    ]
+  },
+  {
+    "name": "76 pattern_digits",
+    "text": "code consists of digits.",
+    "kinds": [
+      "pattern_digits"
+    ],
+    "query": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "pattern": "[0-9]+"
+      }
+    ]
+  },
+  {
+    "name": "77 allow_chars",
+    "text": "q: allow Turkish characters.",
+    "kinds": [
+      "allow_chars"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "78 allow_chars",
+    "text": "q may contain spaces and hyphens.",
+    "kinds": [
+      "allow_chars"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "79 required",
+    "text": "user_id's value is required.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "user_id",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "80 optional",
+    "text": "sort-by is optional.",
+    "kinds": [
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "sort-by",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "81 length",
+    "text": "`q`'s length must be at most 50 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 50
+      }
+    ]
+  },
+  {
+    "name": "82 required",
+    "text": "q and page are required.",
+    "kinds": [
+      "required"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      },
+      {
+        "name": "page",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "83 required + optional + type",
+    "text": "q is required, page is an optional integer.",
+    "kinds": [
+      "required",
+      "optional",
+      "type"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "84 required + length",
+    "text": "q is required. It must be at most 50 characters.",
+    "kinds": [
+      "required",
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false,
+        "max_length": 50
+      }
+    ]
+  },
+  {
+    "name": "85 required + optional + type",
+    "text": "- q is required\n- page is optional\n1. limit is an integer",
+    "kinds": [
+      "required",
+      "optional",
+      "type"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      },
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "multi": false
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "86 required + single + length",
+    "text": "q: required, single-valued; at most 80 characters",
+    "kinds": [
+      "required",
+      "single",
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false,
+        "max_length": 80
+      }
+    ]
+  },
+  {
+    "name": "87 range",
+    "text": "page can only be between 1 and 100.",
+    "kinds": [
+      "range"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 100
+      }
+    ]
+  },
+  {
+    "name": "88 type + length",
+    "text": "The q parameter is of type string and can be up to 64 characters long.",
+    "kinds": [
+      "type",
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 64
+      }
+    ]
+  },
+  {
+    "name": "89 enum",
+    "text": "The sort field accepts only \"asc\" or \"desc\".",
+    "kinds": [
+      "enum"
+    ],
+    "query": [
+      {
+        "name": "sort",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "90 range + range",
+    "text": "limit cannot be less than 10, and must not exceed 1,000.",
+    "kinds": [
+      "range",
+      "range"
+    ],
+    "query": [
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 10,
+        "maximum": 1000
+      }
+    ]
+  },
+  {
+    "name": "91 optional + optional",
+    "text": "q is not required, page is not mandatory.",
+    "kinds": [
+      "optional",
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      },
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "92 required + single + deny_html",
+    "text": "q is both required and single-valued, also HTML is forbidden.",
+    "kinds": [
+      "required",
+      "single",
+      "deny_html"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false,
+        "deny": [
+          "html_tag"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "93 required + optional",
+    "text": "url is required. `path` is optional.",
+    "kinds": [
+      "required",
+      "optional"
+    ],
+    "query": [
+      {
+        "name": "url",
+        "type": "string",
+        "required": true,
+        "multi": false
+      },
+      {
+        "name": "path",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "94 allow_chars",
+    "text": "q may contain single quotes and double quotes.",
+    "kinds": [
+      "allow_chars"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "95 type + range",
+    "text": "q must be an integer between 1 and 100.",
+    "kinds": [
+      "type",
+      "range"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 100
+      }
+    ]
+  },
+  {
+    "name": "96 optional + type",
+    "text": "page is optional and integer.",
+    "kinds": [
+      "optional",
+      "type"
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "97 length",
+    "text": "q should be at most ten characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 10
+      }
+    ]
+  },
+  {
+    "name": "98 optional + type",
+    "text": "q, page and limit are optional; page and limit are integers.",
+    "kinds": [
+      "optional",
+      "type"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "99 optional + type + length",
+    "text": "q is an optional string of at most 20 characters.",
+    "kinds": [
+      "optional",
+      "type",
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 20
+      }
+    ]
+  },
+  {
+    "name": "100 pattern_digits",
+    "text": "the code field only accepts digits.",
+    "kinds": [
+      "pattern_digits"
+    ],
+    "query": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "pattern": "[0-9]+"
+      }
+    ]
+  },
+  {
+    "name": "101 length",
+    "text": "q is no longer than 10 characters.",
+    "kinds": [
+      "length"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 10
+      }
+    ]
+  },
+  {
+    "name": "102 single + multi",
+    "text": "q may not be repeated, tag may be repeated.",
+    "kinds": [
+      "single",
+      "multi"
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      },
+      {
+        "name": "tag",
+        "type": "string",
+        "required": false,
+        "multi": true
+      }
+    ]
+  }
+]

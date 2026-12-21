@@ -1,0 +1,55 @@
+{
+  "id": "soak",
+  "title": "Endurance: 60 to 70 percent of the verified sustainable rate for 2 hours",
+  "section": "14.1 table row 6",
+  "tier": "long",
+  "path": "full",
+  "entry": "nginx",
+  "target": {
+    "service": "nginx",
+    "url_env": "NGINX_URL",
+    "server_name": "host",
+    "host_header": true,
+    "identity": false
+  },
+  "workload": {
+    "class": "search",
+    "mix": {
+      "normal": 1
+    },
+    "seed": 20261251,
+    "body_bytes": [
+      0,
+      0
+    ],
+    "oversize_bytes": [
+      0,
+      0
+    ]
+  },
+  "rates": [
+    5500
+  ],
+  "duration_seconds": 7200,
+  "warmup_seconds": 300,
+  "repetitions": 1,
+  "max_in_flight": 32768,
+  "deadline_ms": 1000,
+  "sessions": 100000,
+  "requires": [
+    "rates",
+    "latency",
+    "generator_cpu",
+    "origin_counter",
+    "agent_overhead",
+    "agent_cpu",
+    "agent_memory",
+    "telemetry"
+  ],
+  "enforce_overhead_target": true,
+  "stack": {
+    "runnable": false,
+    "basis": "the compose stack runs generator, entries, agents, shop, PostgreSQL and Valkey on one development machine; section 14.1 allows this profile only in an isolated environment with enough resources",
+    "needs": "a verified sustainable rate (the placeholder 5,500 per second is 65 percent of the first target and must be replaced by 60 to 70 percent of the verified rate), replica loss and policy updates during the run"
+  }
+}

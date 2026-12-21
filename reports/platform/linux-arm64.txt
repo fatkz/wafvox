@@ -1,0 +1,19 @@
+Linux clean installation harness, started 2026-12-19T20:07:12Z
+host daemon: linux/arm64 29.5.2
+platform: linux/arm64
+daemon image: docker:29.10.2-dind@sha256:2e5afaf0dca61bfd7da2939d4d446772b9fdcd2f9da0d18a4613d4a454dfb30c
+client image: ubuntu:24.04@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18
+client tools: Docker version 29.10.2, build 57d3ebd;Docker Compose version v5.8.1;github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25;
+client packages from the Ubuntu archive: ca-certificates=20261130ubuntu0.24.04.1 curl=8.5.0-2ubuntu10.17 git=1:2.43.0-1ubuntu7.5 make=4.3-4.1build2 
+inner daemon: linux/arm64 29.10.2
+working tree: 1517 files from git ls-files -co --exclude-standard
+PASS preflight-names-closed-files
+owner of the tree: ubuntu:ubuntu, commands run as ubuntu, umask of a fresh checkout simulated with chmod go+rX
+PASS preflight
+PASS vcs-failure-reproduced
+PASS tools-go-build
+PASS tools-file-ownership
+PASS clean-install
+PASS removal
+finished 2026-12-19T20:12:55Z
+RESULT PASS

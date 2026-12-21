@@ -1,0 +1,55 @@
+{
+  "id": "capacity-8450",
+  "title": "First target: 8,450 requests per second for 30 minutes",
+  "section": "14.1 table row 2 and item 4",
+  "tier": "long",
+  "path": "full",
+  "entry": "nginx",
+  "target": {
+    "service": "nginx",
+    "url_env": "NGINX_URL",
+    "server_name": "host",
+    "host_header": true,
+    "identity": false
+  },
+  "workload": {
+    "class": "search",
+    "mix": {
+      "normal": 1
+    },
+    "seed": 20261245,
+    "body_bytes": [
+      0,
+      0
+    ],
+    "oversize_bytes": [
+      0,
+      0
+    ]
+  },
+  "rates": [
+    8450
+  ],
+  "duration_seconds": 1800,
+  "warmup_seconds": 120,
+  "repetitions": 3,
+  "max_in_flight": 32768,
+  "deadline_ms": 1000,
+  "sessions": 100000,
+  "requires": [
+    "rates",
+    "latency",
+    "generator_cpu",
+    "origin_counter",
+    "agent_overhead",
+    "agent_cpu",
+    "agent_memory",
+    "telemetry"
+  ],
+  "enforce_overhead_target": true,
+  "stack": {
+    "runnable": false,
+    "basis": "the compose stack runs generator, entries, agents, shop, PostgreSQL and Valkey on one development machine; section 14.1 allows this profile only in an isolated environment with enough resources",
+    "needs": "a dedicated load generator host, an isolated network, agents sized for the rate and three repetitions of 30 minutes after warm-up (15,210,000 planned requests per repetition)"
+  }
+}

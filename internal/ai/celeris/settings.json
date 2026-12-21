@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-18",
+  "sources": {
+    "pricing": "https://docs.celeris.ai/pricing",
+    "rate_limits": "https://docs.celeris.ai/rate-limits",
+    "models": "https://docs.celeris.ai/models"
+  },
+  "models": {
+    "celeris-1": {
+      "input_usd_per_mtok": "0.20",
+      "cached_input_usd_per_mtok": "0.02",
+      "output_usd_per_mtok": "0.70",
+      "requests_per_minute": 300,
+      "input_tokens_per_minute": 2000000,
+      "output_tokens_per_minute": 120000,
+      "context_tokens": 131072
+    },
+    "celeris-1.1-decision": {
+      "input_usd_per_mtok": "0.004",
+      "cached_input_usd_per_mtok": "0.004",
+      "output_usd_per_mtok": "0",
+      "requests_per_minute": 1500,
+      "input_tokens_per_minute": 10000000,
+      "output_tokens_per_minute": 600000,
+      "context_tokens": 131072
+    }
+  }
+}

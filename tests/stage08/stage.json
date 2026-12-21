@@ -1,0 +1,49 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1200
+    }
+  ],
+  "host": [
+    "tests/stage08/host"
+  ],
+  "go": [
+    {
+      "service": "gotools",
+      "flags": [
+        "-race"
+      ],
+      "packages": [
+        "./internal/enforce/...",
+        "./internal/session/...",
+        "./internal/guard"
+      ]
+    },
+    {
+      "service": "gotools",
+      "packages": [
+        "./internal/gateway",
+        "./internal/decisionapi",
+        "./cmd/agent"
+      ]
+    },
+    {
+      "service": "tester",
+      "packages": [
+        "./tests/stage08"
+      ]
+    }
+  ],
+  "stack": [
+    "agent"
+  ],
+  "inputs": [
+    "docs/sessions-and-enforcement.md"
+  ]
+}

@@ -1,0 +1,44 @@
+services:
+  shop:
+    image: local/waf-shop:dev
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    environment:
+      SHOP_ALLOWED_CLIENTS: agent
+      SHOP_TEST_HOOKS: "1"
+      SHOP_HOOK_CLIENTS: agent
+    tmpfs:
+      - /tmp:size=16m,mode=1777,noexec,nosuid,nodev
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: shop
+    networks:
+      - agent_edge
+    healthcheck:
+      test: ["CMD", "/app/shop", "healthcheck"]
+      interval: 2s
+      timeout: 4s
+      retries: 40
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 256m
+
+  agent:
+    depends_on:
+      shop:
+        condition: service_healthy
+
+  agent2:
+    depends_on:
+      shop:
+        condition: service_healthy

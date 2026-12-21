@@ -1,0 +1,91 @@
+{
+  "language": "tr",
+  "purpose": "Ürün araması yapılır.",
+  "query": [
+    {
+      "name": "q",
+      "type": "string",
+      "required": true,
+      "multi": false,
+      "min_length": 1,
+      "max_length": 100,
+      "deny": [
+        "html_tag"
+      ]
+    },
+    {
+      "name": "page",
+      "type": "integer",
+      "required": false,
+      "multi": false,
+      "minimum": 1,
+      "maximum": 100
+    }
+  ],
+  "response": [
+    "items[].id",
+    "items[].name",
+    "items[].price"
+  ],
+  "text": "Ürün araması yapılır. q zorunlu ve tek değerli olsun. 1–100 karakter kabul et. Türkçe, tırnak ve artı işaretine izin ver. HTML etiketi kabul etme. page isteğe bağlı tam sayıdır ve 1–100 aralığındadır. Sonuçta items dizisindeki her üründe sadece id, name ve price bulunabilir.",
+  "understood": [
+    {
+      "text": "Ürün araması yapılır.",
+      "kind": "purpose",
+      "detail": "Uç noktanın amacı olarak kaydedildi; kural üretmez."
+    },
+    {
+      "text": "q zorunlu",
+      "kind": "required",
+      "target": "q",
+      "detail": "q zorunlu olarak işaretlendi."
+    },
+    {
+      "text": "tek değerli olsun.",
+      "kind": "single",
+      "target": "q",
+      "detail": "q tek değerli kabul edilir."
+    },
+    {
+      "text": "1–100 karakter kabul et.",
+      "kind": "length",
+      "target": "q",
+      "detail": "q uzunluğu 1–100 karakter olarak sınırlandı."
+    },
+    {
+      "text": "Türkçe, tırnak ve artı işaretine izin ver.",
+      "kind": "allow_chars",
+      "target": "q",
+      "detail": "q için Türkçe harf, tırnak, artı serbest; bunları reddeden desen veya yasak eklenmedi."
+    },
+    {
+      "text": "HTML etiketi kabul etme.",
+      "kind": "deny_html",
+      "target": "q",
+      "detail": "q içinde HTML etiketi reddedilir."
+    },
+    {
+      "text": "page isteğe bağlı",
+      "kind": "optional",
+      "target": "page",
+      "detail": "page isteğe bağlı olarak işaretlendi."
+    },
+    {
+      "text": "tam sayıdır",
+      "kind": "type",
+      "target": "page",
+      "detail": "page türü tam sayı olarak ayarlandı."
+    },
+    {
+      "text": "1–100 aralığındadır.",
+      "kind": "range",
+      "target": "page",
+      "detail": "page değeri 1–100 olarak sınırlandı."
+    },
+    {
+      "text": "Sonuçta items dizisindeki her üründe sadece id, name ve price bulunabilir.",
+      "kind": "response_fields",
+      "detail": "Yanıtta izin verilen alanlara eklendi: items[].id, items[].name, items[].price."
+    }
+  ]
+}

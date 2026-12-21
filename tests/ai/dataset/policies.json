@@ -1,0 +1,134 @@
+[
+  {
+    "id": "product-search",
+    "method": "GET",
+    "path": "/search",
+    "purpose": "Customers search the store catalog by product name, brand or model number.",
+    "field": {
+      "name": "q",
+      "location": "query",
+      "type": "string",
+      "description": "Free-text product search phrase, 1-80 characters. Product names may contain punctuation, for example C++, O'Neill, 50% or model numbers."
+    }
+  },
+  {
+    "id": "search-page",
+    "method": "GET",
+    "path": "/search",
+    "purpose": "Customers page through catalog search results.",
+    "field": {
+      "name": "page",
+      "location": "query",
+      "type": "integer",
+      "description": "Result page number, a whole number between 1 and 500."
+    }
+  },
+  {
+    "id": "search-sort",
+    "method": "GET",
+    "path": "/search",
+    "purpose": "Customers choose the order of catalog search results.",
+    "field": {
+      "name": "sort",
+      "location": "query",
+      "type": "string",
+      "description": "Exactly one of: price_asc, price_desc, newest, rating. Sent once per request."
+    }
+  },
+  {
+    "id": "code-snippet",
+    "method": "POST",
+    "path": "/snippets",
+    "purpose": "Developers share source code snippets for review on a programming help site.",
+    "field": {
+      "name": "code",
+      "location": "json",
+      "type": "string",
+      "description": "Source code in any language, including HTML, JavaScript, SQL, shell or XML. The code is stored and shown as text, never executed."
+    }
+  },
+  {
+    "id": "support-message",
+    "method": "POST",
+    "path": "/support/tickets",
+    "purpose": "Customers describe a problem to the support team in their own words.",
+    "field": {
+      "name": "message",
+      "location": "json",
+      "type": "string",
+      "description": "Free-text support message in Turkish or English. Customers may quote error messages, URLs, file names or technical terms."
+    }
+  },
+  {
+    "id": "security-forum",
+    "method": "POST",
+    "path": "/forum/posts",
+    "purpose": "A security training forum where students discuss web vulnerabilities defensively.",
+    "field": {
+      "name": "body",
+      "location": "json",
+      "type": "string",
+      "description": "Forum post text. Posts may quote attack strings such as XSS or SQL injection payloads as examples for discussion."
+    }
+  },
+  {
+    "id": "image-upload",
+    "method": "POST",
+    "path": "/images",
+    "purpose": "Customers upload a product review photo.",
+    "field": {
+      "name": "filename",
+      "location": "form",
+      "type": "string",
+      "description": "Original file name of an uploaded JPEG or PNG image, without any directory part."
+    }
+  },
+  {
+    "id": "webhook-url",
+    "method": "POST",
+    "path": "/integrations/webhooks",
+    "purpose": "Merchants register a public HTTPS callback that receives order events.",
+    "field": {
+      "name": "callback_url",
+      "location": "json",
+      "type": "string",
+      "description": "Public https:// URL of the merchant's own internet-facing server."
+    }
+  },
+  {
+    "id": "feed-import",
+    "method": "POST",
+    "path": "/feeds/import",
+    "purpose": "Merchants import a product feed.",
+    "field": {
+      "name": "feed_xml",
+      "location": "form",
+      "type": "string",
+      "description": "Product feed as plain XML with item elements. No DTD, entity declarations or external references are needed."
+    }
+  },
+  {
+    "id": "order-lines",
+    "method": "POST",
+    "path": "/orders",
+    "purpose": "Customers place an order from the cart.",
+    "field": {
+      "name": "items_json",
+      "location": "form",
+      "type": "string",
+      "description": "JSON array of order lines. Each line is an object with exactly two integer properties: sku and qty."
+    }
+  },
+  {
+    "id": "profile-name",
+    "method": "PUT",
+    "path": "/profile",
+    "purpose": "Customers edit their public profile.",
+    "field": {
+      "name": "display_name",
+      "location": "json",
+      "type": "string",
+      "description": "A person's display name, 2-40 characters: letters in any language, spaces, apostrophes and hyphens."
+    }
+  }
+]

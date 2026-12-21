@@ -1,0 +1,55 @@
+{
+  "id": "json-nginx-inline-large",
+  "title": "JSON orders of 4 to 16 KiB accepted through NGINX",
+  "section": "14.1 item 2 small JSON class, 4 to 16 KiB as accepted traffic",
+  "tier": "short",
+  "path": "agent-inline",
+  "entry": "nginx",
+  "target": {
+    "service": "nginx",
+    "url_env": "NGINX_URL",
+    "server_name": "host",
+    "host_header": true,
+    "identity": false
+  },
+  "workload": {
+    "class": "json",
+    "mix": {
+      "normal": 1
+    },
+    "seed": 20261225,
+    "body_bytes": [
+      1024,
+      4096
+    ],
+    "oversize_bytes": [
+      4097,
+      16384
+    ]
+  },
+  "rates": [
+    50,
+    250
+  ],
+  "duration_seconds": 15,
+  "warmup_seconds": 3,
+  "repetitions": 3,
+  "max_in_flight": 512,
+  "deadline_ms": 1000,
+  "sessions": 200,
+  "requires": [
+    "rates",
+    "latency",
+    "generator_cpu",
+    "origin_counter",
+    "agent_overhead",
+    "agent_cpu",
+    "agent_memory"
+  ],
+  "enforce_overhead_target": false,
+  "stack": {
+    "runnable": false,
+    "basis": "internal/starter/starter.json limits the body of POST /orders and POST /feedback to 4,096 bytes; a larger body is refused with 413 and can only be measured as a refusal",
+    "needs": "a published policy version whose JSON route accepts bodies up to 16,384 bytes, and a shop route that reads them"
+  }
+}

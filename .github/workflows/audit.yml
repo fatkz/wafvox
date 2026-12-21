@@ -1,0 +1,48 @@
+name: audit
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: audit
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: checkout with actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: prerequisites
+        run: make preflight
+      - name: go modules match the lock file
+        run: sh scripts/tools.sh gotools go mod verify
+      - name: known vulnerabilities in go dependencies with govulncheck
+        run: |
+          image=$(sed -n 's/^GO_IMAGE=//p' deploy/versions.env)
+          test -n "$image"
+          mkdir -p reports/audit
+          docker run --rm -e GOFLAGS=-buildvcs=false -v "$PWD":/src:ro -w /src "$image" go run golang.org/x/vuln/cmd/govulncheck@latest ./... | tee reports/audit/govulncheck.txt
+      - name: web dependencies
+        run: sh scripts/tools.sh webtools sh scripts/deps.sh
+      - name: known vulnerabilities in npm dependencies with npm audit
+        run: |
+          mkdir -p reports/audit
+          sh scripts/tools.sh -e npm_config_audit=true webtools npm audit --audit-level=high | tee reports/audit/npm-audit.txt
+      - name: dependency licences
+        run: PYTHONPATH=tools/qa python3 -m unittest discover -s tests/stage00/host -p "test_licenses.py"
+      - name: upload audit reports with actions/upload-artifact v7.0.2
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: audit-${{ github.run_id }}
+          path: reports/audit/
+          if-no-files-found: warn
+          retention-days: 30

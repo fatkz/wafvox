@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" role="img" aria-label="How it works: an endpoint is described once and becomes a set of rules, the agent lets a normal request through to the application and refuses an attack" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="6.500" markerHeight="6.500" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0B1015"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="6.500" markerHeight="6.500" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0B7A5C"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="6.500" markerHeight="6.500" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D92D20"/></marker>
+<marker id="blue" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="6.500" markerHeight="6.500" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2F5EA8"/></marker>
+<marker id="muted" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="6.500" markerHeight="6.500" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B76"/></marker>
+</defs>
+<rect x="1" y="1" width="1198" height="688" rx="18" fill="#FFFFFF" stroke="#D5DEE3" stroke-width="2"/>
+<path d="M86 60h128a14 14 0 0 1 14 14v46a14 14 0 0 1 -14 14h-80l-30 22v-22h-18a14 14 0 0 1 -14 -14v-46a14 14 0 0 1 14 -14z" fill="#FFFFFF" stroke="#0B1015" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M96 84h60" fill="none" stroke="#0B7A5C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M96 100h108M96 116h80" fill="none" stroke="#D5DEE3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="196" font-size="17" font-weight="600" fill="#0B1015" text-anchor="middle">Describe</text>
+<path d="M250 104h96" fill="none" stroke="#0B1015" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ink)"/>
+<rect x="378" y="62" width="84" height="84" rx="16" fill="#FFF4E0" stroke="#B54708" stroke-width="2.5"/>
+<path d="M400 62v-11M400 146v11M378 84h-11M462 84h11" fill="none" stroke="#B54708" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M420 62v-11M420 146v11M378 104h-11M462 104h11" fill="none" stroke="#B54708" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440 62v-11M440 146v11M378 124h-11M462 124h11" fill="none" stroke="#B54708" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M417 82C421.0 100.6 423.4 103.0 442 107C423.4 111.0 421.0 113.4 417 132C413.0 113.4 410.6 111.0 392 107C410.6 103.0 413.0 100.6 417 82Z" fill="#B54708"/>
+<path d="M440 75C441.44 81.696 442.304 82.56 449 84C442.304 85.44 441.44 86.304 440 93C438.56 86.304 437.696 85.44 431 84C437.696 82.56 438.56 81.696 440 75Z" fill="#B54708"/>
+<text x="420" y="196" font-size="17" font-weight="600" fill="#0B1015" text-anchor="middle">Draft</text>
+<path d="M492 104h96" fill="none" stroke="#0B1015" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ink)"/>
+<rect x="610" y="48" width="330" height="112" rx="12" fill="#F4F7F9" stroke="#D5DEE3" stroke-width="1.5"/>
+<text x="630" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="500" xml:space="preserve"><tspan fill="#0B7A5C" font-weight="700">GET /search</tspan></text>
+<text x="630" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="500" xml:space="preserve"><tspan fill="#0B1015" font-weight="700">q     </tspan><tspan fill="#5B6B76">text, max 64</tspan></text>
+<text x="630" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="500" xml:space="preserve"><tspan fill="#0B1015" font-weight="700">page  </tspan><tspan fill="#5B6B76">number, 1 to 500</tspan></text>
+<text x="775" y="196" font-size="17" font-weight="600" fill="#0B1015" text-anchor="middle">Rules</text>
+<path d="M940 104H1010V236H700V268" fill="none" stroke="#2F5EA8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<circle cx="1010" cy="176" r="17" fill="#FFFFFF" stroke="#2F5EA8" stroke-width="2.5"/>
+<rect x="1003" y="174" width="14" height="11" rx="3" fill="none" stroke="#2F5EA8" stroke-width="2.2"/>
+<path d="M1005.5 174v-3.500a4.500 4.500 0 0 1 9 0v3.500" fill="none" stroke="#2F5EA8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="600" y="272" width="200" height="356" rx="16" fill="#F4F7F9" stroke="#D5DEE3" stroke-width="1.5"/>
+<g transform="translate(632.8 372.8) scale(2.1)"><path d="M32 4.5 54.5 12.5V30c0 13.6-9.3 23.6-22.5 29.2C18.8 53.6 9.5 43.6 9.5 30V12.5Z" fill="#0B1015" stroke="#26343E" stroke-width="2" stroke-linejoin="round"/><path d="M19 21.5 25.6 39.5 32 26" fill="none" stroke="#EAF2F5" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 26 38.4 39.5 45 21.5" fill="none" stroke="#60E6BD" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="700" y="536" font-size="17" font-weight="600" fill="#0B1015" text-anchor="middle">Agent</text>
+<circle cx="110" cy="360" r="44" fill="#E7F4EF" stroke="none" stroke-width="0"/>
+<circle cx="110" cy="348" r="13" fill="#FFFFFF" stroke="#0B1015" stroke-width="3"/>
+<path d="M86 390c0 -16 10 -24 24 -24s24 8 24 24" fill="#FFFFFF" stroke="#0B1015" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="432" font-size="17" font-weight="600" fill="#0B1015" text-anchor="middle">User</text>
+<path d="M160 360h34" fill="none" stroke="#0B1015" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ink)"/>
+<rect x="200" y="338" width="330" height="44" rx="10" fill="#FFFFFF" stroke="#0B1015" stroke-width="2"/>
+<text x="216" y="366" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="500" xml:space="preserve"><tspan fill="#0B1015">GET /search?q=kettle&amp;page=2</tspan></text>
+<path d="M534 360h44" fill="none" stroke="#0B1015" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ink)"/>
+<circle cx="600" cy="360" r="19" fill="#0B7A5C" stroke="none" stroke-width="0"/>
+<path d="M594.05 360l4.25 4.25l7.6499999999999995 -8.5" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M800 360h176" fill="none" stroke="#0B7A5C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="888" y="346" font-size="16" font-weight="600" fill="#0B7A5C" text-anchor="middle">allowed</text>
+<rect x="1004" y="314" width="112" height="28" rx="8" fill="#FFFFFF" stroke="#0B1015" stroke-width="2.5"/>
+<circle cx="1020" cy="328" r="4" fill="#0B7A5C" stroke="none" stroke-width="0"/>
+<path d="M1038 328h58" fill="none" stroke="#D5DEE3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1004" y="349" width="112" height="28" rx="8" fill="#FFFFFF" stroke="#0B1015" stroke-width="2.5"/>
+<circle cx="1020" cy="363" r="4" fill="#0B7A5C" stroke="none" stroke-width="0"/>
+<path d="M1038 363h58" fill="none" stroke="#D5DEE3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1004" y="384" width="112" height="28" rx="8" fill="#FFFFFF" stroke="#0B1015" stroke-width="2.5"/>
+<circle cx="1020" cy="398" r="4" fill="#0B7A5C" stroke="none" stroke-width="0"/>
+<path d="M1038 398h58" fill="none" stroke="#D5DEE3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1060" y="446" font-size="17" font-weight="600" fill="#0B1015" text-anchor="middle">Your app</text>
+<circle cx="110" cy="530" r="44" fill="#FDECEA" stroke="none" stroke-width="0"/>
+<circle cx="110" cy="518" r="13" fill="#FFFFFF" stroke="#D92D20" stroke-width="3"/>
+<path d="M86 560c0 -16 10 -24 24 -24s24 8 24 24" fill="#FFFFFF" stroke="#D92D20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89 534c-6 -34 8 -42 21 -42s27 8 21 42" fill="none" stroke="#D92D20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103 517h14" fill="none" stroke="#D92D20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="602" font-size="17" font-weight="600" fill="#0B1015" text-anchor="middle">Attacker</text>
+<path d="M160 518h34" fill="none" stroke="#0B1015" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ink)"/>
+<rect x="200" y="496" width="330" height="44" rx="10" fill="#FFFFFF" stroke="#0B1015" stroke-width="2"/>
+<text x="216" y="524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="500" xml:space="preserve"><tspan fill="#0B1015">GET /search?q=</tspan><tspan fill="#D92D20" font-weight="700">&#x27; OR 1=1--</tspan></text>
+<path d="M534 518h44" fill="none" stroke="#0B1015" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ink)"/>
+<circle cx="600" cy="518" r="19" fill="#D92D20" stroke="none" stroke-width="0"/>
+<path d="M595.2 513.2l9.600000000000001 9.600000000000001M604.8 513.2l-9.600000000000001 9.600000000000001" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M584 546C500 596 300 604 166 566" fill="none" stroke="#D92D20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+<text x="372" y="614" font-size="17" font-weight="700" fill="#D92D20" text-anchor="middle">403</text>
+<path d="M800 530h150" fill="none" stroke="#5B6B76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 8" marker-end="url(#muted)"/>
+<rect x="1000" y="488" width="120" height="84" rx="10" fill="#FFFFFF" stroke="#0B1015" stroke-width="2.5"/>
+<path d="M1000 508h120" fill="none" stroke="#0B1015" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1014 554l20 -18l18 10l22 -26l22 12l12 -12" fill="none" stroke="#0B7A5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1080" y="552" width="7" height="10" rx="2.500" fill="#2F5EA8"/>
+<rect x="1091" y="544" width="7" height="18" rx="2.500" fill="#2F5EA8"/>
+<rect x="1102" y="549" width="7" height="13" rx="2.500" fill="#2F5EA8"/>
+<text x="1060" y="606" font-size="17" font-weight="600" fill="#0B1015" text-anchor="middle">Panel</text>
+</svg>

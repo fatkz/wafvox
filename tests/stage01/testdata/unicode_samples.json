@@ -1,0 +1,7 @@
+{
+  "searches": [
+    {"raw": "q=%C3%A7ay+barda%C4%9F%C4%B1", "want": "çay bardağı"},
+    {"raw": "q=%C4%B0stanbul+k%C4%B1l%C4%B1f", "want": "İstanbul kılıf"}
+  ],
+  "echo_body": "{\"name\":\"Çağrı\",\"note\":\"line\\nbreak\",\"quantity\":3}"
+}

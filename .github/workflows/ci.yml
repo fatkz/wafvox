@@ -1,0 +1,155 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      COMPOSE_ANSI: never
+      DOCKER_CLI_HINTS: "false"
+    steps:
+      - name: checkout with actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: prerequisites
+        run: make preflight
+      - name: gate self-test
+        run: python3 quality/selftest.py
+      - name: connector preview self-test
+        run: python3 quality/test_preview.py
+      - name: shell syntax
+        run: for file in scripts/*.sh tools/perf/*.sh tests/stage*/*.sh tests/platform/*.sh web/scripts/*.sh; do sh -n "$file"; done
+      - name: web dependencies
+        run: sh scripts/tools.sh webtools sh scripts/deps.sh
+      - name: go formatting
+        run: |
+          listed=$(sh scripts/tools.sh gotools gofmt -l cmd internal tools tests)
+          printf '%s\n' "$listed"
+          test -z "$listed"
+      - name: go vet
+        run: sh scripts/tools.sh gotools go vet ./...
+      - name: go build
+        run: sh scripts/tools.sh gotools go build ./...
+      - name: dependency licences
+        run: |
+          mkdir -p reports/licences
+          sh scripts/tools.sh gotools go run ./tools/licenses > reports/licences/go.jsonl
+          sh scripts/tools.sh webtools node scripts/licenses.mjs > reports/licences/npm.json
+          PYTHONPATH=tools/qa python3 -m unittest discover -s tests/stage00/host -p "test_licenses.py"
+      - name: secret, comment and language scan
+        run: |
+          PYTHONPATH=tools/qa python3 -m unittest discover -s tests/stage00/host -p "test_secrets.py"
+          PYTHONPATH=tools/qa python3 -m unittest discover -s tests/stage00/host -p "test_sources.py"
+          PYTHONPATH=tools/qa python3 -m unittest discover -s tests/stage00/host -p "test_language.py"
+      - name: web type check
+        run: sh scripts/tools.sh webtools npm run -s typecheck
+      - name: web lint
+        run: sh scripts/tools.sh webtools npm run -s lint
+      - name: web formatting
+        run: sh scripts/tools.sh webtools npm run -s format:check
+      - name: upload licence reports with actions/upload-artifact v7.0.2
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: checks-${{ github.sha }}
+          path: reports/licences/
+          if-no-files-found: ignore
+          retention-days: 7
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      COMPOSE_ANSI: never
+      DOCKER_CLI_HINTS: "false"
+    steps:
+      - name: checkout with actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: prerequisites
+        run: make preflight
+      - name: clean installation, smoke test, setup link and removal
+        run: sh tests/platform/install.sh
+      - name: stop the installation
+        if: always()
+        run: make down
+      - name: upload installation logs with actions/upload-artifact v7.0.2
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: install-${{ github.sha }}
+          path: reports/platform/install/
+          if-no-files-found: warn
+          retention-days: 7
+  verify:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      COMPOSE_ANSI: never
+      DOCKER_CLI_HINTS: "false"
+    steps:
+      - name: checkout with actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: prerequisites
+        run: make preflight
+      - name: web dependencies
+        run: sh scripts/tools.sh webtools sh scripts/deps.sh
+      - name: stage suites
+        run: make verify
+      - name: evidence list
+        if: always()
+        run: python3 tools/qa/evidence.py
+      - name: upload JUnit and gate records with actions/upload-artifact v7.0.2
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: junit-${{ github.sha }}
+          path: |
+            .gate-local/
+            reports/junit/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: upload screenshots and browser reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: screenshots-${{ github.sha }}
+          path: |
+            web/test-results/
+            reports/screenshots/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: upload evidence list, drill results and measurements
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: evidence-${{ github.sha }}
+          path: |
+            reports/evidence.md
+            reports/evidence.json
+            reports/evidence/
+            reports/drill/
+            reports/performance/
+            reports/licences/
+          if-no-files-found: error
+          retention-days: 30

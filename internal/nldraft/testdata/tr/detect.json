@@ -1,0 +1,11 @@
+[
+  "q zorunlu",
+  "Ürün araması yapılır.",
+  "page tam sayı",
+  "q metin",
+  "code sadece rakam",
+  "sort-by izinli değerler: name, price.",
+  "hızlı çalışsın",
+  "price number tipinde.",
+  "GET /a/{id}. yolda slug metin."
+]

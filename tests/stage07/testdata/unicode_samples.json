@@ -1,0 +1,20 @@
+{
+  "product_names": [
+    "C++ kitabı",
+    "Çağrı O'Neill",
+    "\"Tırnaklı\" başlık",
+    "şemsiye & çanta",
+    "ığüşöç İĞÜŞÖÇ",
+    "select kahve fincanı"
+  ],
+  "bold_markup": "<b>kalın</b>",
+  "description": {
+    "text": "Ürün araması yapılır. q zorunlu ve tek değerli olsun. 1–100 karakter kabul et. Türkçe, tırnak ve artı işaretine izin ver. HTML etiketi kabul etme. page isteğe bağlı tam sayıdır ve 1–100 aralığındadır. Sonuçta items dizisindeki her üründe sadece id, name ve price bulunabilir.",
+    "extra": " q güvenli olsun. Şüpheli istekleri yapay zekâ ile engelle.",
+    "purpose": "Ürün araması yapılır.",
+    "unsupported": [
+      "q güvenli olsun",
+      "Şüpheli istekleri yapay zekâ ile engelle"
+    ]
+  }
+}

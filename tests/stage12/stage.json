@@ -1,0 +1,94 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1800
+    }
+  ],
+  "host": [
+    "tests/stage12/host"
+  ],
+  "go": [
+    {
+      "name": "agent-side",
+      "service": "gotools",
+      "flags": [
+        "-race"
+      ],
+      "timeout": 1500,
+      "packages": [
+        "./internal/usage/...",
+        "./internal/usagewire/...",
+        "./internal/gateway",
+        "./internal/agentlink",
+        "./internal/decisionapi/...",
+        "./cmd/agent",
+        "./cmd/setup",
+        "./tests/cmd/hooksim/..."
+      ]
+    },
+    {
+      "name": "control-side",
+      "service": "tester",
+      "flags": [
+        "-race",
+        "-skip",
+        "^(TestManyOrganisationsAreEvaluatedConcurrently|TestSlowReceiverDoesNotDelayAnotherOrganisationOrChannel)$"
+      ],
+      "timeout": 1800,
+      "packages": [
+        "./internal/control/usage/...",
+        "./internal/control/alerts/...",
+        "./internal/control/events/...",
+        "./internal/control/org/...",
+        "./cmd/control"
+      ]
+    },
+    {
+      "name": "timing",
+      "service": "tester",
+      "flags": [
+        "-race",
+        "-run",
+        "^(TestManyOrganisationsAreEvaluatedConcurrently|TestSlowReceiverDoesNotDelayAnotherOrganisationOrChannel)$"
+      ],
+      "packages": [
+        "./internal/control/alerts"
+      ]
+    },
+    {
+      "name": "end-to-end",
+      "service": "tester",
+      "flags": [
+        "-timeout",
+        "30m"
+      ],
+      "timeout": 2400,
+      "packages": [
+        "./tests/stage12"
+      ]
+    }
+  ],
+  "after": [
+    "tests/stage12/after"
+  ],
+  "stack": [
+    "control",
+    "agent",
+    "sims"
+  ],
+  "inputs": [
+    "cmd/**",
+    "internal/**",
+    "migrations/**",
+    "deploy/**",
+    "docs/architecture.md",
+    "docs/decisions.md",
+    "docs/usage-and-alerts.md"
+  ]
+}

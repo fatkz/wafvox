@@ -1,0 +1,65 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1200
+    }
+  ],
+  "host": [
+    "tests/stage03/host"
+  ],
+  "go": [
+    {
+      "name": "single-agent",
+      "service": "tester",
+      "packages": [
+        "./tests/stage03"
+      ],
+      "flags": [
+        "-run",
+        "^TestMatrixSingleAgent$"
+      ],
+      "before": [
+        [
+          "sh",
+          "scripts/compose.sh",
+          "stop",
+          "agent2"
+        ]
+      ],
+      "after": [
+        [
+          "sh",
+          "scripts/compose.sh",
+          "up",
+          "-d",
+          "--wait",
+          "agent2"
+        ]
+      ]
+    },
+    {
+      "name": "two-agents",
+      "service": "tester",
+      "packages": [
+        "./tests/stage03"
+      ],
+      "flags": [
+        "-run",
+        "^(TestMatrixTwoAgents|TestMatrixInlineAgent|TestBothAgentsServeTraffic|TestNginx.*|TestAgentProxy.*)$"
+      ]
+    }
+  ],
+  "stack": [
+    "agent",
+    "nginx"
+  ],
+  "inputs": [
+    "deploy/**"
+  ]
+}

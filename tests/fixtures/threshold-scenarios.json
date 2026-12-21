@@ -1,0 +1,916 @@
+{
+  "version": 1,
+  "description": "Acceptance data for local counters and automation. There is no real HTTP or provider operation. Every scenario starts from a clean state.",
+  "semantics": [
+    "Merge the scenario fields shallowly with event_defaults and context_defaults. The time of each event, in seconds from zero, is the trusted decision time. check_at is the moment of observation.",
+    "Events are not API bodies but test inputs after decision and confirmation have been combined on the server side. Order is by time and then by position in the list. Additionally run events with the same time in parallel for the race test.",
+    "The target scope is the tenant, environment, host, method, route, family and severity fields in event_defaults. Compare only the results of the target scope.",
+    "Counters cover the interval (check_at − 120, check_at]. The alert is true if at any moment the session counter or the verified IP counter reached three eligible events within 60 seconds.",
+    "The upper threshold is five eligible refusals within 120 seconds. A restriction lasts 600 seconds. It is not active at its end time. If the IP is not verified the IP counter is expected to be numerically 0. Without a session no session count is kept.",
+    "automation_enabled controls IP enforcement. Session restriction is independent of it. waf_add_jobs is the number of logical external add jobs over the whole scenario. Removals and retries are not included.",
+    "restricted_sessions and ip_restricted are only the local restriction states at the moment of the check. WAF confirmation and manual revocation are verified separately in the integration test."
+  ],
+  "event_defaults": {
+    "tenant": "demo",
+    "environment": "test",
+    "host": "shop.example.com",
+    "method": "GET",
+    "route": "/search",
+    "family": "xss",
+    "severity": "HIGH",
+    "session": "A",
+    "ip": "192.0.2.25",
+    "mode": "enforce",
+    "origin": "security",
+    "action": "block",
+    "applied": "block",
+    "approved_rule": true
+  },
+  "context_defaults": {
+    "ip_verified": true,
+    "dedicated_ip": true,
+    "independent_evidence": true,
+    "protected_ip": false,
+    "scope_supported": true,
+    "automation_enabled": true
+  },
+  "scenarios": [
+    {
+      "id": "S01",
+      "description": "Five verified refusals for the same IP and session",
+      "context": {},
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 40,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004"
+        },
+        {
+          "t": 80,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005"
+        }
+      ],
+      "check_at": 80,
+      "expected": {
+        "ip_count": 5,
+        "session_counts": {
+          "A": 5,
+          "B": 0
+        },
+        "alert_ever": true,
+        "restricted_sessions": [
+          "A"
+        ],
+        "ip_restricted": true,
+        "waf_add_jobs": 1
+      }
+    },
+    {
+      "id": "S02",
+      "description": "Shared IP spread over two sessions",
+      "context": {
+        "dedicated_ip": false
+      },
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002",
+          "session": "B"
+        },
+        {
+          "t": 40,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004",
+          "session": "B"
+        },
+        {
+          "t": 80,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005"
+        }
+      ],
+      "check_at": 80,
+      "expected": {
+        "ip_count": 5,
+        "session_counts": {
+          "A": 3,
+          "B": 2
+        },
+        "alert_ever": true,
+        "restricted_sessions": [],
+        "ip_restricted": false,
+        "waf_add_jobs": 0
+      }
+    },
+    {
+      "id": "S03",
+      "description": "No second piece of evidence",
+      "context": {
+        "independent_evidence": false
+      },
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 40,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004"
+        },
+        {
+          "t": 80,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005"
+        }
+      ],
+      "check_at": 80,
+      "expected": {
+        "ip_count": 5,
+        "session_counts": {
+          "A": 5,
+          "B": 0
+        },
+        "alert_ever": true,
+        "restricted_sessions": [
+          "A"
+        ],
+        "ip_restricted": false,
+        "waf_add_jobs": 0
+      }
+    },
+    {
+      "id": "S04",
+      "description": "Narrow scope not supported",
+      "context": {
+        "scope_supported": false
+      },
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 40,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004"
+        },
+        {
+          "t": 80,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005"
+        }
+      ],
+      "check_at": 80,
+      "expected": {
+        "ip_count": 5,
+        "session_counts": {
+          "A": 5,
+          "B": 0
+        },
+        "alert_ever": true,
+        "restricted_sessions": [
+          "A"
+        ],
+        "ip_restricted": false,
+        "waf_add_jobs": 0
+      }
+    },
+    {
+      "id": "S05",
+      "description": "Protected IP",
+      "context": {
+        "protected_ip": true
+      },
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 40,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004"
+        },
+        {
+          "t": 80,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005"
+        }
+      ],
+      "check_at": 80,
+      "expected": {
+        "ip_count": 5,
+        "session_counts": {
+          "A": 5,
+          "B": 0
+        },
+        "alert_ever": true,
+        "restricted_sessions": [
+          "A"
+        ],
+        "ip_restricted": false,
+        "waf_add_jobs": 0
+      }
+    },
+    {
+      "id": "S06",
+      "description": "External WAF automation disabled",
+      "context": {
+        "automation_enabled": false
+      },
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 40,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004"
+        },
+        {
+          "t": 80,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005"
+        }
+      ],
+      "check_at": 80,
+      "expected": {
+        "ip_count": 5,
+        "session_counts": {
+          "A": 5,
+          "B": 0
+        },
+        "alert_ever": true,
+        "restricted_sessions": [
+          "A"
+        ],
+        "ip_restricted": false,
+        "waf_add_jobs": 0
+      }
+    },
+    {
+      "id": "S07",
+      "description": "Source IP cannot be verified",
+      "context": {
+        "ip_verified": false
+      },
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 40,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004"
+        },
+        {
+          "t": 80,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005"
+        }
+      ],
+      "check_at": 80,
+      "expected": {
+        "ip_count": 0,
+        "session_counts": {
+          "A": 5,
+          "B": 0
+        },
+        "alert_ever": true,
+        "restricted_sessions": [
+          "A"
+        ],
+        "ip_restricted": false,
+        "waf_add_jobs": 0
+      }
+    },
+    {
+      "id": "S08",
+      "description": "Different severity, four HIGH are not enough",
+      "context": {},
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 40,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004",
+          "severity": "MEDIUM"
+        },
+        {
+          "t": 80,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005"
+        }
+      ],
+      "check_at": 80,
+      "expected": {
+        "ip_count": 4,
+        "session_counts": {
+          "A": 4,
+          "B": 0
+        },
+        "alert_ever": true,
+        "restricted_sessions": [],
+        "ip_restricted": false,
+        "waf_add_jobs": 0
+      }
+    },
+    {
+      "id": "S09",
+      "description": "Repeated request and repeated event",
+      "context": {},
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 40,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004"
+        },
+        {
+          "t": 80,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0005"
+        },
+        {
+          "t": 85,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        }
+      ],
+      "check_at": 85,
+      "expected": {
+        "ip_count": 4,
+        "session_counts": {
+          "A": 4,
+          "B": 0
+        },
+        "alert_ever": true,
+        "restricted_sessions": [],
+        "ip_restricted": false,
+        "waf_add_jobs": 0
+      }
+    },
+    {
+      "id": "S10",
+      "description": "Scopes are not merged",
+      "context": {},
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 10,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 30,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004",
+          "route": "/items"
+        },
+        {
+          "t": 40,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005",
+          "tenant": "another"
+        },
+        {
+          "t": 50,
+          "request_id": "req_test_0006",
+          "event_id": "evt_test_0006",
+          "environment": "staging"
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0007",
+          "event_id": "evt_test_0007",
+          "method": "POST"
+        },
+        {
+          "t": 70,
+          "request_id": "req_test_0008",
+          "event_id": "evt_test_0008",
+          "family": "other"
+        }
+      ],
+      "check_at": 70,
+      "expected": {
+        "ip_count": 3,
+        "session_counts": {
+          "A": 3,
+          "B": 0
+        },
+        "alert_ever": true,
+        "restricted_sessions": [],
+        "ip_restricted": false,
+        "waf_add_jobs": 0
+      }
+    },
+    {
+      "id": "S11",
+      "description": "Validation, active restriction, quota, observe, failed application, unapproved rule and origin 403",
+      "context": {},
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001",
+          "origin": "validation"
+        },
+        {
+          "t": 10,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002",
+          "origin": "active_restriction"
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003",
+          "origin": "quota",
+          "action": "rate_limit",
+          "applied": "rate_limit"
+        },
+        {
+          "t": 30,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004",
+          "mode": "observe",
+          "action": "allow",
+          "applied": "allow"
+        },
+        {
+          "t": 40,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005",
+          "applied": "failed"
+        },
+        {
+          "t": 50,
+          "request_id": "req_test_0006",
+          "event_id": "evt_test_0006",
+          "approved_rule": false
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0007",
+          "event_id": "evt_test_0007",
+          "origin": "policy",
+          "action": "allow",
+          "applied": "allow",
+          "upstream_status": 403
+        }
+      ],
+      "check_at": 60,
+      "expected": {
+        "ip_count": 0,
+        "session_counts": {
+          "A": 0,
+          "B": 0
+        },
+        "alert_ever": false,
+        "restricted_sessions": [],
+        "ip_restricted": false,
+        "waf_add_jobs": 0
+      }
+    },
+    {
+      "id": "S12",
+      "description": "The left edge of the window is excluded",
+      "context": {},
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 30,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 90,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004"
+        },
+        {
+          "t": 120,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005"
+        }
+      ],
+      "check_at": 120,
+      "expected": {
+        "ip_count": 4,
+        "session_counts": {
+          "A": 4,
+          "B": 0
+        },
+        "alert_ever": false,
+        "restricted_sessions": [],
+        "ip_restricted": false,
+        "waf_add_jobs": 0
+      }
+    },
+    {
+      "id": "S13",
+      "description": "The local restriction is lifted when it expires",
+      "context": {},
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 40,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004"
+        },
+        {
+          "t": 80,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005"
+        }
+      ],
+      "check_at": 680,
+      "expected": {
+        "ip_count": 0,
+        "session_counts": {
+          "A": 0,
+          "B": 0
+        },
+        "alert_ever": true,
+        "restricted_sessions": [],
+        "ip_restricted": false,
+        "waf_add_jobs": 1
+      }
+    },
+    {
+      "id": "S14",
+      "description": "An active restriction is not counted and does not extend the duration",
+      "context": {},
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 40,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004"
+        },
+        {
+          "t": 80,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005"
+        },
+        {
+          "t": 81,
+          "request_id": "req_test_0006",
+          "event_id": "evt_test_0006",
+          "origin": "active_restriction"
+        },
+        {
+          "t": 82,
+          "request_id": "req_test_0007",
+          "event_id": "evt_test_0007",
+          "origin": "active_restriction"
+        }
+      ],
+      "check_at": 680,
+      "expected": {
+        "ip_count": 0,
+        "session_counts": {
+          "A": 0,
+          "B": 0
+        },
+        "alert_ever": true,
+        "restricted_sessions": [],
+        "ip_restricted": false,
+        "waf_add_jobs": 1
+      }
+    },
+    {
+      "id": "S15",
+      "description": "The first alert fires, the upper threshold is not reached yet",
+      "context": {},
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 59,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        }
+      ],
+      "check_at": 59,
+      "expected": {
+        "ip_count": 3,
+        "session_counts": {
+          "A": 3,
+          "B": 0
+        },
+        "alert_ever": true,
+        "restricted_sessions": [],
+        "ip_restricted": false,
+        "waf_add_jobs": 0
+      }
+    },
+    {
+      "id": "S16",
+      "description": "Five simultaneous but distinct refusals",
+      "context": {},
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 0,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 0,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 0,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004"
+        },
+        {
+          "t": 0,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005"
+        }
+      ],
+      "check_at": 0,
+      "expected": {
+        "ip_count": 5,
+        "session_counts": {
+          "A": 5,
+          "B": 0
+        },
+        "alert_ever": true,
+        "restricted_sessions": [
+          "A"
+        ],
+        "ip_restricted": true,
+        "waf_add_jobs": 1
+      }
+    },
+    {
+      "id": "S17",
+      "description": "No session cookie and a trusted IP",
+      "context": {},
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001",
+          "session": null
+        },
+        {
+          "t": 20,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002",
+          "session": null
+        },
+        {
+          "t": 40,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003",
+          "session": null
+        },
+        {
+          "t": 60,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004",
+          "session": null
+        },
+        {
+          "t": 80,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005",
+          "session": null
+        }
+      ],
+      "check_at": 80,
+      "expected": {
+        "ip_count": 5,
+        "session_counts": {
+          "A": 0,
+          "B": 0
+        },
+        "alert_ever": true,
+        "restricted_sessions": [],
+        "ip_restricted": true,
+        "waf_add_jobs": 1
+      }
+    },
+    {
+      "id": "S18",
+      "description": "Five refusals spread over a long time",
+      "context": {},
+      "events": [
+        {
+          "t": 0,
+          "request_id": "req_test_0001",
+          "event_id": "evt_test_0001"
+        },
+        {
+          "t": 50,
+          "request_id": "req_test_0002",
+          "event_id": "evt_test_0002"
+        },
+        {
+          "t": 100,
+          "request_id": "req_test_0003",
+          "event_id": "evt_test_0003"
+        },
+        {
+          "t": 150,
+          "request_id": "req_test_0004",
+          "event_id": "evt_test_0004"
+        },
+        {
+          "t": 200,
+          "request_id": "req_test_0005",
+          "event_id": "evt_test_0005"
+        }
+      ],
+      "check_at": 200,
+      "expected": {
+        "ip_count": 3,
+        "session_counts": {
+          "A": 3,
+          "B": 0
+        },
+        "alert_ever": false,
+        "restricted_sessions": [],
+        "ip_restricted": false,
+        "waf_add_jobs": 0
+      }
+    }
+  ]
+}

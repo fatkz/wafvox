@@ -1,0 +1,11 @@
+{
+  "text": "Ürün araması yapılır. q zorunlu ve tek değerli olsun. 1–100 karakter kabul et. Türkçe, tırnak ve artı işaretine izin ver. HTML etiketi kabul etme. page isteğe bağlı tam sayıdır ve 1–100 aralığındadır. Sonuçta items dizisindeki her üründe sadece id, name ve price bulunabilir.",
+  "unsupported_sentence": " q güvenli olsun.",
+  "unsupported_word": "güvenli",
+  "purpose": "Ürün araması yapılır.",
+  "required": "q zorunlu.",
+  "product": "C++ kitabı",
+  "person": "Çağrı O'Neill",
+  "given_name": "Çağrı",
+  "question": "C++ kitabı ne zaman gelir?"
+}

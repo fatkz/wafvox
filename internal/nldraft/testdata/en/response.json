@@ -1,0 +1,52 @@
+{
+  "accepted": [
+    {
+      "text": "The response may only contain id, name.",
+      "want": [
+        "id",
+        "name"
+      ]
+    },
+    {
+      "text": "the response contains only id and name",
+      "want": [
+        "id",
+        "name"
+      ]
+    },
+    {
+      "text": "Response fields: id, total, `meta.page`",
+      "want": [
+        "id",
+        "total",
+        "meta.page"
+      ]
+    },
+    {
+      "text": "Each item in items may only contain id and sku.",
+      "want": [
+        "items[].id",
+        "items[].sku"
+      ]
+    },
+    {
+      "text": "In the result, every row in the rows list can contain only id, created_at.",
+      "want": [
+        "rows[].id",
+        "rows[].created_at"
+      ]
+    },
+    {
+      "text": "The response may only contain total. Each item in items may only contain id. The response may only contain total.",
+      "want": [
+        "total",
+        "items[].id"
+      ]
+    }
+  ],
+  "rejected": [
+    "The response contains id, name.",
+    "may only contain id, name.",
+    "The response may only contain."
+  ]
+}

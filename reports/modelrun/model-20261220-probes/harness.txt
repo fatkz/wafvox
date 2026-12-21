@@ -1,0 +1,6 @@
+ Container wafdemo-tester-run-6d17ae960c90 Creating 
+ Container wafdemo-tester-run-6d17ae960c90 Created 
+=== RUN   TestLabelledSetThroughTheModel
+--- PASS: TestLabelledSetThroughTheModel (20.03s)
+PASS
+ok  	wafcore/tests/modelrun	20.071s

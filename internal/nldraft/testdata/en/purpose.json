@@ -1,0 +1,18 @@
+[
+  {
+    "text": "Product search.",
+    "want": "Product search."
+  },
+  {
+    "text": "Lists orders",
+    "want": "Lists orders"
+  },
+  {
+    "text": "Purpose: list of suspicious orders.",
+    "want": "list of suspicious orders."
+  },
+  {
+    "text": "q is required. Description: product search",
+    "want": "product search"
+  }
+]

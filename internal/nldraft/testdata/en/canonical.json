@@ -1,0 +1,91 @@
+{
+  "text": "Product search. q is required and single-valued. Accept 1–100 characters. Allow Turkish letters, quotes and the plus sign. Reject HTML tags. page is an optional integer between 1 and 100. In the result, each product in the items array may only contain id, name and price.",
+  "language": "en",
+  "purpose": "Product search.",
+  "query": [
+    {
+      "name": "q",
+      "type": "string",
+      "required": true,
+      "multi": false,
+      "min_length": 1,
+      "max_length": 100,
+      "deny": [
+        "html_tag"
+      ]
+    },
+    {
+      "name": "page",
+      "type": "integer",
+      "required": false,
+      "multi": false,
+      "minimum": 1,
+      "maximum": 100
+    }
+  ],
+  "response": [
+    "items[].id",
+    "items[].name",
+    "items[].price"
+  ],
+  "understood": [
+    {
+      "text": "Product search.",
+      "kind": "purpose",
+      "detail": "Recorded as the endpoint's purpose; it produces no rule."
+    },
+    {
+      "text": "q is required",
+      "kind": "required",
+      "target": "q",
+      "detail": "Marked q as required."
+    },
+    {
+      "text": "single-valued.",
+      "kind": "single",
+      "target": "q",
+      "detail": "Only a single value is accepted for q."
+    },
+    {
+      "text": "Accept 1–100 characters.",
+      "kind": "length",
+      "target": "q",
+      "detail": "Length of q limited to 1–100 characters."
+    },
+    {
+      "text": "Allow Turkish letters, quotes and the plus sign.",
+      "kind": "allow_chars",
+      "target": "q",
+      "detail": "Turkish letters, quotes, plus sign stay allowed for q; no pattern or deny rule that rejects them was added."
+    },
+    {
+      "text": "Reject HTML tags.",
+      "kind": "deny_html",
+      "target": "q",
+      "detail": "HTML tags are rejected in q."
+    },
+    {
+      "text": "page is an optional",
+      "kind": "optional",
+      "target": "page",
+      "detail": "Marked page as optional."
+    },
+    {
+      "text": "integer",
+      "kind": "type",
+      "target": "page",
+      "detail": "Type of page set to integer."
+    },
+    {
+      "text": "between 1 and 100.",
+      "kind": "range",
+      "target": "page",
+      "detail": "Value of page limited to 1–100."
+    },
+    {
+      "text": "In the result, each product in the items array may only contain id, name and price.",
+      "kind": "response_fields",
+      "detail": "Added to the allowed response fields: items[].id, items[].name, items[].price."
+    }
+  ]
+}

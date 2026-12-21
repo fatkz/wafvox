@@ -1,0 +1,54 @@
+{
+  "id": "upload-apache-inline",
+  "title": "Picture uploads through Apache",
+  "section": "14.1 item 2 file class, reported separately",
+  "tier": "short",
+  "path": "agent-inline",
+  "entry": "apache",
+  "target": {
+    "service": "apache",
+    "url_env": "APACHE_URL",
+    "server_name": "host",
+    "host_header": true,
+    "identity": false
+  },
+  "workload": {
+    "class": "upload",
+    "mix": {
+      "normal": 0.9,
+      "validation": 0.1
+    },
+    "seed": 20261237,
+    "body_bytes": [
+      0,
+      0
+    ],
+    "oversize_bytes": [
+      0,
+      0
+    ]
+  },
+  "rates": [
+    5
+  ],
+  "duration_seconds": 15,
+  "warmup_seconds": 3,
+  "repetitions": 3,
+  "max_in_flight": 512,
+  "deadline_ms": 1000,
+  "sessions": 0,
+  "requires": [
+    "rates",
+    "latency",
+    "generator_cpu",
+    "origin_counter",
+    "agent_overhead",
+    "agent_cpu",
+    "agent_memory"
+  ],
+  "enforce_overhead_target": false,
+  "stack": {
+    "runnable": true,
+    "basis": "deploy/apache/httpd.conf routes shop.example.com to the agent pool (agent and agent2 on the mesh network) and the tester container reaches apache:8443 on the edge network; each agent runs two picture workers (AGENT_IMAGE_PARALLEL default), so the profile runs at 5 uploads per second; 50 and 250 per second were not attempted"
+  }
+}

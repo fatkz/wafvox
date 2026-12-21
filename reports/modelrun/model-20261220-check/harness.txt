@@ -1,0 +1,7 @@
+ Container wafdemo-tester-run-728176471515 Creating 
+ Container wafdemo-tester-run-728176471515 Created 
+=== RUN   TestLabelledSetThroughTheModel
+    modelrun_test.go:443: 100 of 34500 requests had no answer or no decision record
+--- PASS: TestLabelledSetThroughTheModel (1518.00s)
+PASS
+ok  	wafcore/tests/modelrun	1518.060s

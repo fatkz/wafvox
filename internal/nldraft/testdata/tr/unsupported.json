@@ -1,0 +1,794 @@
+[
+  {
+    "name": "01 unknown_clause",
+    "text": "q güvenli olsun.",
+    "rejected": [
+      {
+        "text": "q güvenli olsun.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "02 unknown_clause",
+    "text": "şüpheli istekleri engelle.",
+    "rejected": [
+      {
+        "text": "şüpheli istekleri engelle.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "03 unknown_clause",
+    "text": "ürün adı gibi görünsün",
+    "rejected": [
+      {
+        "text": "ürün adı gibi görünsün",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "04 unknown_clause",
+    "text": "hızlı çalışsın.",
+    "rejected": [
+      {
+        "text": "hızlı çalışsın.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "05 unknown_clause",
+    "text": "SQL enjeksiyonunu yapay zekâ ile yakala.",
+    "rejected": [
+      {
+        "text": "SQL enjeksiyonunu yapay zekâ ile yakala.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "06 unknown_clause",
+    "text": "Şüpheli istekler engellenir.",
+    "rejected": [
+      {
+        "text": "Şüpheli istekler engellenir.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "07 conflict",
+    "text": "q zorunlu. 100–1 karakter.",
+    "rejected": [
+      {
+        "text": "100–1 karakter.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "08 conflict",
+    "text": "100–1 karakter.",
+    "rejected": [
+      {
+        "text": "100–1 karakter.",
+        "kind": "conflict"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "09 conflict",
+    "text": "page 100–1 aralığında.",
+    "rejected": [
+      {
+        "text": "page 100–1 aralığında.",
+        "kind": "conflict"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "10 conflict",
+    "text": "q zorunlu. q isteğe bağlı.",
+    "rejected": [
+      {
+        "text": "q isteğe bağlı.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "11 conflict",
+    "text": "q tek değerli. q çok değerli.",
+    "rejected": [
+      {
+        "text": "q çok değerli.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "12 conflict",
+    "text": "page tam sayı. page en fazla 10 karakter.",
+    "rejected": [
+      {
+        "text": "page en fazla 10 karakter.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "13 conflict",
+    "text": "page tam sayı. HTML etiketi kabul etme.",
+    "rejected": [
+      {
+        "text": "HTML etiketi kabul etme.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "14 conflict",
+    "text": "q metin. q tam sayıdır.",
+    "rejected": [
+      {
+        "text": "q tam sayıdır.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "15 conflict",
+    "text": "q en fazla 10 karakter. q 1 ile 5 arasında.",
+    "rejected": [
+      {
+        "text": "q 1 ile 5 arasında.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 10
+      }
+    ]
+  },
+  {
+    "name": "16 conflict",
+    "text": "q en fazla 10 karakter. q en fazla 20 karakter.",
+    "rejected": [
+      {
+        "text": "q en fazla 20 karakter.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "max_length": 10
+      }
+    ]
+  },
+  {
+    "name": "17 conflict",
+    "text": "q en az 50 karakter. q en fazla 10 karakter.",
+    "rejected": [
+      {
+        "text": "q en fazla 10 karakter.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "min_length": 50
+      }
+    ]
+  },
+  {
+    "name": "18 conflict",
+    "text": "page en az 10. page en fazla 5.",
+    "rejected": [
+      {
+        "text": "page en fazla 5.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "multi": false,
+        "minimum": 10
+      }
+    ]
+  },
+  {
+    "name": "19 conflict",
+    "text": "active mantıksal. active yalnızca a veya b olabilir.",
+    "rejected": [
+      {
+        "text": "active yalnızca a veya b olabilir.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "20 unknown_clause",
+    "text": "size tam sayı. size yalnızca küçük veya büyük olabilir.",
+    "rejected": [
+      {
+        "text": "size yalnızca küçük veya büyük olabilir.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": [
+      {
+        "name": "size",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "21 conflict",
+    "text": "size tam sayı. size yalnızca s veya m olabilir.",
+    "rejected": [
+      {
+        "text": "size yalnızca s veya m olabilir.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "size",
+        "type": "integer",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "22 conflict",
+    "text": "q Türkçe harflere izin ver. q sadece rakam.",
+    "rejected": [
+      {
+        "text": "q sadece rakam.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "23 conflict",
+    "text": "code sadece rakam. code Türkçe harflere izin ver.",
+    "rejected": [
+      {
+        "text": "code Türkçe harflere izin ver.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": false,
+        "multi": false,
+        "pattern": "[0-9]+"
+      }
+    ]
+  },
+  {
+    "name": "24 unsupported_constraint",
+    "text": "q en fazla 5000 karakter.",
+    "rejected": [
+      {
+        "text": "q en fazla 5000 karakter.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "25 unsupported_constraint",
+    "text": "q 1–2.049 karakter.",
+    "rejected": [
+      {
+        "text": "q 1–2.049 karakter.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "26 ambiguous_target",
+    "text": "1–100 karakter kabul et.",
+    "rejected": [
+      {
+        "text": "1–100 karakter kabul et.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "27 ambiguous_target",
+    "text": "zorunlu olsun.",
+    "rejected": [
+      {
+        "text": "zorunlu olsun.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "28 ambiguous_target",
+    "text": "q page zorunlu.",
+    "rejected": [
+      {
+        "text": "q page zorunlu.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "29 ambiguous_target",
+    "text": "q zorunlu page isteğe bağlı.",
+    "rejected": [
+      {
+        "text": "q zorunlu page isteğe bağlı.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "30 unknown_clause",
+    "text": "q 1.5 ile 3 arasında.",
+    "rejected": [
+      {
+        "text": "q 1.5 ile 3 arasında.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "31 unknown_clause",
+    "text": "q 100 karakter.",
+    "rejected": [
+      {
+        "text": "q 100 karakter.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "32 unknown_clause",
+    "text": "q zorunlu ama sadece mobilde.",
+    "rejected": [
+      {
+        "text": "q zorunlu ama sadece mobilde.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "33 unknown_clause",
+    "text": "q zorunlu olabilir mi?",
+    "rejected": [
+      {
+        "text": "q zorunlu olabilir mi?",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "34 unknown_clause",
+    "text": "q en fazla 100 karakter olmasın.",
+    "rejected": [
+      {
+        "text": "q en fazla 100 karakter olmasın.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "35 unknown_clause",
+    "text": "q HTML etiketine izin ver.",
+    "rejected": [
+      {
+        "text": "q HTML etiketine izin ver.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "36 unknown_clause",
+    "text": "q sadece rakam ve harf kabul et.",
+    "rejected": [
+      {
+        "text": "q sadece rakam ve harf kabul et.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "37 unknown_clause",
+    "text": "q yalnızca tek veya çift olabilir.",
+    "rejected": [
+      {
+        "text": "q yalnızca tek veya çift olabilir.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "38 unknown_clause",
+    "text": "q sadece Türkçe harf kabul et.",
+    "rejected": [
+      {
+        "text": "q sadece Türkçe harf kabul et.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "39 unknown_clause",
+    "text": "q veya page zorunlu.",
+    "rejected": [
+      {
+        "text": "q veya page zorunlu.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "40 ambiguous_target",
+    "text": "page varsa q zorunlu.",
+    "rejected": [
+      {
+        "text": "page varsa q zorunlu.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "41 ambiguous_target",
+    "text": "q zorunlu olsun lutfen tek değerli.",
+    "rejected": [
+      {
+        "text": "q zorunlu olsun lutfen tek değerli.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "42 ambiguous_target",
+    "text": "q Yanıtta sadece id bulunabilir.",
+    "rejected": [
+      {
+        "text": "q Yanıtta sadece id bulunabilir.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "43 unknown_clause",
+    "text": "page 1 ile 100 arasında olamaz.",
+    "rejected": [
+      {
+        "text": "page 1 ile 100 arasında olamaz.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "44 unknown_clause",
+    "text": "page tam sayı değil.",
+    "rejected": [
+      {
+        "text": "page tam sayı değil.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "45 unknown_clause",
+    "text": "q boşluk içermesin.",
+    "rejected": [
+      {
+        "text": "q boşluk içermesin.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "46 unknown_clause",
+    "text": "q.",
+    "rejected": [
+      {
+        "text": "q.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "47 unknown_clause",
+    "text": "q zorunlu. Sipariş oluşturulur.",
+    "rejected": [
+      {
+        "text": "Sipariş oluşturulur.",
+        "kind": "unknown_clause"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "48 conflict",
+    "text": "Amaç: ürün araması. Amaç: sipariş.",
+    "rejected": [
+      {
+        "text": "Amaç: sipariş.",
+        "kind": "conflict"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "49 unsupported_constraint",
+    "text": "gövdede sku zorunlu.",
+    "rejected": [
+      {
+        "text": "gövdede sku zorunlu.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "50 unsupported_constraint + unsupported_constraint",
+    "text": "gövdede sku zorunlu. sku en fazla 20 karakter.",
+    "rejected": [
+      {
+        "text": "gövdede sku zorunlu.",
+        "kind": "unsupported_constraint"
+      },
+      {
+        "text": "sku en fazla 20 karakter.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "51 unsupported_constraint",
+    "text": "GET /search. JSON gövdesinde sku zorunlu.",
+    "rejected": [
+      {
+        "text": "JSON gövdesinde sku zorunlu.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "52 unsupported_constraint",
+    "text": "yolda id tam sayı.",
+    "rejected": [
+      {
+        "text": "yolda id tam sayı.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "53 unsupported_constraint",
+    "text": "GET /a/{id}. yolda slug metin.",
+    "rejected": [
+      {
+        "text": "yolda slug metin.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "54 conflict",
+    "text": "GET /a/{id}. id isteğe bağlı.",
+    "rejected": [
+      {
+        "text": "id isteğe bağlı.",
+        "kind": "conflict"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "55 conflict",
+    "text": "GET /a/{id}. id çok değerli.",
+    "rejected": [
+      {
+        "text": "id çok değerli.",
+        "kind": "conflict"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "56 conflict",
+    "text": "POST /o. gövdede tags çok değerli.",
+    "rejected": [
+      {
+        "text": "gövdede tags çok değerli.",
+        "kind": "conflict"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "57 conflict",
+    "text": "q zorunlu. POST /o. gövdede q metin.",
+    "rejected": [
+      {
+        "text": "gövdede q metin.",
+        "kind": "conflict"
+      }
+    ],
+    "query": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "multi": false
+      }
+    ]
+  },
+  {
+    "name": "58 conflict",
+    "text": "GET /a. POST /b.",
+    "rejected": [
+      {
+        "text": "POST /b.",
+        "kind": "conflict"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "59 unsupported_constraint + ambiguous_target",
+    "text": "GET /a//b zorunlu.",
+    "rejected": [
+      {
+        "text": "GET /a//b",
+        "kind": "unsupported_constraint"
+      },
+      {
+        "text": "zorunlu.",
+        "kind": "ambiguous_target"
+      }
+    ],
+    "query": []
+  },
+  {
+    "name": "60 unsupported_constraint",
+    "text": "GET /search?q=1.",
+    "rejected": [
+      {
+        "text": "GET /search?q=1.",
+        "kind": "unsupported_constraint"
+      }
+    ],
+    "query": []
+  }
+]

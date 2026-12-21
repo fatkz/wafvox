@@ -1,0 +1,54 @@
+{
+  "id": "response-apache-inline",
+  "title": "JSON answer inspection through Apache",
+  "section": "14.1 item 2 JSON response inspection class, reported separately",
+  "tier": "short",
+  "path": "agent-inline",
+  "entry": "apache",
+  "target": {
+    "service": "apache",
+    "url_env": "APACHE_URL",
+    "server_name": "host",
+    "host_header": true,
+    "identity": false
+  },
+  "workload": {
+    "class": "response",
+    "mix": {
+      "normal": 1
+    },
+    "seed": 20261238,
+    "body_bytes": [
+      0,
+      0
+    ],
+    "oversize_bytes": [
+      0,
+      0
+    ]
+  },
+  "rates": [
+    50,
+    250
+  ],
+  "duration_seconds": 15,
+  "warmup_seconds": 3,
+  "repetitions": 3,
+  "max_in_flight": 512,
+  "deadline_ms": 1000,
+  "sessions": 200,
+  "requires": [
+    "rates",
+    "latency",
+    "generator_cpu",
+    "origin_counter",
+    "agent_overhead",
+    "agent_cpu",
+    "agent_memory"
+  ],
+  "enforce_overhead_target": false,
+  "stack": {
+    "runnable": true,
+    "basis": "deploy/apache/httpd.conf routes shop.example.com to the agent pool (agent and agent2 on the mesh network) and the tester container reaches apache:8443 on the edge network; GET /account carries a response field list in the starter policy and the shop answers with a conforming body"
+  }
+}

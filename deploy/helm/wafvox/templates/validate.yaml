@@ -1,0 +1,33 @@
+{{- $a := .Values.agents }}
+{{- if $a.enabled }}
+{{- if and (eq $a.policy.source "bundle") (not $a.policy.site) }}
+{{- fail "agents.policy.site is required when agents.policy.source is bundle" }}
+{{- end }}
+{{- if and (eq $a.policy.source "control") (not (include "wafvox.controlAgentUrl" .)) }}
+{{- fail "agents.control.url is required when the control plane is not part of this release and agents.policy.source is control" }}
+{{- end }}
+{{- if lt (int $a.autoscaling.maxReplicas) (int $a.autoscaling.minReplicas) }}
+{{- fail "agents.autoscaling.maxReplicas must not be lower than agents.autoscaling.minReplicas" }}
+{{- end }}
+{{- if lt (int $a.drain.terminationGracePeriodSeconds) (int (add $a.drain.preStopSeconds 25)) }}
+{{- fail "agents.drain.terminationGracePeriodSeconds must be at least preStopSeconds plus 25 (the agent waits up to 20 seconds for open requests)" }}
+{{- end }}
+{{- if and $a.join.existingSecret (not (include "wafvox.controlAgentUrl" .)) }}
+{{- fail "agents.join.existingSecret needs a control plane address: enable controlPlane or set agents.control.url" }}
+{{- end }}
+{{- if and $a.origin.isolate.enabled (not $a.origin.isolate.podSelector) }}
+{{- fail "agents.origin.isolate.podSelector must select the origin pods when agents.origin.isolate.enabled is true" }}
+{{- end }}
+{{- end }}
+{{- if and .Values.worker.enabled .Values.worker.liveWrites (not .Values.worker.egressAllow) }}
+{{- fail "worker.egressAllow must list the provider hosts when worker.liveWrites is true" }}
+{{- end }}
+{{- if and .Values.web.enabled (not (include "wafvox.controlApiUrl" .)) }}
+{{- fail "web.controlUrl is required when the control plane is not part of this release" }}
+{{- end }}
+{{- if and .Values.controlPlane.enabled .Values.postgres.demo.enabled (eq .Values.migrations.mode "hook") }}
+{{- fail "migrations.mode hook runs before the release objects exist and cannot reach the in-cluster demo database; set migrations.mode to job when postgres.demo.enabled is true" }}
+{{- end }}
+{{- if and (not .Values.controlPlane.enabled) .Values.postgres.demo.enabled }}
+{{- fail "postgres.demo.enabled needs controlPlane.enabled, nothing else uses the database" }}
+{{- end }}

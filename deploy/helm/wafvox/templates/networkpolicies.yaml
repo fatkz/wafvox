@@ -1,0 +1,356 @@
+{{- if .Values.networkPolicy.enabled }}
+{{- $ns := .Release.Namespace }}
+{{- $base := dict "root" $ "name" "policy" }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "wafvox.fullname" $ }}-default-deny
+  namespace: {{ $ns }}
+  labels:
+    {{- include "wafvox.labels" $base | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "wafvox.name" $ }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  policyTypes:
+    - Ingress
+    - Egress
+{{- if .Values.agents.enabled }}
+{{- $ctx := dict "root" $ "name" "agent" }}
+{{- $a := .Values.agents }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "wafvox.component" $ctx }}
+  namespace: {{ $ns }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8443
+      {{- with $a.networkPolicy.dataFrom }}
+      from:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- with $a.networkPolicy.proxyFrom }}
+    - ports:
+        - protocol: TCP
+          port: 8444
+      from:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+    {{- with $a.networkPolicy.decisionFrom }}
+    - ports:
+        - protocol: TCP
+          port: 8445
+      from:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+    {{- with $a.networkPolicy.adminFrom }}
+    - ports:
+        - protocol: TCP
+          port: 9444
+      from:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+  egress:
+    {{- include "wafvox.dnsEgress" $ | nindent 4 }}
+    {{- include "wafvox.valkeyEgress" $ | nindent 4 }}
+    {{- if $a.origin.egress.to }}
+    - to:
+        {{- toYaml $a.origin.egress.to | nindent 8 }}
+      ports:
+        {{- range $a.origin.egress.ports }}
+        - protocol: TCP
+          port: {{ . }}
+        {{- end }}
+    {{- end }}
+    {{- if $a.control.url }}
+    {{- if $a.control.egress.to }}
+    - to:
+        {{- toYaml $a.control.egress.to | nindent 8 }}
+      ports:
+        - protocol: TCP
+          port: {{ $a.control.egress.port }}
+    {{- end }}
+    {{- else if .Values.controlPlane.enabled }}
+    - to:
+        - {{- include "wafvox.peer" (dict "root" $ "name" "control") | nindent 10 }}
+      ports:
+        - protocol: TCP
+          port: 8444
+    {{- end }}
+{{- if $a.origin.isolate.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "wafvox.fullname" $ }}-origin
+  namespace: {{ $ns }}
+  labels:
+    {{- include "wafvox.labels" (dict "root" $ "name" "origin") | nindent 4 }}
+spec:
+  podSelector:
+    {{- toYaml $a.origin.isolate.podSelector | nindent 4 }}
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - {{- include "wafvox.peer" $ctx | nindent 10 }}
+      ports:
+        {{- range $a.origin.egress.ports }}
+        - protocol: TCP
+          port: {{ . }}
+        {{- end }}
+{{- end }}
+{{- end }}
+{{- if .Values.controlPlane.enabled }}
+{{- $ctx := dict "root" $ "name" "control" }}
+{{- $c := .Values.controlPlane }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "wafvox.component" $ctx }}
+  namespace: {{ $ns }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+  policyTypes:
+    - Ingress
+    - Egress
+  {{- if or .Values.web.enabled $c.networkPolicy.apiFrom .Values.agents.enabled $c.networkPolicy.agentsFrom }}
+  ingress:
+    {{- if or .Values.web.enabled $c.networkPolicy.apiFrom }}
+    - ports:
+        - protocol: TCP
+          port: 8443
+      from:
+        {{- if .Values.web.enabled }}
+        - {{- include "wafvox.peer" (dict "root" $ "name" "web") | nindent 10 }}
+        {{- end }}
+        {{- with $c.networkPolicy.apiFrom }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    {{- end }}
+    {{- if or .Values.agents.enabled $c.networkPolicy.agentsFrom }}
+    - ports:
+        - protocol: TCP
+          port: 8444
+      from:
+        {{- if .Values.agents.enabled }}
+        - {{- include "wafvox.peer" (dict "root" $ "name" "agent") | nindent 10 }}
+        {{- end }}
+        {{- with $c.networkPolicy.agentsFrom }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    {{- end }}
+  {{- end }}
+  egress:
+    {{- include "wafvox.dnsEgress" $ | nindent 4 }}
+    {{- include "wafvox.postgresEgress" $ | nindent 4 }}
+    {{- if $c.networkPolicy.verificationEgress.enabled }}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            {{- with $c.networkPolicy.verificationEgress.except }}
+            except:
+              {{- toYaml . | nindent 14 }}
+            {{- end }}
+      ports:
+        - protocol: TCP
+          port: 80
+        - protocol: TCP
+          port: 443
+    {{- end }}
+    {{- if .Values.clickhouse.enabled }}
+    {{- with .Values.clickhouse.external.egress.to }}
+    - to:
+        {{- toYaml . | nindent 8 }}
+      ports:
+        - protocol: TCP
+          port: {{ $.Values.clickhouse.external.egress.port }}
+    {{- end }}
+    {{- end }}
+{{- if ne .Values.migrations.mode "none" }}
+{{- $mctx := dict "root" $ "name" "migrate" }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "wafvox.component" $mctx }}
+  namespace: {{ $ns }}
+  labels:
+    {{- include "wafvox.labels" $mctx | nindent 4 }}
+  {{- if eq .Values.migrations.mode "hook" }}
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-10"
+    helm.sh/hook-delete-policy: before-hook-creation
+  {{- end }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "wafvox.selector" $mctx | nindent 6 }}
+  policyTypes:
+    - Ingress
+    - Egress
+  egress:
+    {{- include "wafvox.dnsEgress" $ | nindent 4 }}
+    {{- include "wafvox.postgresEgress" $ | nindent 4 }}
+{{- end }}
+{{- end }}
+{{- if .Values.worker.enabled }}
+{{- $ctx := dict "root" $ "name" "worker" }}
+{{- $w := .Values.worker }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "wafvox.component" $ctx }}
+  namespace: {{ $ns }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+  policyTypes:
+    - Ingress
+    - Egress
+  {{- if or $w.networkPolicy.feedFrom $w.networkPolicy.adminFrom }}
+  ingress:
+    {{- with $w.networkPolicy.feedFrom }}
+    - ports:
+        - protocol: TCP
+          port: 8447
+      from:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+    {{- with $w.networkPolicy.adminFrom }}
+    - ports:
+        - protocol: TCP
+          port: 9447
+      from:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+  {{- end }}
+  egress:
+    {{- include "wafvox.dnsEgress" $ | nindent 4 }}
+    {{- include "wafvox.valkeyEgress" $ | nindent 4 }}
+    {{- with $w.networkPolicy.providerEgress }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+{{- end }}
+{{- if .Values.web.enabled }}
+{{- $ctx := dict "root" $ "name" "web" }}
+{{- $w := .Values.web }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "wafvox.component" $ctx }}
+  namespace: {{ $ns }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8443
+      {{- with $w.networkPolicy.from }}
+      from:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+  egress:
+    {{- include "wafvox.dnsEgress" $ | nindent 4 }}
+    {{- if $w.controlUrl }}
+    {{- with $w.networkPolicy.controlEgress }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+    {{- else if .Values.controlPlane.enabled }}
+    - to:
+        - {{- include "wafvox.peer" (dict "root" $ "name" "control") | nindent 10 }}
+      ports:
+        - protocol: TCP
+          port: 8443
+    {{- end }}
+{{- end }}
+{{- if .Values.postgres.demo.enabled }}
+{{- $ctx := dict "root" $ "name" "postgres" }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "wafvox.component" $ctx }}
+  namespace: {{ $ns }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+  policyTypes:
+    - Ingress
+    - Egress
+  {{- if .Values.controlPlane.enabled }}
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 5432
+      from:
+        - {{- include "wafvox.peer" (dict "root" $ "name" "control") | nindent 10 }}
+        - {{- include "wafvox.peer" (dict "root" $ "name" "migrate") | nindent 10 }}
+  {{- end }}
+{{- end }}
+{{- if .Values.valkey.demo.enabled }}
+{{- $ctx := dict "root" $ "name" "valkey" }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "wafvox.component" $ctx }}
+  namespace: {{ $ns }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+  policyTypes:
+    - Ingress
+    - Egress
+  {{- if or .Values.agents.enabled .Values.worker.enabled }}
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 6379
+      from:
+        {{- if .Values.agents.enabled }}
+        - {{- include "wafvox.peer" (dict "root" $ "name" "agent") | nindent 10 }}
+        {{- end }}
+        {{- if .Values.worker.enabled }}
+        - {{- include "wafvox.peer" (dict "root" $ "name" "worker") | nindent 10 }}
+        {{- end }}
+  {{- end }}
+{{- end }}
+{{- end }}

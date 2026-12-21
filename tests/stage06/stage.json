@@ -1,0 +1,65 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1200
+    }
+  ],
+  "host": [
+    "tests/stage06/host"
+  ],
+  "go": [
+    {
+      "service": "gotools",
+      "packages": [
+        "./internal/authn",
+        "./internal/enroll",
+        "./internal/agentlink",
+        "./cmd/control"
+      ]
+    },
+    {
+      "service": "tester",
+      "flags": [
+        "-race",
+        "-skip",
+        "^(TestManyOrganisationsAreEvaluatedConcurrently|TestSlowReceiverDoesNotDelayAnotherOrganisationOrChannel)$"
+      ],
+      "packages": [
+        "./internal/control/..."
+      ]
+    },
+    {
+      "name": "timing",
+      "service": "tester",
+      "flags": [
+        "-race",
+        "-run",
+        "^(TestManyOrganisationsAreEvaluatedConcurrently|TestSlowReceiverDoesNotDelayAnotherOrganisationOrChannel)$"
+      ],
+      "packages": [
+        "./internal/control/alerts"
+      ]
+    },
+    {
+      "service": "tester",
+      "packages": [
+        "./tests/stage06"
+      ]
+    }
+  ],
+  "stack": [
+    "control",
+    "agent"
+  ],
+  "inputs": [
+    "docs/accounts.md",
+    "docs/agent-enrollment.md",
+    "docs/management-api.md"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "draft_description": "`q` zorunlu metin, 1-80 karakter. `page` isteğe bağlı tam sayı, 1 ile 500 arası. `sort` optional string.",
+  "vague_description": "Kullanıcı bazı şeyler gönderir."
+}

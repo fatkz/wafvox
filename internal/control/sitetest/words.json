@@ -1,0 +1,23 @@
+{
+  "version": "2026-12-21.1",
+  "words": [
+    {"id": "ordinary-word", "family": "ordinary", "kind": "harmless", "value": "kettle"},
+    {"id": "ordinary-phrase", "family": "ordinary", "kind": "harmless", "value": "garden chairs"},
+    {"id": "turkish-text", "family": "turkish_text", "kind": "harmless", "value": "\u00e7ay barda\u011f\u0131 \u00f6l\u00e7\u00fcs\u00fc"},
+    {"id": "symbols", "family": "symbols", "kind": "harmless", "value": "blue-lamp_40+10 (new)"},
+    {"id": "sql-tautology", "family": "sql_injection", "kind": "attack", "value": "' OR '1'='1' --"},
+    {"id": "sql-union", "family": "sql_injection", "kind": "attack", "value": "1 UNION SELECT NULL,NULL--"},
+    {"id": "script-tag", "family": "script_injection", "kind": "attack", "value": "<script>alert(1)</script>"},
+    {"id": "script-handler", "family": "script_injection", "kind": "attack", "value": "\"><img src=x onerror=alert(1)>"},
+    {"id": "traversal-read", "family": "path_traversal", "kind": "attack", "value": "../../../../etc/passwd"},
+    {"id": "command-separator", "family": "command_injection", "kind": "attack", "value": "; cat /etc/hostname"},
+    {"id": "command-pipe", "family": "command_injection", "kind": "attack", "value": "| id"},
+    {"id": "template-expression", "family": "template_injection", "kind": "attack", "value": "{{7*7}}${7*7}"},
+    {"id": "lookup-invalid-domain", "family": "lookup_injection", "kind": "attack", "value": "${jndi:ldap://probe.invalid/a}"}
+  ],
+  "paths": [
+    {"id": "unknown-path", "path": "/wafvox-protection-test/no-such-route"},
+    {"id": "hidden-file", "path": "/.env"},
+    {"id": "admin-script", "path": "/wp-login.php"}
+  ]
+}

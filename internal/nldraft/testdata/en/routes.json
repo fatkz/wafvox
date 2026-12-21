@@ -1,0 +1,149 @@
+{
+  "scenario": {
+    "text": "POST /orders/{id} endpoint updates an order. id is an integer and must be at least 1. In the JSON body, sku is required; sku must be exactly 8 characters. quantity is a required integer, between 1 and 10. In the query, dry_run is an optional boolean. The response may only contain id and status.",
+    "method": "POST",
+    "path": "/orders/{id}",
+    "purpose": "updates an order.",
+    "path_params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": true,
+        "multi": false,
+        "minimum": 1
+      }
+    ],
+    "body": [
+      {
+        "name": "sku",
+        "type": "string",
+        "required": true,
+        "multi": false,
+        "min_length": 8,
+        "max_length": 8
+      },
+      {
+        "name": "quantity",
+        "type": "integer",
+        "required": true,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 10
+      }
+    ],
+    "query": [
+      {
+        "name": "dry_run",
+        "type": "boolean",
+        "required": false,
+        "multi": false
+      }
+    ],
+    "response": [
+      "id",
+      "status"
+    ],
+    "unsupported": []
+  },
+  "cases": [
+    {
+      "text": "GET /search",
+      "method": "GET",
+      "path": "/search",
+      "params": [],
+      "kinds": [
+        "method_path"
+      ]
+    },
+    {
+      "text": "GET / endpoint: q is required.",
+      "method": "GET",
+      "path": "/",
+      "params": [],
+      "kinds": [
+        "method_path",
+        "required"
+      ]
+    },
+    {
+      "text": "`DELETE /users/{user_id}/keys/{key}`",
+      "method": "DELETE",
+      "path": "/users/{user_id}/keys/{key}",
+      "params": [
+        "user_id",
+        "key"
+      ],
+      "kinds": [
+        "method_path"
+      ]
+    },
+    {
+      "text": "put `/items/{id}` endpoint. In the path, id is digits only.",
+      "method": "PUT",
+      "path": "/items/{id}",
+      "params": [
+        "id"
+      ],
+      "kinds": [
+        "method_path",
+        "pattern_digits"
+      ]
+    },
+    {
+      "text": "GET /search: product search.",
+      "method": "GET",
+      "path": "/search",
+      "params": [],
+      "kinds": [
+        "method_path",
+        "purpose"
+      ]
+    },
+    {
+      "text": "q is required. GET /search.json.",
+      "method": "GET",
+      "path": "/search.json",
+      "params": [],
+      "kinds": [
+        "required",
+        "method_path"
+      ]
+    },
+    {
+      "text": "PATCH /p/{id}. In the body: name is a string, at most 40 characters. path id is an integer.",
+      "method": "PATCH",
+      "path": "/p/{id}",
+      "params": [
+        "id"
+      ],
+      "kinds": [
+        "method_path",
+        "type",
+        "length",
+        "type"
+      ]
+    },
+    {
+      "text": "POST /a. In the body. sku is required. In the query. q is required.",
+      "method": "POST",
+      "path": "/a",
+      "params": [],
+      "kinds": [
+        "method_path",
+        "location",
+        "required",
+        "location",
+        "required"
+      ]
+    }
+  ],
+  "carry": {
+    "text": "POST /a. In the body. sku is required. In the query. q is required.",
+    "body": [
+      "sku"
+    ],
+    "query": [
+      "q"
+    ]
+  }
+}

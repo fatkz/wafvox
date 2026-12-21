@@ -1,0 +1,48 @@
+{
+  "setup": [
+    {
+      "name": "web-dependencies",
+      "argv": [
+        "sh",
+        "scripts/tools.sh",
+        "webtools",
+        "sh",
+        "scripts/deps.sh"
+      ]
+    }
+  ],
+  "host": [
+    "tests/stage00/host"
+  ],
+  "go": [
+    {
+      "service": "gotools",
+      "packages": [
+        "./cmd/agent",
+        "./cmd/control",
+        "./cmd/worker",
+        "./internal/buildinfo",
+        "./tools/..."
+      ]
+    }
+  ],
+  "junit": [
+    {
+      "prefix": "web.unit",
+      "report": "web/test-results/unit.xml",
+      "argv": [
+        "sh",
+        "scripts/tools.sh",
+        "webtools",
+        "node",
+        "--test",
+        "--test-reporter=junit",
+        "--test-reporter-destination=test-results/unit.xml",
+        "lib/**/*.test.ts"
+      ]
+    }
+  ],
+  "inputs": [
+    "**"
+  ]
+}

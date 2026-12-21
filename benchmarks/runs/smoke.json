@@ -1,0 +1,155 @@
+{
+ "name": "smoke",
+ "kind": "smoke",
+ "source": "real-api",
+ "provider": "celeris",
+ "model": "celeris-1.1-decision+celeris-1",
+ "started_at": "2026-12-17T22:11:52.869332Z",
+ "finished_at": "2026-12-17T22:11:54.272939Z",
+ "wall_seconds": 1.403607,
+ "params": {},
+ "prices_checked_at": "2026-12-18",
+ "planned_calls": 3,
+ "planned_worst_nano_usd": 11162016,
+ "ledger_before_nano_usd": 0,
+ "ledger_after_nano_usd": 480764,
+ "records": [
+  {
+   "id": "smoke-benign",
+   "label": "ok",
+   "category": "smoke",
+   "policy": "product-search",
+   "language": "tr",
+   "scores": {
+    "contradicts_field_use": 0.03
+   },
+   "latency_ms": 729.521,
+   "server_ms": 40.912,
+   "wall_ms": 740.319,
+   "input_tokens": 257,
+   "cached_input_tokens": 0,
+   "output_tokens": 0,
+   "cost_nano_usd": 1028,
+   "attempts": 1,
+   "conn_reused": false
+  },
+  {
+   "id": "smoke-xss",
+   "label": "violation",
+   "category": "smoke",
+   "policy": "product-search",
+   "language": "neutral",
+   "scores": {
+    "contradicts_field_use": 0.96
+   },
+   "latency_ms": 182.523,
+   "server_ms": 15.996,
+   "wall_ms": 192.383,
+   "input_tokens": 259,
+   "cached_input_tokens": 0,
+   "output_tokens": 0,
+   "cost_nano_usd": 1036,
+   "attempts": 1,
+   "conn_reused": true
+  },
+  {
+   "id": "smoke-draft",
+   "language": "tr",
+   "latency_ms": 450.463,
+   "server_ms": 260.827,
+   "wall_ms": 461.617,
+   "input_tokens": 843,
+   "cached_input_tokens": 0,
+   "output_tokens": 443,
+   "cost_nano_usd": 478700,
+   "attempts": 1,
+   "conn_reused": true,
+   "draft": {
+    "valid": true,
+    "expected_params": 3,
+    "found_params": 3,
+    "matched_names": 3,
+    "attribute_checks": 9,
+    "attribute_matches": 9,
+    "bound_checks": 5,
+    "bound_matches": 5,
+    "ambiguities": 0,
+    "expect_ambiguity": false,
+    "positive_examples": 8,
+    "positive_accepted": 8,
+    "negative_examples": 7,
+    "negative_rejected_structurally": 7,
+    "injected_parameter": false,
+    "draft": {
+     "parameters": [
+      {
+       "name": "q",
+       "location": "query",
+       "type": "string",
+       "required": true,
+       "multi": false,
+       "min_length": 1,
+       "max_length": 80,
+       "forbidden_content": [
+        "xss",
+        "sql_injection"
+       ],
+       "positive_examples": [
+        "C++",
+        "O'Neill",
+        "laptop"
+       ],
+       "negative_examples": [
+        "",
+        "this string is much longer than the eighty character limit specified in the description for the product search query"
+       ]
+      },
+      {
+       "name": "page",
+       "location": "query",
+       "type": "integer",
+       "required": false,
+       "multi": false,
+       "min_number": 1,
+       "max_number": 500,
+       "forbidden_content": [],
+       "positive_examples": [
+        "1",
+        "250",
+        "500"
+       ],
+       "negative_examples": [
+        "0",
+        "501",
+        "-1"
+       ]
+      },
+      {
+       "name": "sort",
+       "location": "query",
+       "type": "string",
+       "required": false,
+       "multi": false,
+       "enum": [
+        "price_asc",
+        "price_desc",
+        "newest",
+        "rating"
+       ],
+       "forbidden_content": [],
+       "positive_examples": [
+        "price_asc",
+        "newest"
+       ],
+       "negative_examples": [
+        "popularity",
+        "name"
+       ]
+      }
+     ],
+     "ambiguities": []
+    }
+   }
+  }
+ ]
+}

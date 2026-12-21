@@ -1,0 +1,167 @@
+name: waf
+
+x-core-build: &core-build
+  context: .
+  dockerfile: deploy/docker/core.Dockerfile
+  args:
+    GO_IMAGE: ${GO_IMAGE}
+    RUNTIME_IMAGE: ${RUNTIME_IMAGE}
+    VERSION: ${WAF_VERSION:-0.0.0-dev}
+
+x-agent-env: &agent-env
+  AGENT_BOOTSTRAP: "off"
+  AGENT_TENANT: ${WAF_TENANT:?set WAF_TENANT to the tenant label of the protected scope}
+  AGENT_ENVIRONMENT: ${WAF_ENVIRONMENT:?set WAF_ENVIRONMENT to the environment label of the protected scope}
+  AGENT_SITE: ${WAF_SITE:?set WAF_SITE to the site label of the protected scope}
+  AGENT_ORIGIN_URL: ${ORIGIN_URL:?set ORIGIN_URL to the https base address of the application}
+  AGENT_ORIGIN_SERVER_NAME: ${ORIGIN_SERVER_NAME:-}
+  AGENT_TRUSTED_PROXIES: nginx
+  AGENT_API_MANAGERS: control
+  AGENT_REDIS_ADDR: ${STATE_STORE_ADDR:-redis:6379}
+  AGENT_CONTROL_URL: ${AGENT_CONTROL_URL:-https://control:8444}
+  AGENT_JOIN_TOKEN_FILE: /run/join/token
+  AGENT_HEALTH_PATH: /healthz
+
+x-agent: &agent
+  build:
+    <<: *core-build
+    target: agent
+  image: local/waf-agent:dev
+  command: ["serve"]
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  restart: unless-stopped
+  tmpfs:
+    - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+  healthcheck:
+    test: ["CMD", "/app/agent", "healthcheck"]
+    interval: 10s
+    timeout: 4s
+    retries: 12
+    start_period: 20s
+  deploy:
+    resources:
+      limits:
+        cpus: "2"
+        memory: 2560m
+
+services:
+  agent:
+    <<: *agent
+    environment:
+      <<: *agent-env
+      AGENT_NAME: ${AGENT_NAME:-agent-1}
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: agent
+      - type: bind
+        source: ${JOIN_TOKEN_DIR:-./.local/join}
+        target: /run/join
+        read_only: true
+      - agentstate:/var/lib/waf-agent
+    networks:
+      agent_edge: {}
+      mesh:
+        ipv4_address: ${AGENT_MESH_ADDRESS:-172.31.251.11}
+      state: {}
+      ctl: {}
+
+  agent2:
+    <<: *agent
+    environment:
+      <<: *agent-env
+      AGENT_NAME: ${AGENT2_NAME:-agent-2}
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: agent
+      - type: bind
+        source: ${JOIN_TOKEN_DIR:-./.local/join}
+        target: /run/join
+        read_only: true
+      - agentstate2:/var/lib/waf-agent
+    networks:
+      agent_edge: {}
+      mesh:
+        ipv4_address: ${AGENT2_MESH_ADDRESS:-172.31.251.12}
+      state: {}
+      ctl: {}
+
+  nginx:
+    image: ${NGINX_IMAGE}
+    restart: unless-stopped
+    user: "101:101"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    ports:
+      - "${PUBLISH_ADDRESS:-127.0.0.1}:${ENTRY_PORT:-9444}:8443"
+    volumes:
+      - ./deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ${ENTRY_CONF_DIR:-./deploy/nginx/conf.d}:/etc/nginx/conf.d:ro
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: nginx
+    extra_hosts:
+      - "agent:${AGENT_MESH_ADDRESS:-172.31.251.11}"
+      - "agent2:${AGENT2_MESH_ADDRESS:-172.31.251.12}"
+    networks:
+      edge: {}
+      mesh: {}
+    depends_on:
+      agent:
+        condition: service_healthy
+      agent2:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 256m
+
+networks:
+  edge: {}
+  agent_edge: {}
+  state:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  mesh:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+        - subnet: ${MESH_SUBNET:-172.31.251.0/24}
+          ip_range: ${MESH_DYNAMIC_RANGE:-172.31.251.128/25}
+  ctl:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+
+volumes:
+  secrets: {}
+  agentstate: {}
+  agentstate2: {}

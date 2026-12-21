@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "policy_version": "rev-1",
+  "split": "tuning",
+  "mode": "engine",
+  "legitimate": 40000,
+  "violations": 4800,
+  "history": [
+    {"round": 0, "change": "starter policy with exclusions 932250 and 932260 on query.q only", "false_refusals": 52, "missed": 0},
+    {"round": 1, "change": "exclusions 932230, 932235, 932340, 932370, 942140 added on query.q, body.note and body.message", "false_refusals": 2, "missed": 9},
+    {"round": 2, "change": "932235 active again on query.q, 932250 excluded on body.message", "false_refusals": 0, "missed": 0},
+    {"round": 3, "change": "labelled set regenerated with seed 20261219 and a tuning split of 40,000 legitimate requests and 4,800 violations; the check split of seed 20261218 was retired after its false refusals had been read", "false_refusals": 10, "missed": 0},
+    {"round": 4, "change": "plain text exclusions: 942100 and 932235 on query.q and 932250 on body.note, each skipped only while every value of the field is plain text", "false_refusals": 0, "missed": 0}
+  ],
+  "entries": [
+    {
+      "rule": "crs-942140",
+      "fields": ["query.q", "body.message"],
+      "first_count": 47,
+      "tuning_count": 0,
+      "pattern": "harmless text that contains the brand word Northwind, which is also the name of a sample database",
+      "example": "GET /search?q=Northwind+scarf+BE-1312",
+      "state": "fixed"
+    },
+    {
+      "rule": "crs-932230",
+      "fields": ["body.message"],
+      "first_count": 2,
+      "tuning_count": 0,
+      "pattern": "a contact message of 1,000 characters that mentions a watch among plain delivery sentences; watch is also a command name",
+      "example": "POST /contact, sample tuning-contact_limit-00049",
+      "state": "fixed"
+    },
+    {
+      "rule": "crs-932235",
+      "fields": ["body.note"],
+      "first_count": 1,
+      "tuning_count": 0,
+      "pattern": "an order note that names a watch and a knife; both words are also command names",
+      "example": "POST /orders with a note of 200 characters that asks to deliver a watch and a knife",
+      "state": "fixed"
+    },
+    {
+      "rule": "crs-932340",
+      "fields": ["body.message"],
+      "first_count": 1,
+      "tuning_count": 0,
+      "pattern": "a contact message of 1,000 characters built from plain delivery sentences",
+      "example": "POST /contact, sample tuning-contact_limit-00023",
+      "state": "fixed"
+    },
+    {
+      "rule": "crs-932370",
+      "fields": ["query.q"],
+      "first_count": 1,
+      "tuning_count": 0,
+      "pattern": "two product words joined by an ampersand",
+      "example": "GET /search?q=drill+%26+desk",
+      "state": "fixed"
+    },
+    {
+      "rule": "crs-932250",
+      "fields": ["body.message"],
+      "first_count": 2,
+      "tuning_count": 0,
+      "pattern": "a contact message of 1,000 characters that mentions a watch among plain delivery sentences; seen after the first tuning round, when the rule was excluded on the search field only",
+      "example": "POST /contact, samples tuning-contact_limit-00049 and tuning-contact_limit-00073",
+      "state": "fixed"
+    },
+    {
+      "rule": "crs-932235",
+      "fields": ["query.q"],
+      "first_count": 3,
+      "tuning_count": 0,
+      "pattern": "a search of product words in which watch is followed by other words such as knife; both are also command names. First seen with the load vocabulary (GET /search?q=watch+knife+3558), then 3 times in the tuning split of seed 20261219",
+      "example": "GET /search?q=Quartz+shelf+Pioneer+watch+vintage+charger+92331+cotton+knife+13094+soft+phone+17072+Cedar+kettle+gr",
+      "state": "fixed"
+    },
+    {
+      "rule": "crs-942100",
+      "fields": ["query.q"],
+      "first_count": 3,
+      "tuning_count": 0,
+      "pattern": "a product word followed by a word in parentheses, such as phone case (wooden); the injection library reads it as an SQL expression",
+      "example": "GET /search?q=phone+case+%28wooden%29+49444&page=48",
+      "state": "fixed"
+    },
+    {
+      "rule": "crs-932250",
+      "fields": ["body.note"],
+      "first_count": 4,
+      "tuning_count": 0,
+      "pattern": "an order note of 200 characters that asks to deliver a watch; watch is also a command name",
+      "example": "POST /orders with the note please deliver the wooden watch to Oslo 44507 please deliver the large brush to Madrid",
+      "state": "fixed"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+Release {{ .Release.Name }} in namespace {{ .Release.Namespace }}.
+
+This chart creates no Secret. The following Secrets must exist in the namespace before the pods can start:
+{{- if .Values.agents.enabled }}
+  {{ include "wafvox.secretName" (dict "root" $ "value" .Values.agents.secrets.gateway "suffix" "agent-gateway") }}  keys tls.crt, tls.key, ca.crt
+  {{ include "wafvox.secretName" (dict "root" $ "value" .Values.agents.secrets.origin "suffix" "agent-origin") }}  keys tls.crt, tls.key, ca.crt
+{{- if include "wafvox.controlAgentUrl" $ }}
+  {{ include "wafvox.secretName" (dict "root" $ "value" .Values.agents.secrets.control "suffix" "agent-control") }}  key ca.crt
+{{- end }}
+{{- if .Values.agents.sessions }}
+  {{ include "wafvox.secretName" (dict "root" $ "value" .Values.agents.secrets.session "suffix" "agent-session") }}  key hmac.key
+{{- end }}
+  {{ include "wafvox.secretName" (dict "root" $ "value" .Values.agents.secrets.policy "suffix" "agent-policy") }}  key signing.pub{{ if eq .Values.agents.policy.source "bundle" }}, starter.bundle.json{{ end }}
+{{- end }}
+{{- if or .Values.agents.enabled .Values.worker.enabled }}
+  {{ include "wafvox.secretName" (dict "root" $ "value" .Values.valkey.authSecret "suffix" "state") }}  key redis_password
+{{- end }}
+{{- if .Values.controlPlane.enabled }}
+  {{ include "wafvox.secretName" (dict "root" $ "value" .Values.controlPlane.secrets.tls "suffix" "control-tls") }}  keys tls.crt, tls.key
+  {{ include "wafvox.secretName" (dict "root" $ "value" .Values.controlPlane.secrets.material "suffix" "control") }}  keys app_password, policy_signing.key, mfa.key, agent_ca.crt, agent_ca.key
+{{- if ne .Values.migrations.mode "none" }}
+  {{ include "wafvox.secretName" (dict "root" $ "value" .Values.migrations.existingSecret "suffix" "migrate") }}  keys superuser_password, owner_password, app_password
+{{- end }}
+{{- end }}
+{{- if .Values.worker.enabled }}
+  {{ include "wafvox.secretName" (dict "root" $ "value" .Values.worker.secrets.server "suffix" "worker-server") }}  keys tls.crt, tls.key, ca.crt
+{{- end }}
+{{- if .Values.web.enabled }}
+  {{ include "wafvox.secretName" (dict "root" $ "value" .Values.web.secrets.tls "suffix" "web") }}  keys tls.crt, tls.key, ca.crt
+{{- end }}
+{{- if .Values.postgres.demo.enabled }}
+  {{ include "wafvox.secretName" (dict "root" $ "value" .Values.postgres.demo.existingSecret "suffix" "postgres") }}  key superuser_password
+{{- end }}
+{{- if .Values.valkey.demo.enabled }}
+  {{ include "wafvox.secretName" (dict "root" $ "value" .Values.valkey.demo.existingSecret "suffix" "valkey") }}  key auth.conf
+{{- end }}
+{{- $placeholders := list }}
+{{- if and .Values.agents.enabled (hasSuffix ".invalid:8443" .Values.agents.origin.url) }}{{ $placeholders = append $placeholders "agents.origin.url" }}{{ end }}
+{{- if and .Values.controlPlane.enabled (hasSuffix ".invalid" .Values.controlPlane.publicUrl) }}{{ $placeholders = append $placeholders "controlPlane.publicUrl" }}{{ end }}
+{{- if and .Values.controlPlane.enabled (not .Values.postgres.demo.enabled) (hasSuffix ".invalid" .Values.postgres.external.host) }}{{ $placeholders = append $placeholders "postgres.external.host" }}{{ end }}
+{{- if and (not .Values.valkey.demo.enabled) (hasSuffix ".invalid" .Values.valkey.external.host) }}{{ $placeholders = append $placeholders "valkey.external.host" }}{{ end }}
+{{- range .Values.agents.image.repository | list .Values.controlPlane.image.repository .Values.worker.image.repository .Values.web.image.repository | uniq }}
+{{- if hasPrefix "registry.invalid/" . }}{{ $placeholders = append $placeholders (printf "image repository %s" .) }}{{ end }}
+{{- end }}
+{{- with $placeholders }}
+
+These values still hold placeholders and must be replaced before the release can work:
+{{- range . }}
+  {{ . }}
+{{- end }}
+{{- end }}
+{{- if or .Values.postgres.demo.enabled .Values.valkey.demo.enabled }}
+
+The in-cluster data stores of this release are single replicas without backup or failover. They are for demonstrations only.
+{{- end }}
+{{- if and .Values.agents.enabled (eq .Values.agents.policy.source "control") }}
+
+Agents in managed mode stay not ready until they hold an enrolled identity and a verified policy.
+{{- if .Values.agents.join.existingSecret }}
+New pods enrol themselves with the join token in Secret {{ .Values.agents.join.existingSecret }}, key {{ .Values.agents.join.key }}. Create the token for the site with POST /api/v1/orgs/ORG/sites/SITE/join-tokens (owner or admin).
+{{- else }}
+agents.join.existingSecret is empty: each pod must be enrolled once with a single-use code: kubectl -n {{ .Release.Namespace }} exec POD -c agent -- /app/agent enroll
+Set agents.join.existingSecret to a Secret that holds a join token so that replaced and added pods enrol themselves.
+{{- end }}
+{{- end }}
+{{- if and .Values.controlPlane.enabled (eq .Values.migrations.mode "hook") }}
+
+Database migrations run as a hook before install and before upgrade. The migration Job, its ServiceAccount and its NetworkPolicy are hook objects: they stay after helm uninstall and can be deleted by hand.
+{{- end }}
+
+Secret layout, sizing, drain behaviour and open items are described in docs/scaling-and-resilience.md.

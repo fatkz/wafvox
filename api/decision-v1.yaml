@@ -1,0 +1,1094 @@
+openapi: 3.1.1
+info:
+  title: Endpoint WAF decision and action API
+  version: 0.2.0
+  description: Pilot contract draft. It is for private mTLS services. Organisation, environment and permission are
+    derived from the verified identity of the service. External user headers cannot be a source of trust. Decision
+    and management paths are protected by separate permissions. API errors do not count as security refusals. Sample
+    domain names and identifiers are illustrative.
+servers:
+  - url: https://agent.example.invalid
+    description: Sample private gateway address
+paths:
+  /v1/decide:
+    post:
+      operationId: decide
+      summary: Produce a local request decision
+      description: Requires a compatible adapter. The action inside HTTP 200 is applied. In observe mode would_action
+        may differ. The same body with the same scope and request_id within 120 seconds returns the earlier
+        decision. A different body produces 409. At most 64 KiB. A mandatory check does not count as passed on an
+        incomplete body. Files belong to a separate local processing pipeline.
+      security:
+        - serviceMTLS: []
+      responses:
+        '200':
+          description: A decision or state was produced.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Decision'
+              examples:
+                product:
+                  value:
+                    decision_id: dec_01KCA0010025
+                    request_id: req_01KCA0010025
+                    route_id: search-v1
+                    policy_version: rev-17
+                    mode: enforce
+                    action: allow
+                    would_action: allow
+                    origin: policy
+                    severity: NONE
+                    reason_code: POLICY_OK
+                    model_state: not_selected
+                pageRange:
+                  value:
+                    decision_id: dec_01KCA0010027
+                    request_id: req_01KCA0010027
+                    route_id: search-v1
+                    policy_version: rev-17
+                    mode: enforce
+                    action: block
+                    would_action: block
+                    origin: validation
+                    severity: LOW
+                    reason_code: PAGE_RANGE
+                    model_state: not_selected
+                    field: query.page
+                    rule_id: page-range-v1
+                    client_status: 400
+                observe:
+                  value:
+                    decision_id: dec_01KCA0010028
+                    request_id: req_01KCA0010028
+                    route_id: search-v1
+                    policy_version: rev-17
+                    mode: observe
+                    action: allow
+                    would_action: block
+                    origin: validation
+                    severity: LOW
+                    reason_code: PAGE_RANGE
+                    model_state: not_selected
+                    field: query.page
+                    rule_id: page-range-v1
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckRequest'
+            examples:
+              product:
+                value:
+                  request_id: req_01KCA0010025
+                  host: shop.example.com
+                  method: GET
+                  path: /search
+                  query:
+                    - name: q
+                      value: C++ book
+                    - name: page
+                      value: '2'
+                  client:
+                    source: trusted_proxy
+                    address: 192.0.2.25
+                    session_ref: e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5
+                  coverage: no_body
+              pageRange:
+                value:
+                  request_id: req_01KCA0010027
+                  host: shop.example.com
+                  method: GET
+                  path: /search
+                  query:
+                    - name: q
+                      value: C++ book
+                    - name: page
+                      value: '0'
+                  client:
+                    source: trusted_proxy
+                    address: 192.0.2.25
+                    session_ref: e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5
+                  coverage: no_body
+      tags:
+        - Local agent
+  /v1/check-response:
+    post:
+      operationId: checkResponse
+      summary: Check a small JSON response that has not been sent
+      description: The earlier allow decision must match the same environment, route, request and rule version. It
+        is called before the transfer starts. At most 64 KiB. With hold the sensitive body is not sent. Errors are
+        not written to the client counter.
+      security:
+        - serviceMTLS: []
+      responses:
+        '200':
+          description: A decision or state was produced.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseDecision'
+              examples:
+                list:
+                  value:
+                    request_id: req_01KCA0010025
+                    decision_id: rsp_01KCA0010025
+                    parent_decision_id: dec_01KCA0010025
+                    policy_version: rev-17
+                    mode: enforce
+                    action: forward
+                    would_action: forward
+                    reason_code: RESPONSE_OK
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResponseCheck'
+            examples:
+              list:
+                value:
+                  request_id: req_01KCA0010025
+                  parent_decision_id: dec_01KCA0010025
+                  status: 200
+                  media_type: application/json
+                  body:
+                    items:
+                      - id: p-7
+                        name: C++ book
+                        price: 175
+      tags:
+        - Local agent
+  /v1/outcomes:
+    post:
+      operationId: recordOutcome
+      summary: Record the application result
+      description: Only the local adapter calls it. Decision and action are matched. Deduplication uses event_id and
+        the decision identifier. The counter is computed from the trusted decision time on the server and the rule
+        family. The 400 in the example is not counted. An invalid link produces 409.
+      security:
+        - serviceMTLS: []
+      responses:
+        '202':
+          description: Queued, or it had been queued before.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+              examples:
+                accepted:
+                  value:
+                    receipt_id: rcp_01KCA0010027
+                    status: accepted
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Outcome'
+            examples:
+              invalidPage:
+                value:
+                  event_id: evt_01KCA0010027
+                  decision_id: dec_01KCA0010027
+                  request_id: req_01KCA0010027
+                  applied: block
+                  http_status: 400
+                  observed_at: '2026-12-16T13:21:23Z'
+      tags:
+        - Local agent
+  /v1/actions/{id}:
+    get:
+      operationId: getAction
+      summary: Read the state of a WAF action
+      description: Only the authorised management service. Resource and environment scope are verified. confirmed
+        means that list membership was read. expired is set only once it is verified that the expired record no
+        longer exists at the provider.
+      security:
+        - serviceMTLS: []
+      responses:
+        '200':
+          description: A decision or state was produced.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Action'
+              examples:
+                confirmed:
+                  value:
+                    action_id: act_01KCA0010099
+                    provider: cloudflare
+                    verification_level: membership_checked
+                    connector_id: cf_demo_search
+                    connector_version: 1
+                    route_id: search-v1
+                    state: confirmed
+                    expires_at: '2026-12-16T13:32:00Z'
+                    checked_at: '2026-12-16T13:22:04Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 80
+            pattern: ^[a-zA-Z0-9_-]{12,80}$
+          example: act_01KCA0010099
+      tags:
+        - Management
+  /v1/actions/{id}/revoke:
+    post:
+      operationId: revokeAction
+      summary: Request the revocation of a timed block
+      description: The management service checks the operator role, session and scope. Deduplicated by
+        operation_id. A repeat with different data produces 409. Completion is followed through GET.
+      security:
+        - serviceMTLS: []
+      responses:
+        '202':
+          description: Queued, or it had been queued before.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+              examples:
+                accepted:
+                  value:
+                    receipt_id: rcp_01KCA0010099
+                    status: accepted
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Revoke'
+            examples:
+              revoke:
+                value:
+                  operation_id: op_01KCA0010099
+                  reason: Shared network verified
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 80
+            pattern: ^[a-zA-Z0-9_-]{12,80}$
+          example: act_01KCA0010099
+      tags:
+        - Management
+components:
+  responses:
+    Error400:
+      description: Contract violation
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Error401:
+      description: No service identity
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Error403:
+      description: Insufficient permission
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Error404:
+      description: Record not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Error409:
+      description: Identifier conflict or version mismatch
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Error413:
+      description: Private API body limit exceeded
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Error429:
+      description: Service quota exceeded
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Error503:
+      description: Decision or storage service unavailable
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  securitySchemes:
+    serviceMTLS:
+      type: mutualTLS
+  schemas:
+    Pair:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - value
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+        value:
+          type: string
+          maxLength: 2048
+    Client:
+      type: object
+      additionalProperties: false
+      required:
+        - source
+      properties:
+        source:
+          type: string
+          enum:
+            - socket
+            - trusted_proxy
+            - unverified
+        address:
+          oneOf:
+            - type: string
+              format: ipv4
+            - type: string
+              format: ipv6
+          description: Only for the customer's local agent. The WAF worker verifies the source before submission.
+        session_ref:
+          type: string
+          minLength: 1
+          maxLength: 64
+          description: Environment-specific HMAC-SHA-256 pseudonym. A raw identifier is not accepted.
+          pattern: ^[a-f0-9]{64}$
+        subject_ref:
+          type: string
+          minLength: 1
+          maxLength: 64
+          description: Environment-specific HMAC-SHA-256 pseudonym. A raw identifier is not accepted.
+          pattern: ^[a-f0-9]{64}$
+      allOf:
+        - if:
+            properties:
+              source:
+                const: unverified
+          then:
+            not:
+              required:
+                - address
+          else:
+            required:
+              - address
+    CheckRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - request_id
+        - host
+        - method
+        - path
+        - query
+        - client
+        - coverage
+      properties:
+        request_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        host:
+          type: string
+          minLength: 1
+          maxLength: 253
+          description: Canonical domain name matched against the registered site.
+          format: hostname
+        method:
+          type: string
+          enum:
+            - GET
+            - HEAD
+            - POST
+            - PUT
+            - DELETE
+            - PATCH
+            - OPTIONS
+        path:
+          type: string
+          minLength: 1
+          maxLength: 2048
+          description: Together with method and domain name it is resolved to a route in the agent.
+          pattern: ^/[^?#]*$
+        query:
+          type: array
+          maxItems: 64
+          items:
+            $ref: '#/components/schemas/Pair'
+          description: Fields parsed once with the application decoder, with their order and repetitions preserved.
+        client:
+          $ref: '#/components/schemas/Client'
+        coverage:
+          type: string
+          enum:
+            - no_body
+            - complete_json
+            - incomplete
+          description: No content, complete small JSON or incomplete content. Incomplete content is not forwarded on
+            routes with a mandatory body check.
+        body:
+          type: object
+          maxProperties: 128
+          description: Only small JSON objects. Duplicate keys are not accepted.
+      allOf:
+        - if:
+            properties:
+              coverage:
+                const: complete_json
+          then:
+            required:
+              - body
+          else:
+            not:
+              required:
+                - body
+    Decision:
+      type: object
+      additionalProperties: false
+      required:
+        - decision_id
+        - request_id
+        - route_id
+        - policy_version
+        - mode
+        - action
+        - would_action
+        - origin
+        - severity
+        - reason_code
+        - model_state
+      properties:
+        decision_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        request_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        route_id:
+          type: string
+          minLength: 1
+          maxLength: 100
+        policy_version:
+          type: string
+          minLength: 1
+          maxLength: 100
+        mode:
+          type: string
+          enum:
+            - observe
+            - enforce
+        action:
+          type: string
+          enum:
+            - allow
+            - block
+            - rate_limit
+          description: The action the adapter applies. HTTP 200 alone does not grant access.
+        would_action:
+          type: string
+          enum:
+            - allow
+            - block
+            - rate_limit
+          description: The rule's recommendation. In observe mode it is not applied and does not enter the counter.
+        origin:
+          type: string
+          enum:
+            - policy
+            - security
+            - validation
+            - active_restriction
+            - quota
+        severity:
+          type: string
+          enum:
+            - NONE
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+        reason_code:
+          type: string
+          minLength: 1
+          maxLength: 100
+        rule_id:
+          type: string
+          minLength: 1
+          maxLength: 100
+        field:
+          type: string
+          minLength: 1
+          maxLength: 200
+        client_status:
+          type: integer
+          enum:
+            - 400
+            - 403
+            - 413
+            - 415
+            - 429
+          description: HTTP status returned to the client for block and rate_limit. Not sent for allow.
+        retry_after_seconds:
+          type: integer
+          minimum: 1
+          maximum: 86400
+        model_state:
+          type: string
+          enum:
+            - disabled
+            - not_selected
+            - queued
+          description: Background review state. No model answer is awaited for this request.
+      allOf:
+        - if:
+            properties:
+              mode:
+                const: observe
+            required:
+              - mode
+          then:
+            properties:
+              action:
+                const: allow
+        - if:
+            properties:
+              action:
+                const: allow
+            required:
+              - action
+          then:
+            not:
+              anyOf:
+                - required:
+                    - client_status
+                - required:
+                    - retry_after_seconds
+        - if:
+            properties:
+              action:
+                const: block
+            required:
+              - action
+          then:
+            required:
+              - client_status
+              - rule_id
+            properties:
+              client_status:
+                enum:
+                  - 400
+                  - 403
+                  - 413
+                  - 415
+        - if:
+            properties:
+              action:
+                const: rate_limit
+            required:
+              - action
+          then:
+            required:
+              - client_status
+              - retry_after_seconds
+            properties:
+              client_status:
+                const: 429
+        - if:
+            properties:
+              origin:
+                const: security
+            required:
+              - origin
+          then:
+            required:
+              - rule_id
+        - if:
+            properties:
+              mode:
+                const: enforce
+              action:
+                const: allow
+          then:
+            properties:
+              would_action:
+                const: allow
+        - if:
+            properties:
+              mode:
+                const: enforce
+              action:
+                const: block
+          then:
+            properties:
+              would_action:
+                const: block
+        - if:
+            properties:
+              mode:
+                const: enforce
+              action:
+                const: rate_limit
+          then:
+            properties:
+              would_action:
+                const: rate_limit
+        - if:
+            properties:
+              action:
+                const: block
+            required:
+              - action
+          then:
+            not:
+              required:
+                - retry_after_seconds
+        - if:
+            properties:
+              origin:
+                const: active_restriction
+            required:
+              - origin
+          then:
+            required:
+              - rule_id
+    ResponseCheck:
+      type: object
+      additionalProperties: false
+      required:
+        - request_id
+        - parent_decision_id
+        - status
+        - media_type
+        - body
+      properties:
+        request_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        parent_decision_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        status:
+          type: integer
+          minimum: 200
+          maximum: 599
+        media_type:
+          const: application/json
+          type: string
+        body:
+          type: object
+          maxProperties: 128
+    ResponseDecision:
+      type: object
+      additionalProperties: false
+      required:
+        - request_id
+        - decision_id
+        - parent_decision_id
+        - policy_version
+        - mode
+        - action
+        - would_action
+        - reason_code
+      properties:
+        request_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        decision_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        parent_decision_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        policy_version:
+          type: string
+          minLength: 1
+          maxLength: 100
+        mode:
+          type: string
+          enum:
+            - observe
+            - enforce
+        action:
+          type: string
+          enum:
+            - forward
+            - hold
+        would_action:
+          type: string
+          enum:
+            - forward
+            - hold
+        reason_code:
+          type: string
+          minLength: 1
+          maxLength: 100
+      allOf:
+        - if:
+            properties:
+              mode:
+                const: observe
+            required:
+              - mode
+          then:
+            properties:
+              action:
+                const: forward
+        - if:
+            properties:
+              mode:
+                const: enforce
+              action:
+                const: forward
+          then:
+            properties:
+              would_action:
+                const: forward
+        - if:
+            properties:
+              mode:
+                const: enforce
+              action:
+                const: hold
+          then:
+            properties:
+              would_action:
+                const: hold
+    Outcome:
+      type: object
+      additionalProperties: false
+      required:
+        - event_id
+        - decision_id
+        - request_id
+        - applied
+        - observed_at
+      properties:
+        event_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        decision_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        request_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        applied:
+          type: string
+          enum:
+            - allow
+            - block
+            - rate_limit
+            - forward
+            - hold
+            - failed
+        http_status:
+          type: integer
+          minimum: 100
+          maximum: 599
+        observed_at:
+          type: string
+          format: date-time
+      allOf:
+        - if:
+            properties:
+              applied:
+                const: failed
+          else:
+            required:
+              - http_status
+          then: {}
+        - if:
+            properties:
+              applied:
+                const: rate_limit
+            required:
+              - applied
+          then:
+            properties:
+              http_status:
+                const: 429
+      description: The agent counts only a trusted adapter confirmation that the recorded decision was applied. The
+        client cannot set the security severity.
+    Receipt:
+      type: object
+      additionalProperties: false
+      required:
+        - receipt_id
+        - status
+      properties:
+        receipt_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        status:
+          type: string
+          enum:
+            - accepted
+            - duplicate
+    Action:
+      type: object
+      additionalProperties: false
+      required:
+        - action_id
+        - provider
+        - route_id
+        - state
+        - expires_at
+      properties:
+        action_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        provider:
+          type: string
+          enum:
+            - cloudflare
+            - aws_waf
+            - google_cloud_armor
+            - azure_front_door
+            - fastly_edge_acl
+            - akamai_client_lists
+            - oci_waf
+            - tencent_edgeone
+            - nginx_plus
+            - haproxy
+            - crowdsec
+            - fortigate
+            - panos
+            - local
+            - custom_rest
+            - custom_webhook
+            - custom_feed
+        parent_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+        connector_id:
+          type: string
+          minLength: 1
+          maxLength: 100
+        connector_version:
+          type: integer
+          minimum: 1
+        scope_digest:
+          type: string
+          pattern: '^[a-f0-9]{64}$'
+        verification_level:
+          type: string
+          enum: [none, accepted, feed_published, membership_checked, enforcement_checked, removal_checked]
+        reason_code:
+          type: string
+          minLength: 1
+          maxLength: 100
+        route_id:
+          type: string
+          minLength: 1
+          maxLength: 100
+        state:
+          type: string
+          enum:
+            - pending
+            - submitted
+            - confirmed
+            - revoking
+            - revoked
+            - expired
+            - failed
+        expires_at:
+          type: string
+          format: date-time
+        checked_at:
+          type: string
+          format: date-time
+        error_code:
+          type: string
+          minLength: 1
+          maxLength: 100
+        remote_ref:
+          type: string
+          minLength: 1
+          maxLength: 160
+      allOf:
+        - if:
+            properties:
+              state:
+                const: failed
+            required:
+              - state
+          then:
+            required:
+              - error_code
+        - if:
+            properties:
+              state:
+                const: confirmed
+            required:
+              - state
+          then:
+            required:
+              - checked_at
+              - verification_level
+            properties:
+              verification_level:
+                enum: [membership_checked, enforcement_checked]
+      description: Relation of the provider record to the requested state. It does not prove enforcement on every
+        edge location.
+    Revoke:
+      type: object
+      additionalProperties: false
+      required:
+        - operation_id
+        - reason
+      properties:
+        operation_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 250
+          description: Short audit reason without secret data.
+    Problem:
+      type: object
+      additionalProperties: false
+      required:
+        - trace_id
+        - code
+        - retryable
+      properties:
+        trace_id:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[a-zA-Z0-9_-]{12,80}$
+        code:
+          type: string
+          minLength: 1
+          maxLength: 100
+        retryable:
+          type: boolean

@@ -1,0 +1,137 @@
+swagger: '2.0'
+info:
+  title: Shop API
+  version: 1.4.0
+host: shop.example.com
+basePath: /
+schemes: [https]
+consumes: [application/json]
+produces: [application/json]
+paths:
+  /search:
+    get:
+      operationId: search
+      summary: Product search
+      parameters:
+        - name: q
+          in: query
+          required: true
+          type: string
+          minLength: 1
+          maxLength: 100
+        - name: page
+          in: query
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Matching products
+          schema:
+            $ref: '#/definitions/SearchResult'
+        '400':
+          $ref: '#/responses/Problem'
+  /products/{id}:
+    parameters:
+      - $ref: '#/parameters/ProductId'
+    get:
+      operationId: getProduct
+      parameters:
+        - name: X-Tenant
+          in: header
+          type: string
+          pattern: '^[a-z0-9-]{1,32}$'
+        - name: fields
+          in: query
+          description: |-
+            Returned fields.
+            Repeat the parameter for several.
+          type: array
+          collectionFormat: multi
+          items:
+            type: string
+            enum: [id, name, price]
+      responses:
+        '200':
+          description: One product
+          schema:
+            $ref: '#/definitions/Product'
+  /orders:
+    post:
+      operationId: createOrder
+      parameters:
+        - $ref: '#/parameters/Order'
+      responses:
+        '201':
+          description: Created
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              id:
+                type: integer
+              status:
+                type: string
+parameters:
+  ProductId:
+    name: id
+    in: path
+    required: true
+    description: Product number
+    type: integer
+    minimum: 1
+    maximum: 999999
+  Order:
+    name: order
+    in: body
+    required: true
+    x-waf-max-bytes: 4096
+    schema:
+      $ref: '#/definitions/Order'
+responses:
+  Problem:
+    description: Invalid request
+    schema:
+      type: object
+      properties:
+        error:
+          type: string
+definitions:
+  Order:
+    type: object
+    additionalProperties: false
+    required: [sku, quantity]
+    properties:
+      sku:
+        type: string
+        pattern: '^[A-Z]{3}-[0-9]{4}$'
+      quantity:
+        type: integer
+        minimum: 1
+        maximum: 10
+      note:
+        type: string
+        maxLength: 200
+      gift:
+        type: boolean
+  Product:
+    type: object
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      price:
+        type: number
+  SearchResult:
+    type: object
+    properties:
+      query:
+        type: string
+      page:
+        type: integer
+      items:
+        type: array
+        items:
+          $ref: '#/definitions/Product'

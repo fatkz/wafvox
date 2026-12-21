@@ -1,0 +1,114 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1800
+    }
+  ],
+  "host": [
+    "tests/stage09/host"
+  ],
+  "go": [
+    {
+      "name": "connectors",
+      "service": "gotools",
+      "flags": [
+        "-race"
+      ],
+      "timeout": 1500,
+      "packages": [
+        "./internal/waf",
+        "./internal/waf/custom/...",
+        "./internal/waf/egress/...",
+        "./internal/waf/vault/...",
+        "./internal/waf/providers/...",
+        "./internal/agentcmd",
+        "./internal/agentcmd/probe",
+        "./cmd/worker",
+        "./tests/cmd/wafsim/..."
+      ]
+    },
+    {
+      "name": "agent-side",
+      "service": "gotools",
+      "packages": [
+        "./internal/guard",
+        "./internal/decisionapi",
+        "./internal/agentlink",
+        "./cmd/agent",
+        "./cmd/setup"
+      ]
+    },
+    {
+      "name": "valkey-stores",
+      "service": "tester",
+      "flags": [
+        "-race",
+        "-tags",
+        "valkey"
+      ],
+      "timeout": 1500,
+      "packages": [
+        "./internal/waf/tasks/...",
+        "./internal/waf/feed/...",
+        "./internal/waf/registry/...",
+        "./internal/ratelimit"
+      ]
+    },
+    {
+      "name": "management",
+      "service": "tester",
+      "flags": [
+        "-race"
+      ],
+      "timeout": 1500,
+      "packages": [
+        "./internal/control/manage",
+        "./internal/control/core"
+      ]
+    },
+    {
+      "name": "end-to-end",
+      "service": "tester",
+      "flags": [
+        "-timeout",
+        "45m"
+      ],
+      "timeout": 3000,
+      "packages": [
+        "./tests/stage09"
+      ]
+    }
+  ],
+  "junit": [
+    {
+      "prefix": "panel",
+      "argv": [
+        "sh",
+        "tests/stage09/panel.sh"
+      ],
+      "report": "reports/junit/stage-09-panel.xml",
+      "timeout": 1500
+    }
+  ],
+  "after": [
+    "tests/stage09/after"
+  ],
+  "stack": [
+    "control",
+    "agent",
+    "worker",
+    "sims",
+    "web"
+  ],
+  "inputs": [
+    "connectors/**",
+    "docs/providers/**",
+    "docs/waf-connectors.md"
+  ]
+}

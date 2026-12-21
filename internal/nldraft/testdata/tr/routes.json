@@ -1,0 +1,151 @@
+{
+  "scenario": {
+    "text": "POST /orders/{id} uç noktası sipariş günceller. id tam sayıdır ve en az 1 olmalı. JSON gövdesinde sku zorunlu; sku tam 8 karakter olsun. quantity zorunlu tam sayı, 1 ile 10 arasında. Sorguda dry_run isteğe bağlı mantıksal. Yanıtta sadece id, status bulunabilir.",
+    "method": "POST",
+    "path": "/orders/{id}",
+    "purpose": "",
+    "path_params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": true,
+        "multi": false,
+        "minimum": 1
+      }
+    ],
+    "body": [
+      {
+        "name": "sku",
+        "type": "string",
+        "required": true,
+        "multi": false,
+        "min_length": 8,
+        "max_length": 8
+      },
+      {
+        "name": "quantity",
+        "type": "integer",
+        "required": true,
+        "multi": false,
+        "minimum": 1,
+        "maximum": 10
+      }
+    ],
+    "query": [
+      {
+        "name": "dry_run",
+        "type": "boolean",
+        "required": false,
+        "multi": false
+      }
+    ],
+    "response": [
+      "id",
+      "status"
+    ],
+    "unsupported": [
+      "sipariş günceller."
+    ]
+  },
+  "cases": [
+    {
+      "text": "GET /search",
+      "method": "GET",
+      "path": "/search",
+      "params": [],
+      "kinds": [
+        "method_path"
+      ]
+    },
+    {
+      "text": "GET / adresinde q zorunlu.",
+      "method": "GET",
+      "path": "/",
+      "params": [],
+      "kinds": [
+        "method_path",
+        "required"
+      ]
+    },
+    {
+      "text": "`DELETE /users/{user_id}/keys/{key}`",
+      "method": "DELETE",
+      "path": "/users/{user_id}/keys/{key}",
+      "params": [
+        "user_id",
+        "key"
+      ],
+      "kinds": [
+        "method_path"
+      ]
+    },
+    {
+      "text": "put `/items/{id}` adresi. yolda id sadece rakam.",
+      "method": "PUT",
+      "path": "/items/{id}",
+      "params": [
+        "id"
+      ],
+      "kinds": [
+        "method_path",
+        "pattern_digits"
+      ]
+    },
+    {
+      "text": "GET /search ile ürün araması yapılır.",
+      "method": "GET",
+      "path": "/search",
+      "params": [],
+      "kinds": [
+        "method_path",
+        "purpose"
+      ]
+    },
+    {
+      "text": "q zorunlu. GET /search.json.",
+      "method": "GET",
+      "path": "/search.json",
+      "params": [],
+      "kinds": [
+        "required",
+        "method_path"
+      ]
+    },
+    {
+      "text": "PATCH /p/{id}. Gövdede: name metin, en fazla 40 karakter. path id tam sayı.",
+      "method": "PATCH",
+      "path": "/p/{id}",
+      "params": [
+        "id"
+      ],
+      "kinds": [
+        "method_path",
+        "type",
+        "length",
+        "type"
+      ]
+    },
+    {
+      "text": "POST /a. Gövdede. sku zorunlu. Sorguda. q zorunlu.",
+      "method": "POST",
+      "path": "/a",
+      "params": [],
+      "kinds": [
+        "method_path",
+        "location",
+        "required",
+        "location",
+        "required"
+      ]
+    }
+  ],
+  "carry": {
+    "text": "POST /a. Gövdede. sku zorunlu. Sorguda. q zorunlu.",
+    "body": [
+      "sku"
+    ],
+    "query": [
+      "q"
+    ]
+  }
+}

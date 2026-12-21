@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "text": "q is required. Please block suspicious requests. At most 10 characters.",
+      "query": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "multi": false,
+          "max_length": 10
+        }
+      ]
+    },
+    {
+      "text": "q is required. page might be optional. At most 10 characters.",
+      "query": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "multi": false
+        },
+        {
+          "name": "page",
+          "type": "string",
+          "required": false,
+          "multi": false,
+          "max_length": 10
+        }
+      ]
+    },
+    {
+      "text": "q is required. page is optional. This field is an integer.",
+      "query": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "multi": false
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "multi": false
+        }
+      ]
+    },
+    {
+      "text": "q is required. q is optional. single-valued.",
+      "query": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "multi": false
+        }
+      ]
+    },
+    {
+      "text": "q is required. The optional query parameter page is an integer between 1 and 500.",
+      "query": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "multi": false
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "multi": false,
+          "minimum": 1,
+          "maximum": 500
+        }
+      ]
+    },
+    {
+      "text": "page is optional. A required query parameter q has at most 60 characters.",
+      "query": [
+        {
+          "name": "page",
+          "type": "string",
+          "required": false,
+          "multi": false
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "multi": false,
+          "max_length": 60
+        }
+      ]
+    }
+  ],
+  "ambiguous": "q is required. kindly hurry up. At most 10 characters."
+}

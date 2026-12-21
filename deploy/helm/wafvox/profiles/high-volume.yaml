@@ -1,0 +1,153 @@
+scope:
+  tenant: acme
+  environment: production
+
+agents:
+  image:
+    repository: registry.example.com/waf/agent
+    tag: 0.0.0-dev
+  rollingUpdate:
+    maxSurge: 25%
+  origin:
+    url: https://shop.apps.svc.cluster.local:8443
+    serverName: shop
+    egress:
+      to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: apps
+          podSelector:
+            matchLabels:
+              app: shop
+      ports:
+        - 8443
+  trustedProxies:
+    - edge-proxy
+  state:
+    storage: pvc
+    size: 8Gi
+    storageClassName: fast-local
+  uploads:
+    imageParallel: 4
+    quarantineJobs: 256
+    quarantineMb: 2048
+  resources:
+    requests:
+      cpu: "2"
+      memory: 4Gi
+    limits:
+      cpu: "4"
+      memory: 6Gi
+  drain:
+    preStopSeconds: 20
+    terminationGracePeriodSeconds: 60
+  autoscaling:
+    enabled: true
+    minReplicas: 6
+    maxReplicas: 24
+    cpuUtilization: 55
+    inflightMetric:
+      enabled: true
+      name: waf_inflight_requests
+      targetAverageValue: "50"
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      percent: 100
+      pods: 4
+      periodSeconds: 30
+    scaleDown:
+      stabilizationWindowSeconds: 600
+      pods: 1
+      periodSeconds: 180
+  podDisruptionBudget:
+    enabled: true
+    maxUnavailable: 1
+  spread:
+    zone:
+      enabled: true
+      maxSkew: 1
+      whenUnsatisfiable: DoNotSchedule
+    node:
+      enabled: true
+      maxSkew: 1
+      whenUnsatisfiable: DoNotSchedule
+  antiAffinity: hard
+  service:
+    type: LoadBalancer
+    port: 443
+    externalTrafficPolicy: Local
+  networkPolicy:
+    proxyFrom:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: edge
+    adminFrom:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: monitoring
+  priorityClassName: data-plane-critical
+
+controlPlane:
+  image:
+    repository: registry.example.com/waf/control
+    tag: 0.0.0-dev
+  publicUrl: https://control.example.com
+  allowedOrigins:
+    - https://panel.example.com
+  trustedProxies:
+    - 10.0.0.0/8
+  canaryAgents: 2
+  resources:
+    requests:
+      cpu: 500m
+      memory: 512Mi
+    limits:
+      cpu: "2"
+      memory: 1Gi
+
+worker:
+  image:
+    repository: registry.example.com/waf/worker
+    tag: 0.0.0-dev
+  replicas: 2
+  vault:
+    existingSecret: worker-vault
+
+web:
+  image:
+    repository: registry.example.com/waf/web
+    tag: 0.0.0-dev
+  replicas: 2
+  podDisruptionBudget:
+    enabled: true
+    maxUnavailable: 1
+
+postgres:
+  external:
+    host: postgres.db.example.com
+    egress:
+      to:
+        - ipBlock:
+            cidr: 10.20.0.0/24
+
+valkey:
+  external:
+    host: valkey.db.example.com
+    port: 6379
+    egress:
+      to:
+        - ipBlock:
+            cidr: 10.20.1.0/24
+
+clickhouse:
+  enabled: true
+  external:
+    url: https://clickhouse.db.example.com:8443
+    database: waf_analytics
+    egress:
+      to:
+        - ipBlock:
+            cidr: 10.20.2.0/24
+      port: 8443
+  secrets:
+    credentials: waf-clickhouse

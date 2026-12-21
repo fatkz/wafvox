@@ -1,0 +1,55 @@
+{
+  "id": "surge-16900",
+  "title": "Surge: 16,900 requests per second for 60 seconds, then back to the first target",
+  "section": "14.1 table row 3",
+  "tier": "long",
+  "path": "full",
+  "entry": "nginx",
+  "target": {
+    "service": "nginx",
+    "url_env": "NGINX_URL",
+    "server_name": "host",
+    "host_header": true,
+    "identity": false
+  },
+  "workload": {
+    "class": "search",
+    "mix": {
+      "normal": 1
+    },
+    "seed": 20261246,
+    "body_bytes": [
+      0,
+      0
+    ],
+    "oversize_bytes": [
+      0,
+      0
+    ]
+  },
+  "rates": [
+    16900
+  ],
+  "duration_seconds": 60,
+  "warmup_seconds": 120,
+  "repetitions": 3,
+  "max_in_flight": 32768,
+  "deadline_ms": 1000,
+  "sessions": 100000,
+  "requires": [
+    "rates",
+    "latency",
+    "generator_cpu",
+    "origin_counter",
+    "agent_overhead",
+    "agent_cpu",
+    "agent_memory",
+    "telemetry"
+  ],
+  "enforce_overhead_target": true,
+  "stack": {
+    "runnable": false,
+    "basis": "the compose stack runs generator, entries, agents, shop, PostgreSQL and Valkey on one development machine; section 14.1 allows this profile only in an isolated environment with enough resources",
+    "needs": "a passing first target in the same environment, then the surge step and a return to 8,450 requests per second with queue drain and error recovery recorded"
+  }
+}

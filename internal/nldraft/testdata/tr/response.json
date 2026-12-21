@@ -1,0 +1,52 @@
+{
+  "accepted": [
+    {
+      "text": "Yanıtta sadece id, name bulunabilir.",
+      "want": [
+        "id",
+        "name"
+      ]
+    },
+    {
+      "text": "yanıtta yalnızca id ve name döner",
+      "want": [
+        "id",
+        "name"
+      ]
+    },
+    {
+      "text": "Yanıt alanları: id, total, `meta.page`",
+      "want": [
+        "id",
+        "total",
+        "meta.page"
+      ]
+    },
+    {
+      "text": "items dizisindeki her öğede sadece id ve sku bulunabilir.",
+      "want": [
+        "items[].id",
+        "items[].sku"
+      ]
+    },
+    {
+      "text": "Sonuçta rows listesindeki her kayıtta yalnızca id, created_at yer alabilir.",
+      "want": [
+        "rows[].id",
+        "rows[].created_at"
+      ]
+    },
+    {
+      "text": "Yanıtta sadece total bulunabilir. items dizisinde sadece id bulunabilir. Yanıtta sadece total bulunabilir.",
+      "want": [
+        "total",
+        "items[].id"
+      ]
+    }
+  ],
+  "rejected": [
+    "Yanıtta id, name bulunur.",
+    "sadece id, name bulunabilir.",
+    "Yanıtta sadece bulunabilir."
+  ]
+}

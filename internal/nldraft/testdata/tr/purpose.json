@@ -1,0 +1,18 @@
+[
+  {
+    "text": "Ürün araması yapılır.",
+    "want": "Ürün araması yapılır."
+  },
+  {
+    "text": "Siparişler listelenir",
+    "want": "Siparişler listelenir"
+  },
+  {
+    "text": "Amaç: şüpheli siparişleri gösteren liste.",
+    "want": "şüpheli siparişleri gösteren liste."
+  },
+  {
+    "text": "q zorunlu. Açıklama: ürün araması",
+    "want": "ürün araması"
+  }
+]

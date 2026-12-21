@@ -1,0 +1,71 @@
+{
+  "id": "full-nginx",
+  "title": "Full rules with telemetry through NGINX",
+  "section": "14.1 item 1 path 4, read and write mix",
+  "tier": "short",
+  "path": "full",
+  "entry": "nginx",
+  "target": {
+    "service": "nginx",
+    "url_env": "NGINX_URL",
+    "server_name": "host",
+    "host_header": true,
+    "identity": false
+  },
+  "workload": {
+    "class": "mixed",
+    "mix": {
+      "normal": 0.8,
+      "validation": 0.1,
+      "security": 0.1
+    },
+    "seed": 20261229,
+    "body_bytes": [
+      1024,
+      4096
+    ],
+    "oversize_bytes": [
+      4097,
+      16384
+    ],
+    "parts": [
+      {
+        "class": "search",
+        "weight": 0.6
+      },
+      {
+        "class": "json",
+        "weight": 0.3
+      },
+      {
+        "class": "response",
+        "weight": 0.1
+      }
+    ]
+  },
+  "rates": [
+    50,
+    250
+  ],
+  "duration_seconds": 15,
+  "warmup_seconds": 3,
+  "repetitions": 3,
+  "max_in_flight": 512,
+  "deadline_ms": 1000,
+  "sessions": 200,
+  "requires": [
+    "rates",
+    "latency",
+    "generator_cpu",
+    "origin_counter",
+    "agent_overhead",
+    "agent_cpu",
+    "agent_memory",
+    "telemetry"
+  ],
+  "enforce_overhead_target": false,
+  "stack": {
+    "runnable": true,
+    "basis": "deploy/nginx/conf.d/waf.conf routes shop.example.com to the agent pool (agent and agent2 on the mesh network) and the tester container reaches nginx:8443 on the edge network; the demo agents always run the complete starter policy (typed rules and CRS 4.25.0 at paranoia 1), sessions, counters, events and usage, and the request counters of both agents are reconciled with the generator"
+  }
+}

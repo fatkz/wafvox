@@ -1,0 +1,84 @@
+fullnameOverride: waf
+
+serviceNames:
+  agent: agent
+  control: control
+  worker: worker
+  web: web
+
+scope:
+  tenant: demo
+  environment: test
+
+agents:
+  image:
+    repository: local/waf-agent
+    tag: dev
+    pullPolicy: Never
+  replicas: 2
+  autoscaling:
+    enabled: false
+  policy:
+    source: bundle
+    site: shop
+  origin:
+    url: https://shop:8443
+    serverName: shop
+    egress:
+      to:
+        - podSelector:
+            matchLabels:
+              app: shop
+      ports:
+        - 8443
+    isolate:
+      enabled: true
+      podSelector:
+        matchLabels:
+          app: shop
+  control:
+    serverName: control
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 2Gi
+  spread:
+    node:
+      enabled: true
+      maxSkew: 1
+      whenUnsatisfiable: ScheduleAnyway
+
+controlPlane:
+  image:
+    repository: local/waf-control
+    tag: dev
+    pullPolicy: Never
+  publicUrl: https://localhost:8443
+  allowedOrigins:
+    - https://localhost:8442
+
+migrations:
+  mode: job
+
+worker:
+  image:
+    repository: local/waf-worker
+    tag: dev
+    pullPolicy: Never
+
+web:
+  image:
+    repository: local/waf-web
+    tag: dev
+    pullPolicy: Never
+
+postgres:
+  demo:
+    enabled: true
+
+valkey:
+  demo:
+    enabled: true

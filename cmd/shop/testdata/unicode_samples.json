@@ -1,0 +1,9 @@
+{
+  "products": [
+    {"id": "p-900", "name": "İstanbul kılıf", "price": 149}
+  ],
+  "searches": [
+    {"target": "/search?q=%C4%B0STANBUL", "fragment": "İstanbul"},
+    {"target": "/search?q=KILIF", "fragment": "kılıf"}
+  ]
+}

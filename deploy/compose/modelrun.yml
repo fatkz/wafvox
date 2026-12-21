@@ -1,0 +1,16 @@
+services:
+  control:
+    environment:
+      CELERIS_KEY_FILE: /run/secrets/waf/lab/celeris_api_key
+      SSL_CERT_FILE: /run/secrets/waf/lab/roots.pem
+      CONTROL_AI_MONTHLY_CAP_USD: ${MODELRUN_CAP_USD:-2}
+      CONTROL_AI_RATE_SHARE: "1"
+      CONTROL_ALERT_INTERVAL: 1m
+  labagent:
+    environment:
+      AGENT_MODEL_DECISION: ${MODELRUN_MODE:-enforce}
+      AGENT_MODEL_DECISION_SCOPE: ${MODELRUN_SCOPE:-all}
+      AGENT_MODEL_DECISION_THRESHOLD: ${MODELRUN_THRESHOLD:-0.80}
+      AGENT_MODEL_DECISION_TIMEOUT_MS: ${MODELRUN_TIMEOUT_MS:-8000}
+      AGENT_MODEL_DECISION_MAX_FIELDS: "4"
+      AGENT_MODEL_DECISION_CONCURRENCY: "128"

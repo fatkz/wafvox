@@ -1,0 +1,55 @@
+{
+  "id": "peak-200000",
+  "title": "Upper target: 200,000 requests per second for at least 15 minutes",
+  "section": "14.1 table row 5",
+  "tier": "long",
+  "path": "full",
+  "entry": "nginx",
+  "target": {
+    "service": "nginx",
+    "url_env": "NGINX_URL",
+    "server_name": "host",
+    "host_header": true,
+    "identity": false
+  },
+  "workload": {
+    "class": "search",
+    "mix": {
+      "normal": 1
+    },
+    "seed": 20261250,
+    "body_bytes": [
+      0,
+      0
+    ],
+    "oversize_bytes": [
+      0,
+      0
+    ]
+  },
+  "rates": [
+    200000
+  ],
+  "duration_seconds": 900,
+  "warmup_seconds": 300,
+  "repetitions": 1,
+  "max_in_flight": 32768,
+  "deadline_ms": 1000,
+  "sessions": 100000,
+  "requires": [
+    "rates",
+    "latency",
+    "generator_cpu",
+    "origin_counter",
+    "agent_overhead",
+    "agent_cpu",
+    "agent_memory",
+    "telemetry"
+  ],
+  "enforce_overhead_target": true,
+  "stack": {
+    "runnable": false,
+    "basis": "the compose stack is a single machine with two agents; the upper target is defined for an isolated multi-node cluster",
+    "needs": "a passing 100,000 requests per second step, a controlled ramp and at least 15 minutes of steady measurement in an isolated multi-node cluster"
+  }
+}

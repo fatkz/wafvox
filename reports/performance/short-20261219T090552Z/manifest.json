@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "run_id": "short-20261219T090552Z",
+  "suite": "short",
+  "started_at": "2026-12-19T09:05:54Z",
+  "finished_at": "2026-12-19T09:12:12Z",
+  "source_version": "0.0.0-dev+f394bbf",
+  "profiles": [
+    {
+      "id": "capacity-8450",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "full-apache",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "full-nginx",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "json-apache-inline",
+      "file": "json-apache-inline.json",
+      "state": "measured"
+    },
+    {
+      "id": "json-apache-inline-large",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "json-apache-inline-validation",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "json-nginx-inline",
+      "file": "json-nginx-inline.json",
+      "state": "measured"
+    },
+    {
+      "id": "json-nginx-inline-large",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "json-nginx-inline-validation",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "json-origin-direct",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "peak-200000",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "response-apache-inline",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "response-nginx-inline",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "scale-100000",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "scale-25000",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "scale-50000",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "search-adapter-direct",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "search-adapter-direct-refusals",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "search-apache-adapter",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "search-apache-inline",
+      "file": "search-apache-inline.json",
+      "state": "measured"
+    },
+    {
+      "id": "search-apache-inline-security",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "search-apache-inline-validation",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "search-apache-shop",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "search-nginx-adapter",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "search-nginx-inline",
+      "file": "search-nginx-inline.json",
+      "state": "measured"
+    },
+    {
+      "id": "search-nginx-inline-security",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "search-nginx-inline-validation",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "search-nginx-shop",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "search-origin-direct",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "soak",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "surge-16900",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "upload-apache-inline",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    },
+    {
+      "id": "upload-nginx-inline",
+      "state": "not_run",
+      "reason": "not selected for this run"
+    }
+  ]
+}

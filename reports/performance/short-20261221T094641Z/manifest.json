@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "run_id": "short-20261221T094641Z",
+  "suite": "short",
+  "started_at": "2026-12-21T09:47:16Z",
+  "finished_at": "2026-12-21T10:25:48Z",
+  "source_version": "0.0.0-dev+027d9f7",
+  "profiles": [
+    {
+      "id": "capacity-8450",
+      "state": "not_run",
+      "reason": "high volume profile, outside the short suite: the compose stack runs generator, entries, agents, shop, PostgreSQL and Valkey on one development machine; section 14.1 allows this profile only in an isolated environment with enough resources; needs a dedicated load generator host, an isolated network, agents sized for the rate and three repetitions of 30 minutes after warm-up (15,210,000 planned requests per repetition)"
+    },
+    {
+      "id": "full-apache",
+      "file": "full-apache.json",
+      "state": "measured"
+    },
+    {
+      "id": "full-nginx",
+      "file": "full-nginx.json",
+      "state": "measured"
+    },
+    {
+      "id": "json-apache-inline",
+      "file": "json-apache-inline.json",
+      "state": "measured"
+    },
+    {
+      "id": "json-apache-inline-large",
+      "state": "not_run",
+      "reason": "cannot run in this stack: internal/starter/starter.json limits the body of POST /orders and POST /feedback to 4,096 bytes; a larger body is refused with 413 and can only be measured as a refusal; needs a published policy version whose JSON route accepts bodies up to 16,384 bytes, and a shop route that reads them"
+    },
+    {
+      "id": "json-apache-inline-validation",
+      "file": "json-apache-inline-validation.json",
+      "state": "measured"
+    },
+    {
+      "id": "json-nginx-inline",
+      "file": "json-nginx-inline.json",
+      "state": "measured"
+    },
+    {
+      "id": "json-nginx-inline-large",
+      "state": "not_run",
+      "reason": "cannot run in this stack: internal/starter/starter.json limits the body of POST /orders and POST /feedback to 4,096 bytes; a larger body is refused with 413 and can only be measured as a refusal; needs a published policy version whose JSON route accepts bodies up to 16,384 bytes, and a shop route that reads them"
+    },
+    {
+      "id": "json-nginx-inline-validation",
+      "file": "json-nginx-inline-validation.json",
+      "state": "measured"
+    },
+    {
+      "id": "json-origin-direct",
+      "file": "json-origin-direct.json",
+      "state": "measured"
+    },
+    {
+      "id": "peak-200000",
+      "state": "not_run",
+      "reason": "high volume profile, outside the short suite: the compose stack is a single machine with two agents; the upper target is defined for an isolated multi-node cluster; needs a passing 100,000 requests per second step, a controlled ramp and at least 15 minutes of steady measurement in an isolated multi-node cluster"
+    },
+    {
+      "id": "response-apache-inline",
+      "file": "response-apache-inline.json",
+      "state": "measured"
+    },
+    {
+      "id": "response-nginx-inline",
+      "file": "response-nginx-inline.json",
+      "state": "measured"
+    },
+    {
+      "id": "scale-100000",
+      "state": "not_run",
+      "reason": "high volume profile, outside the short suite: the compose stack is a single machine with two agents; the scale steps are defined for an isolated multi-node cluster; needs an isolated multi-node cluster (Helm profile), several generator hosts and an accepted previous step"
+    },
+    {
+      "id": "scale-25000",
+      "state": "not_run",
+      "reason": "high volume profile, outside the short suite: the compose stack is a single machine with two agents; the scale steps are defined for an isolated multi-node cluster; needs an isolated multi-node cluster (Helm profile), several generator hosts and an accepted previous step"
+    },
+    {
+      "id": "scale-50000",
+      "state": "not_run",
+      "reason": "high volume profile, outside the short suite: the compose stack is a single machine with two agents; the scale steps are defined for an isolated multi-node cluster; needs an isolated multi-node cluster (Helm profile), several generator hosts and an accepted previous step"
+    },
+    {
+      "id": "search-adapter-direct",
+      "file": "search-adapter-direct.json",
+      "state": "measured"
+    },
+    {
+      "id": "search-adapter-direct-refusals",
+      "file": "search-adapter-direct-refusals.json",
+      "state": "measured"
+    },
+    {
+      "id": "search-apache-adapter",
+      "state": "not_run",
+      "reason": "cannot run in this stack: deploy/apache/httpd.conf proxies only to the agent pool; the adapter is its own entry on the edge network and no upstream in Apache points at it; needs an upstream in Apache that proxies to adapter:8443 with the front certificate, in an isolated comparison stack"
+    },
+    {
+      "id": "search-apache-inline",
+      "file": "search-apache-inline.json",
+      "state": "measured"
+    },
+    {
+      "id": "search-apache-inline-security",
+      "file": "search-apache-inline-security.json",
+      "state": "measured"
+    },
+    {
+      "id": "search-apache-inline-validation",
+      "file": "search-apache-inline-validation.json",
+      "state": "measured"
+    },
+    {
+      "id": "search-apache-shop",
+      "state": "not_run",
+      "reason": "cannot run in this stack: deploy/apache/httpd.conf has no route to the shop, the apache container is not on the origin network and the shop accepts only the client certificates of agent, adapter and tester; needs an isolated reference stack in which Apache holds an origin client certificate and a virtual host that proxies to shop:8443; it must never exist in the production profile"
+    },
+    {
+      "id": "search-nginx-adapter",
+      "state": "not_run",
+      "reason": "cannot run in this stack: deploy/nginx/conf.d/waf.conf proxies only to the agent pool; the adapter is its own entry on the edge network and no upstream in NGINX points at it; needs an upstream in NGINX that proxies to adapter:8443 with the front certificate, in an isolated comparison stack"
+    },
+    {
+      "id": "search-nginx-inline",
+      "file": "search-nginx-inline.json",
+      "state": "measured"
+    },
+    {
+      "id": "search-nginx-inline-security",
+      "file": "search-nginx-inline-security.json",
+      "state": "measured"
+    },
+    {
+      "id": "search-nginx-inline-validation",
+      "file": "search-nginx-inline-validation.json",
+      "state": "measured"
+    },
+    {
+      "id": "search-nginx-shop",
+      "state": "not_run",
+      "reason": "cannot run in this stack: deploy/nginx/conf.d/waf.conf has no route to the shop, the nginx container is not on the origin network and the shop accepts only the client certificates of agent, adapter and tester; needs an isolated reference stack in which NGINX holds an origin client certificate and a virtual host that proxies to shop:8443; it must never exist in the production profile"
+    },
+    {
+      "id": "search-origin-direct",
+      "file": "search-origin-direct.json",
+      "state": "measured"
+    },
+    {
+      "id": "soak",
+      "state": "not_run",
+      "reason": "high volume profile, outside the short suite: the compose stack runs generator, entries, agents, shop, PostgreSQL and Valkey on one development machine; section 14.1 allows this profile only in an isolated environment with enough resources; needs a verified sustainable rate (the placeholder 5,500 per second is 65 percent of the first target and must be replaced by 60 to 70 percent of the verified rate), replica loss and policy updates during the run"
+    },
+    {
+      "id": "surge-16900",
+      "state": "not_run",
+      "reason": "high volume profile, outside the short suite: the compose stack runs generator, entries, agents, shop, PostgreSQL and Valkey on one development machine; section 14.1 allows this profile only in an isolated environment with enough resources; needs a passing first target in the same environment, then the surge step and a return to 8,450 requests per second with queue drain and error recovery recorded"
+    },
+    {
+      "id": "upload-apache-inline",
+      "file": "upload-apache-inline.json",
+      "state": "measured"
+    },
+    {
+      "id": "upload-nginx-inline",
+      "file": "upload-nginx-inline.json",
+      "state": "measured"
+    }
+  ],
+  "quality": "quality.json"
+}

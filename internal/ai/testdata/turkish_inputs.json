@@ -1,0 +1,15 @@
+{
+  "secret_pair": {
+    "input": "kullanıcı adım ali, şifre: Gizli1234 çalışmıyor",
+    "secret": "Gizli1234"
+  },
+  "unchanged": [
+    "C++ kitabı",
+    "O'Neill şapka",
+    "çğıöşü İstanbul",
+    "sürüm 1.2.3 notları",
+    "saat 12:30:45 teslimat",
+    "token ring ağ kartı",
+    "basic authentication nedir"
+  ]
+}

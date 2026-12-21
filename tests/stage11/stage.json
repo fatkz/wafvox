@@ -1,0 +1,100 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1800
+    }
+  ],
+  "host": [
+    "tests/stage11/host"
+  ],
+  "go": [
+    {
+      "name": "model-clients",
+      "service": "gotools",
+      "flags": [
+        "-race"
+      ],
+      "timeout": 1500,
+      "packages": [
+        "./internal/ai/...",
+        "./cmd/aieval/...",
+        "./internal/aisample/...",
+        "./internal/sampler/...",
+        "./tests/cmd/aisim/..."
+      ]
+    },
+    {
+      "name": "agent-side",
+      "service": "gotools",
+      "timeout": 1500,
+      "packages": [
+        "./internal/gateway",
+        "./internal/engine/...",
+        "./internal/policy/...",
+        "./internal/starter/...",
+        "./internal/openapi/...",
+        "./internal/agentlink",
+        "./cmd/agent",
+        "./cmd/setup"
+      ]
+    },
+    {
+      "name": "control-side",
+      "service": "tester",
+      "flags": [
+        "-race"
+      ],
+      "timeout": 1500,
+      "packages": [
+        "./internal/control/review/...",
+        "./internal/control/sitetest",
+        "./internal/control/policies",
+        "./cmd/control"
+      ]
+    },
+    {
+      "name": "end-to-end",
+      "service": "tester",
+      "flags": [
+        "-timeout",
+        "30m"
+      ],
+      "timeout": 2400,
+      "packages": [
+        "./tests/stage11"
+      ]
+    }
+  ],
+  "after": [
+    "tests/stage11/after"
+  ],
+  "stack": [
+    "control",
+    "agent",
+    "sims"
+  ],
+  "inputs": [
+    "cmd/aieval/**",
+    "cmd/control/**",
+    "cmd/setup/**",
+    "internal/ai/**",
+    "internal/control/**",
+    "deploy/**",
+    "docs/ai-review.md",
+    "docs/celeris-integration.md",
+    "docs/model-decision.md",
+    "scripts/modelrun.sh",
+    "tests/modelrun/**",
+    "tools/modelrun/**",
+    "tools/qa/dashboard.py",
+    "tools/perf/quality/**",
+    "benchmarks/quality/**",
+    "internal/starter/**"
+  ]
+}

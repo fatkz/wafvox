@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">wafvox</title>
+  <path d="M32 4.5 54.5 12.5V30c0 13.6-9.3 23.6-22.5 29.2C18.8 53.6 9.5 43.6 9.5 30V12.5Z" fill="#0B1015" stroke="#26343E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M19 21.5 25.6 39.5 32 26" fill="none" stroke="#EAF2F5" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 26 38.4 39.5 45 21.5" fill="none" stroke="#60E6BD" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

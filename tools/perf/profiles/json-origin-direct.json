@@ -1,0 +1,50 @@
+{
+  "id": "json-origin-direct",
+  "title": "Small JSON orders straight to the shop as the isolated reference",
+  "section": "14.1 item 1 path 1 without the entry hop, small JSON class",
+  "tier": "short",
+  "path": "reference",
+  "entry": "origin",
+  "target": {
+    "service": "shop",
+    "url_env": "SHOP_URL",
+    "server_name": "shop",
+    "host_header": false,
+    "identity": true
+  },
+  "workload": {
+    "class": "json",
+    "mix": {
+      "normal": 1
+    },
+    "seed": 20261242,
+    "body_bytes": [
+      1024,
+      4096
+    ],
+    "oversize_bytes": [
+      4097,
+      16384
+    ]
+  },
+  "rates": [
+    50,
+    250
+  ],
+  "duration_seconds": 15,
+  "warmup_seconds": 3,
+  "repetitions": 3,
+  "max_in_flight": 512,
+  "deadline_ms": 1000,
+  "sessions": 0,
+  "requires": [
+    "rates",
+    "latency",
+    "generator_cpu"
+  ],
+  "enforce_overhead_target": false,
+  "stack": {
+    "runnable": true,
+    "basis": "the tester container is on the origin network and the shop accepts the tester client certificate (SHOP_ALLOWED_CLIENTS)"
+  }
+}

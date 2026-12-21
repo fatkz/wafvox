@@ -1,0 +1,691 @@
+{
+  "language": "en",
+  "detect_letters": "",
+  "case_map": [],
+  "normalize": [],
+  "number_suffixes": [],
+  "apostrophe_suffixes": [
+    "s"
+  ],
+  "thousands_separator": ",",
+  "number_words": {
+    "0": "zero",
+    "1": "one",
+    "2": "two",
+    "3": "three",
+    "4": "four",
+    "5": "five",
+    "6": "six",
+    "7": "seven",
+    "8": "eight",
+    "9": "nine",
+    "10": "ten",
+    "20": "twenty",
+    "30": "thirty",
+    "40": "forty",
+    "50": "fifty",
+    "60": "sixty",
+    "70": "seventy",
+    "80": "eighty",
+    "90": "ninety",
+    "100": "hundred",
+    "1000": "thousand"
+  },
+  "soft_words": [
+    "json",
+    "request",
+    "tag",
+    "code",
+    "url",
+    "content",
+    "element",
+    "markup"
+  ],
+  "function_words": [
+    "is",
+    "are",
+    "must",
+    "should",
+    "be",
+    "the",
+    "and",
+    "or",
+    "not",
+    "required",
+    "optional",
+    "only",
+    "between",
+    "with",
+    "if",
+    "then",
+    "when",
+    "it",
+    "this",
+    "that",
+    "has",
+    "have",
+    "can",
+    "cannot",
+    "may",
+    "shall",
+    "allow",
+    "deny",
+    "reject",
+    "accept",
+    "characters",
+    "each",
+    "contains"
+  ],
+  "stopwords": [
+    "might",
+    "maybe",
+    "perhaps",
+    "possibly",
+    "sometimes",
+    "never",
+    "always",
+    "usually",
+    "when",
+    "if",
+    "unless",
+    "while",
+    "because",
+    "then",
+    "else",
+    "otherwise",
+    "until",
+    "except",
+    "please",
+    "by",
+    "on",
+    "like",
+    "as",
+    "so",
+    "block",
+    "blocks",
+    "catch",
+    "detect",
+    "stop",
+    "log",
+    "trim",
+    "strip",
+    "escape",
+    "ignore",
+    "skip",
+    "run",
+    "make",
+    "ensure",
+    "enforce",
+    "verify",
+    "scan",
+    "check"
+  ],
+  "suffixes": {
+    "locative": []
+  },
+  "purpose": {
+    "endings": [],
+    "blocked_stems": [
+      "secur",
+      "safe",
+      "suspicious",
+      "attack",
+      "inject",
+      "malicious",
+      "threat",
+      "sanitiz",
+      "validat",
+      "fast",
+      "slow",
+      "quick",
+      "perform",
+      "harden",
+      "protect",
+      "prevent",
+      "restrict"
+    ]
+  },
+  "sets": {
+    "only": [
+      "only"
+    ],
+    "connectors": [
+      "and|but"
+    ],
+    "list_joiners": [
+      "and"
+    ],
+    "soft_joiners": [],
+    "fill_back": [],
+    "fill_forward": [
+      "is|are|must|should|shall|be|the|a|an|field|parameter|param|value|its|it|this|that|also|both|has|have|length|for|of|with|type"
+    ],
+    "purpose_neutral": [
+      "a|an|the|and|of|for|to|in|on|with|by|or|from|all"
+    ],
+    "purpose_heads": [
+      "purpose|description|summary"
+    ],
+    "required_word": [
+      "required|mandatory|compulsory"
+    ],
+    "required_phrase": [
+      "required|mandatory|compulsory",
+      "must be provided|present|given|supplied|set|specified",
+      "cannot be left empty|blank",
+      "must not be left empty|blank",
+      "cannot be omitted|missing|absent",
+      "must not be omitted|missing|absent"
+    ],
+    "negation": [],
+    "optional_phrase": [
+      "optional",
+      "not required|mandatory|compulsory|needed",
+      "may|can be omitted|absent|missing|skipped",
+      "may|can be left out|empty|blank"
+    ],
+    "single_phrase": [
+      "single-valued|once",
+      "at most once",
+      "one time",
+      "a single value",
+      "single value",
+      "not repeatable",
+      "cannot be repeated",
+      "must|may not be repeated"
+    ],
+    "multi_phrase": [
+      "multi-valued|multivalued|repeatable|repeated",
+      "multiple values|times",
+      "more than once",
+      "more than one value",
+      "several|many values"
+    ],
+    "send_follow": [],
+    "article": [
+      "a|an",
+      "of type",
+      "typed as",
+      "a valid"
+    ],
+    "type_tail": [
+      "value|values|type|flag"
+    ],
+    "integer_word": [
+      "integer|integers|int|ints",
+      "whole number|numbers"
+    ],
+    "number_word": [
+      "decimal|decimals|float|floats|double|numeric",
+      "decimal|floating-point|real number|numbers"
+    ],
+    "string_word": [
+      "string|strings|text",
+      "text|character string|strings"
+    ],
+    "boolean_word": [
+      "boolean|booleans|bool|true/false|yes/no|true-false|yes-no"
+    ],
+    "min_prefix": [
+      "at least",
+      "minimum|min",
+      "minimum of",
+      "a minimum of"
+    ],
+    "max_prefix": [
+      "at most",
+      "up to",
+      "maximum|max",
+      "maximum of",
+      "a maximum of"
+    ],
+    "char": [
+      "characters|character|chars|char"
+    ],
+    "char_acc": [],
+    "char_abl": [],
+    "char_dat": [],
+    "between": [],
+    "range_word": [],
+    "length_tail": [
+      "long",
+      "in length"
+    ],
+    "len_follow": [],
+    "range_follow": [
+      "inclusive"
+    ],
+    "exceed_neg": [
+      "must|may|should|shall|can not exceed",
+      "cannot exceed",
+      "does not exceed"
+    ],
+    "below_neg": [],
+    "cannot": [
+      "cannot be",
+      "must|may|should|shall|can not be",
+      "is not",
+      "not",
+      "no"
+    ],
+    "long": [
+      "longer|more"
+    ],
+    "short": [
+      "shorter|fewer|less"
+    ],
+    "small": [
+      "less|lower|smaller|fewer"
+    ],
+    "big": [
+      "greater|more|higher|larger|bigger"
+    ],
+    "until": [],
+    "exact": [
+      "exactly"
+    ],
+    "accept": [
+      "accept|accepts|allow|allows|only",
+      "can|may be",
+      "can|may only be",
+      "can|may have|contain|hold"
+    ],
+    "enum_end": [
+      "are|is allowed|accepted|permitted|valid"
+    ],
+    "enum_head": [
+      "values|options|choices",
+      "allowed|valid|possible|permitted|accepted values|options|choices",
+      "one of",
+      "either",
+      "any of"
+    ],
+    "digit_word": [
+      "digits|digit|numerals"
+    ],
+    "digit_abl": [],
+    "consist": [],
+    "digit_follow": [
+      "are|is allowed|accepted|permitted"
+    ],
+    "deny_html": [
+      "html",
+      "html tags|tag|markup|elements|element|code|content"
+    ],
+    "deny_control": [
+      "control characters|character|chars|char|codes"
+    ],
+    "deny_verb": [
+      "reject|rejects|deny|denies|forbid|forbids|disallow|disallows|refuse|refuses|no|without",
+      "do not accept|allow|permit",
+      "does not accept|allow|permit",
+      "must|may|should|can|shall not contain|include|have|accept|allow",
+      "cannot contain|include|have",
+      "never accept|allow"
+    ],
+    "deny_tail": [
+      "is|are forbidden|rejected|disallowed|denied|refused|prohibited|banned",
+      "is|are not allowed|accepted|permitted",
+      "forbidden"
+    ],
+    "class_noun": [
+      "characters|character|chars|signs|sign|marks|mark|symbols|symbol"
+    ],
+    "class_article": [
+      "the|a|an"
+    ],
+    "class_sep": [
+      ", and|or",
+      ",",
+      "and|or"
+    ],
+    "allow_verb": [
+      "allow|allows|permit|permits|accept|accepts",
+      "may|can contain|include|have|use"
+    ],
+    "allow_tail": [
+      "is|are allowed|permitted|accepted|fine|ok|okay",
+      "allowed|permitted"
+    ],
+    "response_ctx": [
+      "in|within the response|result|output|reply",
+      "the response|result|output|reply",
+      "response|result|output",
+      "in|within the response|reply body",
+      "the response body"
+    ],
+    "response_head": [
+      "response|result|output fields|keys|properties",
+      "the response|result|output fields|keys|properties"
+    ],
+    "array_word": [
+      "array|list|collection"
+    ],
+    "each": [
+      "each|every"
+    ],
+    "response_verb": [],
+    "item_stop": [],
+    "value_sep": [
+      ", or|and",
+      ",",
+      "or|and"
+    ],
+    "item_sep": [
+      ", or|and",
+      ",",
+      "or|and"
+    ],
+    "object_sep": [
+      ", or|and",
+      ",",
+      "or|and"
+    ],
+    "route_join": [
+      "endpoint|route|handler"
+    ],
+    "body_place": [
+      "in the body",
+      "in the request|json body",
+      "in the json request body",
+      "in body",
+      "body",
+      "json|request body",
+      "body field|fields"
+    ],
+    "path_place": [
+      "in the path",
+      "in the url path",
+      "in path",
+      "path",
+      "path parameter|parameters|param|params|segment|variable"
+    ],
+    "query_place": [
+      "in the query",
+      "in the query string|parameters|params",
+      "in query",
+      "query",
+      "query parameter|parameters|param|params|string",
+      "in the querystring",
+      "querystring"
+    ],
+    "single_lead": [
+      "may|can|must|should be sent|given|passed|provided|specified|used",
+      "may|can only be sent|given|passed|provided|specified|used",
+      "may|can|must|should appear|occur",
+      "appears|appear|occurs|occur",
+      "sent|given|passed|provided"
+    ],
+    "multi_lead": [
+      "may|can have|take|carry|accept|hold",
+      "may|can be",
+      "may|can be sent|given|passed|provided|specified|used",
+      "may|can appear|occur",
+      "accepts|takes"
+    ],
+    "bare_number": [
+      "number|numbers"
+    ],
+    "response_may": [
+      "may|can|must|should|shall|will"
+    ],
+    "response_contain": [
+      "contain|contains|include|includes|have|has|expose|exposes|return|returns|carry|carries"
+    ]
+  },
+  "patterns": {
+    "response_fields": [
+      "@response_head : <items>",
+      "@response_ctx? ,? @each <any> in|of|inside the? <array> @array_word? @response_may? only @response_contain <items>",
+      "@response_ctx? ,? @each <any> in|of|inside the? <array> @array_word? @response_may? @response_contain only <items>",
+      "@response_ctx @response_may? only @response_contain <items>",
+      "@response_ctx @response_may? @response_contain only <items>"
+    ],
+    "pattern_digits": [
+      "@accept? only @digit_word @digit_follow?",
+      "@digit_word only",
+      "can|may|must|should only be|contain|have|use|include @digit_word",
+      "consist|consists|consisting|made|composed only? of only? @digit_word",
+      "all @digit_word",
+      "only accepts|accept|allows|allow|contains|contain|takes|take @digit_word"
+    ],
+    "single": [
+      "@single_lead? only? @single_phrase"
+    ],
+    "multi": [
+      "@multi_lead? @multi_phrase"
+    ],
+    "enum": [
+      "can|may|must|should only be <values>",
+      "@enum_head :? <values>",
+      "accepts|accept|takes|take|allows|allow only <values>",
+      "@only <values> @enum_end"
+    ],
+    "deny": [
+      "@deny_verb any? <objects>",
+      "<objects> @deny_tail"
+    ],
+    "length": [
+      "@accept? between <min> and|to <max> @char @length_tail?",
+      "@accept? <min> -|to <max> @char @length_tail?",
+      "@accept? from <min> to <max> @char @length_tail?",
+      "@accept? @min_prefix <min> ,|and? @max_prefix <max> @char @length_tail?",
+      "@accept? @min_prefix <min> @char @length_tail?",
+      "@accept? @max_prefix <max> @char @length_tail?",
+      "@accept? @exact <exact> @char @length_tail?",
+      "@exceed_neg <max> @char @length_tail?",
+      "@cannot @long than <max> @char @length_tail?",
+      "@cannot @short than <min> @char @length_tail?",
+      "<max> @char or fewer|less",
+      "<min> @char or more"
+    ],
+    "range": [
+      "@accept? between <min> and|to <max> @range_follow?",
+      "@accept? ranges|range? from <min> to|through <max> @range_follow?",
+      "@accept? in|within the? range of? <min> -|to|and <max> @range_follow?",
+      "@accept? @min_prefix <min> ,|and? @max_prefix <max>",
+      "@accept? @min_prefix <min>",
+      "@accept? @max_prefix <max>",
+      "@exceed_neg <max>",
+      "@cannot @small than <min>",
+      "@cannot @big than <max>",
+      "<min> or more|greater|higher|above",
+      "<max> or less|fewer|lower|below"
+    ],
+    "required": [
+      "@required_phrase"
+    ],
+    "optional": [
+      "@optional_phrase"
+    ],
+    "type_integer": [
+      "@article? @integer_word @type_tail?"
+    ],
+    "type_number": [
+      "@article @bare_number @type_tail?",
+      "@article? @number_word @type_tail?"
+    ],
+    "type_string": [
+      "@article? @string_word @type_tail?"
+    ],
+    "type_boolean": [
+      "@article? @boolean_word @type_tail?"
+    ],
+    "allow_chars": [
+      "@allow_verb <classes>",
+      "<classes> @allow_tail"
+    ],
+    "location_body": [
+      "@body_place"
+    ],
+    "location_path": [
+      "@path_place"
+    ],
+    "location_query": [
+      "@query_place"
+    ]
+  },
+  "classes": {
+    "turkish": {
+      "label": "Turkish letters",
+      "phrases": [
+        "turkish",
+        "turkish letters|letter|characters|character|chars|text|alphabet"
+      ]
+    },
+    "quote": {
+      "label": "quotes",
+      "phrases": [
+        "quotes|quote|apostrophes|apostrophe",
+        "single|double quotes|quote",
+        "quotation marks|mark"
+      ]
+    },
+    "plus": {
+      "label": "plus sign",
+      "phrases": [
+        "plus|pluses",
+        "plus sign|signs|character|symbol"
+      ]
+    },
+    "space": {
+      "label": "spaces",
+      "phrases": [
+        "spaces|space|whitespace|blanks"
+      ]
+    },
+    "hyphen": {
+      "label": "hyphens",
+      "phrases": [
+        "hyphens|hyphen|dashes|dash"
+      ]
+    },
+    "dot": {
+      "label": "dots",
+      "phrases": [
+        "dots|dot|periods|period"
+      ]
+    },
+    "comma": {
+      "label": "commas",
+      "phrases": [
+        "commas|comma"
+      ]
+    },
+    "underscore": {
+      "label": "underscores",
+      "phrases": [
+        "underscores|underscore"
+      ]
+    },
+    "letter": {
+      "label": "letters",
+      "phrases": [
+        "letters|letter",
+        "uppercase|lowercase|upper-case|lower-case letters|letter"
+      ]
+    },
+    "digit": {
+      "label": "digits",
+      "phrases": [
+        "digits|digit|numerals"
+      ]
+    }
+  },
+  "type_names": {
+    "string": "string",
+    "integer": "integer",
+    "number": "number",
+    "boolean": "boolean"
+  },
+  "location_names": {
+    "query": "query parameter",
+    "path": "path parameter",
+    "body": "body field",
+    "blocked": "undefined"
+  },
+  "messages": {
+    "quote": "\"%s\"",
+    "input_too_long": "Text may be at most %d bytes; nothing was interpreted.",
+    "invalid_utf8": "Text is not valid UTF-8; nothing was interpreted.",
+    "foreign_words": "This clause mixes in words from another language; write it in one language. No rule was derived from it.",
+    "decimal_bound": "A decimal or very large number cannot be used as a limit; no rule was derived from this clause.",
+    "unknown_with_hint": "Not understood: %s. If this is a field name, write it in backticks.",
+    "unknown_plain": "Not understood: %s. No rule was derived from this clause.",
+    "no_constraint": "No applicable constraint was found in this clause.",
+    "adjacent_names": "It is unclear which of the adjacent words is the field name; write the field name in backticks.",
+    "new_name_unseparated": "If %s is a new field name, separate it from the previous constraint with a comma or \"and\", or write it in backticks.",
+    "location_without_constraint": "No constraint follows the location phrase; no rule was derived from this clause.",
+    "name_without_constraint": "No constraint follows the field name; no rule was derived from this clause.",
+    "location_set": "New fields named from here on are added as %s.",
+    "no_target": "It is not stated which field this constraint belongs to; name the field (example: `q` is required).",
+    "need_text": "%s is of type %s; a text constraint cannot be applied.",
+    "need_number": "%s is of type %s; a numeric range cannot be applied.",
+    "enum_not_integer": "The allowed values of %s are not integers; a numeric range cannot be applied.",
+    "type_fixed": "%s was already defined as %s; the first definition was kept.",
+    "type_has_text": "%s carries a text constraint; it cannot be changed to type %s.",
+    "type_has_range": "%s carries a numeric range; it cannot be changed to type %s.",
+    "type_has_enum": "%s carries a list of allowed values; it cannot be changed to boolean.",
+    "type_enum_mismatch": "The allowed values of %s are not of type %s; the type was not changed.",
+    "bound_fixed": "The %[2]s of %[1]s was already given as %[3]d; the first value was kept.",
+    "bound_min_length": "minimum length",
+    "bound_max_length": "maximum length",
+    "bound_minimum": "lower bound",
+    "bound_maximum": "upper bound",
+    "path_not_optional": "%s is a path parameter; it cannot be optional.",
+    "required_fixed": "%s was already defined as %s; the first definition was kept.",
+    "word_required": "required",
+    "word_optional": "optional",
+    "word_single": "single-valued",
+    "word_multi": "multi-valued",
+    "path_not_multi": "%s is a path parameter; it cannot be multi-valued.",
+    "body_not_multi": "%s is a JSON body field; it cannot be multi-valued.",
+    "cardinality_fixed": "%s was already defined as %s; the first definition was kept.",
+    "length_inverted": "%s cannot have minimum length %d and maximum length %d; no limit was added.",
+    "range_inverted": "%s cannot have lower bound %d and upper bound %d; no limit was added.",
+    "inferred_integer": "No type was stated, so integer was assumed.",
+    "enum_boolean": "%s is a boolean; it cannot carry a list of allowed values.",
+    "enum_type_mismatch": "%s is of type %s; the value %q does not fit that type.",
+    "enum_fixed": "Allowed values of %s were already given; the first list was kept.",
+    "allow_digits_only": "%s accepts digits only; %s cannot be allowed.",
+    "digits_allowed_conflict": "%[2]s were already allowed for %[1]s; the digits-only rule was not added.",
+    "span_exact": "exactly %d",
+    "span_between": "%d–%d",
+    "span_min": "at least %d",
+    "span_max": "at most %d",
+    "done_required": "Marked %s as required.",
+    "done_optional": "Marked %s as optional.",
+    "done_single": "Only a single value is accepted for %s.",
+    "done_multi": "More than one value is accepted for %s.",
+    "done_type": "Type of %s set to %s.",
+    "done_length": "Length of %s limited to %s characters.",
+    "done_range": "Value of %s limited to %s.",
+    "done_enum": "Allowed values of %s: %s.",
+    "done_deny_html": "HTML tags are rejected in %s.",
+    "done_deny_control": "Control characters are rejected in %s.",
+    "done_allow_chars": "%[2]s stay allowed for %[1]s; no pattern or deny rule that rejects them was added.",
+    "done_pattern_digits": "Only digits are accepted for %s.",
+    "inverted": "The range is written backwards: %d is greater than %d.",
+    "length_limit": "A length limit must be between 0 and %d characters.",
+    "enum_too_many": "A list of allowed values may carry at most %d values.",
+    "enum_value_invalid": "An allowed value is too long or contains a control character.",
+    "blocked_location": "The field %s was not created because the previous location phrase could not be applied.",
+    "path_missing": "The path template has no {%s}; no path parameter was created.",
+    "query_limit": "At most %d query parameters can be defined; %s was not added.",
+    "body_limit": "At most %d body fields can be defined; %s was not added.",
+    "already_located": "%s is already defined as a %s; its location was not changed.",
+    "path_invalid": "The path template is invalid; write a path like /products/{id} without a query string or empty segments.",
+    "route_set": "Method set to %s and path to %s.",
+    "route_fixed": "Method and path were already given as %s %s; the first definition was kept.",
+    "response_invalid": "Response field name is invalid: %q.",
+    "response_limit": "A response field list may carry at most %d fields.",
+    "response_known": "These response fields are already listed.",
+    "response_added": "Added to the allowed response fields: %s.",
+    "purpose_fixed": "A purpose was already written; the first purpose was kept.",
+    "purpose_invalid": "The purpose may be at most %d characters and must not contain control characters.",
+    "purpose_set": "Recorded as the endpoint's purpose; it produces no rule.",
+    "body_needs_method": "To define a body field, the text must state a method that can carry a body and a path (example: POST /orders).",
+    "body_method_forbidden": "A %s request cannot carry a body; no body field was defined.",
+    "path_needs_template": "A path parameter needs a path template containing {name} (example: GET /products/{id})."
+  }
+}

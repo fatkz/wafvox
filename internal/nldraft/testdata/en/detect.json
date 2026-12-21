@@ -1,0 +1,10 @@
+[
+  "q is required",
+  "Product search.",
+  "page must be an integer between 1 and 100",
+  "GET /search",
+  "page integer.",
+  "Allow Turkish letters like ç and ş.",
+  "Reject HTML tags.",
+  "sort values: asc, desc"
+]

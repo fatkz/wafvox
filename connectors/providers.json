@@ -1,0 +1,247 @@
+[
+  {
+    "id": "cloudflare",
+    "name": "Cloudflare WAF",
+    "transport": "rest",
+    "config": [
+      "account_id",
+      "zone_id",
+      "list_id",
+      "rule_id",
+      "token_ref"
+    ],
+    "read": "Bulk operation + GET items",
+    "add": "POST items, in small batches",
+    "remove": "DELETE items, by record id",
+    "constraint": "For a list shared across the account, review every rule bound to it. A separate list and a narrow Block rule are required.",
+    "docs": "https://developers.cloudflare.com/waf/tools/lists/lists-api/endpoints/",
+    "mode": "dry_run",
+    "verified_live": false
+  },
+  {
+    "id": "aws_waf",
+    "name": "AWS WAFv2",
+    "transport": "sdk",
+    "config": [
+      "scope",
+      "region",
+      "ip_set_name",
+      "ip_set_id",
+      "web_acl_id",
+      "rule_id",
+      "role_ref"
+    ],
+    "read": "GetIPSet + Web ACL and reference check",
+    "add": "GetIPSet → add → UpdateIPSet",
+    "remove": "Read the latest list, remove only the owned CIDR, UpdateIPSet",
+    "constraint": "The full list is written. Read again on a LockToken conflict. IPv4 and IPv6 in separate sets as /32 and /128. CLOUDFRONT scope is us-east-1.",
+    "docs": "https://docs.aws.amazon.com/waf/latest/APIReference/API_UpdateIPSet.html",
+    "mode": "dry_run",
+    "verified_live": false
+  },
+  {
+    "id": "google_cloud_armor",
+    "name": "Google Cloud Armor",
+    "transport": "sdk",
+    "config": [
+      "project",
+      "location",
+      "group_name",
+      "policy",
+      "priority",
+      "identity_ref"
+    ],
+    "read": "AddressGroups.get + operation",
+    "add": "addressGroups:addItems",
+    "remove": "addressGroups:removeItems",
+    "constraint": "Test the Enterprise requirement for address groups and the policy binding. Do not mix project and organisation scopes.",
+    "docs": "https://docs.cloud.google.com/armor/docs/address-groups-using",
+    "mode": "dry_run",
+    "verified_live": false
+  },
+  {
+    "id": "azure_front_door",
+    "name": "Azure Front Door WAF",
+    "transport": "sdk",
+    "config": [
+      "tenant",
+      "subscription",
+      "resource_group",
+      "policy_name",
+      "rule_name",
+      "identity_ref"
+    ],
+    "read": "Policy GET + bound Front Door profiles",
+    "add": "Conditionally update the IPMatch custom rule",
+    "remove": "Remove the owned value from the same rule",
+    "constraint": "Verify RemoteAddr and SocketAddr matching. Verify conflict protection before writing the whole policy. Disable automation without reliable concurrent updates.",
+    "docs": "https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/waf-front-door-configure-ip-restriction",
+    "mode": "dry_run",
+    "verified_live": false
+  },
+  {
+    "id": "fastly_edge_acl",
+    "name": "Fastly Edge ACL",
+    "transport": "rest",
+    "config": [
+      "service_id",
+      "acl_id",
+      "condition_id",
+      "token_ref"
+    ],
+    "read": "GET ACL entries and the entry id",
+    "add": "POST /service/{service_id}/acl/{acl_id}/entry",
+    "remove": "DELETE on the same path /{acl_entry_id}",
+    "constraint": "Verify that the active service configuration really refuses for the ACL. ACL membership alone is not proof of refusal.",
+    "docs": "https://www.fastly.com/documentation/reference/api/acls/acl-entry/",
+    "mode": "dry_run",
+    "verified_live": false
+  },
+  {
+    "id": "akamai_client_lists",
+    "name": "Akamai Client Lists",
+    "transport": "sdk",
+    "config": [
+      "contract",
+      "group",
+      "list_id",
+      "network",
+      "policy",
+      "edgegrid_ref"
+    ],
+    "read": "GetClientList and GetActivationStatus",
+    "add": "Add with UpdateClientListItems, follow the activation",
+    "remove": "Remove the item, activate again if needed",
+    "constraint": "STAGING and PRODUCTION must be separate. If activation does not fit the approval policy and the remaining time, apply only the local restriction.",
+    "docs": "https://pkg.go.dev/github.com/akamai/AkamaiOPEN-edgegrid-golang/v10/pkg/clientlists",
+    "mode": "dry_run",
+    "verified_live": false
+  },
+  {
+    "id": "oci_waf",
+    "name": "Oracle Cloud Infrastructure WAF",
+    "transport": "sdk",
+    "config": [
+      "region",
+      "compartment_id",
+      "network_address_list_id",
+      "policy_id",
+      "principal_ref"
+    ],
+    "read": "GetNetworkAddressList + policy relation",
+    "add": "UpdateNetworkAddressList",
+    "remove": "Update with the owned member removed",
+    "constraint": "Protect concurrent changes during a full update. Verify the OCID and the compartment permission.",
+    "docs": "https://docs.oracle.com/en-us/iaas/Content/WAF/NetworkAddressLists/update_network-address-list.htm",
+    "mode": "dry_run",
+    "verified_live": false
+  },
+  {
+    "id": "tencent_edgeone",
+    "name": "Tencent Cloud EdgeOne",
+    "transport": "sdk",
+    "config": [
+      "zone_id",
+      "ip_group_id",
+      "rule_id",
+      "credential_ref"
+    ],
+    "read": "DescribeSecurityIPGroup and a full membership check",
+    "add": "ModifySecurityIPGroup Mode=append",
+    "remove": "ModifySecurityIPGroup Mode=remove",
+    "constraint": "Use ExpireInfo where supported. Test that a missing page is not proof of absence. Do not change a shared group with update.",
+    "docs": "https://www.tencentcloud.com/document/product/1145/56151",
+    "mode": "dry_run",
+    "verified_live": false
+  },
+  {
+    "id": "nginx_plus",
+    "name": "NGINX Plus",
+    "transport": "keyval",
+    "config": [
+      "cluster_id",
+      "api_version",
+      "zone_name",
+      "location_id",
+      "agent_identity_ref"
+    ],
+    "read": "GET /api/{ver}/http/keyvals/{zone}",
+    "add": "Create the keyval entry, or update it if owned",
+    "remove": "Set only the selected key's value to null with PATCH",
+    "constraint": "Requires the NGINX Plus API and keyval. An operation that deletes the whole zone is forbidden. Verify cluster synchronisation on every replica.",
+    "docs": "https://nginx.org/en/docs/http/ngx_http_api_module.html",
+    "mode": "dry_run",
+    "verified_live": false
+  },
+  {
+    "id": "haproxy",
+    "name": "HAProxy Runtime API",
+    "transport": "local_socket",
+    "config": [
+      "node_pool",
+      "socket_ref",
+      "acl_ref",
+      "frontend_id"
+    ],
+    "read": "Read on every replica with show acl",
+    "add": "add acl",
+    "remove": "del acl",
+    "constraint": "Requires a predefined ACL and refusal condition. Reconcile the in-memory entry on restart. Do not accept free-form CLI commands.",
+    "docs": "https://www.haproxy.com/documentation/haproxy-runtime-api/reference/add-acl/",
+    "mode": "dry_run",
+    "verified_live": false
+  },
+  {
+    "id": "crowdsec",
+    "name": "CrowdSec",
+    "transport": "local_decision",
+    "config": [
+      "lapi_ref",
+      "bouncer_scope",
+      "identity_ref"
+    ],
+    "read": "Decision id, target, duration and enforcer confirmation",
+    "add": "Local decision, type=ban and the remaining time",
+    "remove": "Cancel only with a decision ID owned by the product",
+    "constraint": "The bouncer usually works for the whole IP. If the route condition cannot be kept, do not send an automatic route block.",
+    "docs": "https://docs.crowdsec.net/docs/cscli/cscli_decisions_add/",
+    "mode": "dry_run",
+    "verified_live": false
+  },
+  {
+    "id": "fortigate",
+    "name": "FortiGate External Feed",
+    "transport": "pull",
+    "config": [
+      "device_ref",
+      "feed_id",
+      "policy_ref",
+      "refresh_seconds"
+    ],
+    "read": "List version and the device download record",
+    "add": "Add the member to the new text list",
+    "remove": "Remove the owned line from the new version",
+    "constraint": "The device pulls the list. The effect depends on the device policy. Route-based automation is off. A download does not count as enforcement confirmation.",
+    "docs": "https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/891236/ip-address-external-feed",
+    "mode": "dry_run",
+    "verified_live": false
+  },
+  {
+    "id": "panos",
+    "name": "Palo Alto PAN-OS EDL",
+    "transport": "pull",
+    "config": [
+      "device_ref",
+      "edl_name",
+      "rule_ref",
+      "refresh_seconds"
+    ],
+    "read": "EDL version, device state and relation",
+    "add": "Publish the custom EDL source atomically",
+    "remove": "Publish again with the owned member removed from the list",
+    "constraint": "Keep the network policy scope. Verify the device refresh and the cache delay. Route-based automation is off.",
+    "docs": "https://docs.paloaltonetworks.com/network-security/security-policy/administration/objects/external-dynamic-lists",
+    "mode": "dry_run",
+    "verified_live": false
+  }
+]

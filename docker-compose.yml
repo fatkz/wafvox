@@ -1,0 +1,515 @@
+name: wafdemo
+
+x-core-build: &core-build
+  context: .
+  dockerfile: deploy/docker/core.Dockerfile
+  args:
+    GO_IMAGE: ${GO_IMAGE}
+    RUNTIME_IMAGE: ${RUNTIME_IMAGE}
+    VERSION: ${WAF_VERSION:-0.0.0-dev}
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  restart: unless-stopped
+
+services:
+  setup:
+    build:
+      <<: *core-build
+      target: setup
+    image: local/waf-setup:dev
+    profiles:
+      - setup
+    user: "0:0"
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      SETUP_DIR: /secrets
+      SETUP_WITH_TEST: "1"
+      CELERIS_API_KEY: ${CELERIS_API_KEY:-}
+    volumes:
+      - secrets:/secrets
+
+  postgres:
+    image: ${POSTGRES_IMAGE}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: waf
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/waf/superuser_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=trust --encoding=UTF8 --locale=C.UTF-8
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: postgres
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-U", "postgres", "-d", "waf", "-h", "127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+      start_period: 20s
+
+  redis:
+    image: ${VALKEY_IMAGE}
+    restart: unless-stopped
+    command: ["valkey-server", "/etc/valkey/valkey.conf"]
+    volumes:
+      - ./deploy/valkey/valkey.conf:/etc/valkey/valkey.conf:ro
+      - redisdata:/data
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: redis
+    networks:
+      - state
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli -h 127.0.0.1 ping 2>&1 | grep -Eq 'PONG|NOAUTH'"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+
+  migrate:
+    build:
+      <<: *core-build
+      target: control
+    image: local/waf-control:dev
+    profiles:
+      - setup
+    command: ["migrate"]
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PGHOST: postgres
+      PGDATABASE: waf
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: migrate
+    networks:
+      - data
+
+  control:
+    <<: *hardening
+    build:
+      <<: *core-build
+      target: control
+    image: local/waf-control:dev
+    environment:
+      PRODUCT_NAME: ${PRODUCT_NAME:-}
+      PGHOST: postgres
+      PGDATABASE: waf
+      CONTROL_PUBLIC_URL: https://localhost:${CONTROL_PORT:-8443}
+      CONTROL_LINK_URL: https://localhost:${WEB_PORT:-8442}
+      CONTROL_ALLOWED_ORIGINS: https://localhost:${WEB_PORT:-8442}
+      CONTROL_TRUSTED_PROXIES: ${PANEL_SUBNET:-172.31.248.0/28}
+      CONTROL_DEMO: "1"
+      CONTROL_SIGNUP: open
+      CONTROL_DEMO_HOSTS: shop.example.com
+      CONTROL_DEMO_AGENTS: agent
+      CONTROL_AI_MONTHLY_CAP_USD: ${CONTROL_AI_MONTHLY_CAP_USD:-0}
+      CONTROL_AI_WORKERS: ${CONTROL_AI_WORKERS:-2}
+      CONTROL_AI_ENDPOINT_ALLOW: ${CONTROL_AI_ENDPOINT_ALLOW:-}
+      CONTROL_AI_PANEL_CONNECTIONS: ${CONTROL_AI_PANEL_CONNECTIONS:-}
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    ports:
+      - "127.0.0.1:${CONTROL_PORT:-8443}:8443"
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: control
+      - controlstate:/var/lib/waf-control
+    networks:
+      - edge
+      - data
+      - ctl
+      - panel
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/app/control", "healthcheck"]
+      interval: 2s
+      timeout: 4s
+      retries: 40
+
+  shop:
+    <<: *hardening
+    build:
+      <<: *core-build
+      target: shop
+    image: local/waf-shop:dev
+    environment:
+      SHOP_ALLOWED_CLIENTS: agent,adapter,tester
+      SHOP_TEST_HOOKS: "1"
+      SHOP_HOOK_CLIENTS: tester,agent
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: shop
+    networks:
+      - origin
+    healthcheck:
+      test: ["CMD", "/app/shop", "healthcheck"]
+      interval: 2s
+      timeout: 4s
+      retries: 40
+
+  agent: &agent
+    <<: *hardening
+    build:
+      <<: *core-build
+      target: agent
+    image: local/waf-agent:dev
+    command: ["serve"]
+    environment:
+      AGENT_TENANT: demo
+      AGENT_ENVIRONMENT: test
+      AGENT_SITE: shop
+      AGENT_TRUSTED_PROXIES: nginx,apache
+      AGENT_API_DECIDERS: adapter
+      AGENT_API_MANAGERS: control
+      AGENT_REDIS_ADDR: redis:6379
+      AGENT_CONTROL_URL: https://control:8444
+      AGENT_DEMO_ENROLL: "1"
+      AGENT_NAME: demo-1
+      AGENT_ENTRY_ADDRESS: nginx:8443
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-9443}:8443"
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: agent
+      - agentstate:/var/lib/waf-agent
+    networks:
+      agent_edge: {}
+      mesh:
+        ipv4_address: ${AGENT_MESH_ADDRESS-172.31.251.11}
+      origin: {}
+      state: {}
+      ctl: {}
+    depends_on:
+      shop:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/app/agent", "healthcheck"]
+      interval: 2s
+      timeout: 4s
+      retries: 40
+
+  agent2:
+    <<: *agent
+    ports: []
+    environment:
+      AGENT_TENANT: demo
+      AGENT_ENVIRONMENT: test
+      AGENT_SITE: shop
+      AGENT_TRUSTED_PROXIES: nginx,apache
+      AGENT_API_DECIDERS: adapter
+      AGENT_API_MANAGERS: control
+      AGENT_REDIS_ADDR: redis:6379
+      AGENT_CONTROL_URL: https://control:8444
+      AGENT_DEMO_ENROLL: "1"
+      AGENT_NAME: demo-2
+      AGENT_ENTRY_ADDRESS: nginx:8443
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: agent
+      - agentstate2:/var/lib/waf-agent
+    networks:
+      mesh:
+        ipv4_address: ${AGENT2_MESH_ADDRESS-172.31.251.12}
+      origin: {}
+      state: {}
+      ctl: {}
+
+  adapter:
+    <<: *hardening
+    build:
+      <<: *core-build
+      target: adapter
+    image: local/waf-adapter:dev
+    command: ["serve"]
+    environment:
+      ADAPTER_DECISION_URLS: https://agent:8445,https://agent2:8445
+      ADAPTER_ORIGIN_URL: https://shop:8443
+      ADAPTER_ROUTES: '[{"method":"GET","path":"/search","on_failure":"minimal","check_response":true}]'
+    ports:
+      - "127.0.0.1:${ADAPTER_PORT:-9446}:8443"
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: adapter
+    networks:
+      - edge
+      - mesh
+      - origin
+    depends_on:
+      agent:
+        condition: service_healthy
+      agent2:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/app/adapter", "healthcheck"]
+      interval: 2s
+      timeout: 4s
+      retries: 40
+
+  nginx:
+    image: ${NGINX_IMAGE}
+    restart: unless-stopped
+    user: "101:101"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    ports:
+      - "127.0.0.1:${NGINX_PORT:-9444}:8443"
+    volumes:
+      - ./deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./deploy/nginx/conf.d:/etc/nginx/conf.d:ro
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: nginx
+    extra_hosts:
+      - "agent:${AGENT_POOL_ADDRESS:-172.31.251.11}"
+      - "agent2:${AGENT2_POOL_ADDRESS:-172.31.251.12}"
+    networks:
+      edge: {}
+      mesh: {}
+      cdn:
+        aliases:
+          - nginx-cdn
+    depends_on:
+      agent:
+        condition: service_healthy
+      agent2:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/healthz"]
+      interval: 2s
+      timeout: 4s
+      retries: 40
+
+  apache:
+    image: ${HTTPD_IMAGE}
+    restart: unless-stopped
+    user: "82:82"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    ports:
+      - "127.0.0.1:${APACHE_PORT:-9445}:8443"
+    volumes:
+      - ./deploy/apache/httpd.conf:/usr/local/apache2/conf/httpd.conf:ro
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: apache
+    extra_hosts:
+      - "agent:${AGENT_POOL_ADDRESS:-172.31.251.11}"
+      - "agent2:${AGENT2_POOL_ADDRESS:-172.31.251.12}"
+    networks:
+      edge: {}
+      mesh: {}
+      cdn:
+        aliases:
+          - apache-cdn
+    depends_on:
+      agent:
+        condition: service_healthy
+      agent2:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/healthz"]
+      interval: 2s
+      timeout: 4s
+      retries: 40
+
+  worker:
+    <<: *hardening
+    build:
+      <<: *core-build
+      target: worker
+    image: local/waf-worker:dev
+    command: ["serve"]
+    environment:
+      PRODUCT_NAME: ${PRODUCT_NAME:-}
+      WORKER_TENANT: demo
+      WORKER_ENVIRONMENT: test
+      WORKER_REDIS_ADDR: redis:6379
+      WORKER_VAULT_DIR: /var/lib/waf-worker/vault
+      WORKER_EGRESS_ALLOW: ${WORKER_EGRESS_ALLOW:-}
+      WORKER_LIVE_WRITES: ${WORKER_LIVE_WRITES:-0}
+      WORKER_FEED_URL: ${WORKER_FEED_URL:-}
+    tmpfs:
+      - /tmp:size=16m,mode=1777,noexec,nosuid,nodev
+    ports:
+      - "127.0.0.1:${FEED_PORT:-9447}:8447"
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: worker
+      - workervault:/var/lib/waf-worker/vault
+    networks:
+      - state
+      - worker_edge
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/app/worker", "healthcheck"]
+      interval: 2s
+      timeout: 4s
+      retries: 40
+
+  web:
+    <<: *hardening
+    build:
+      context: web
+      dockerfile: Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE}
+    image: local/waf-web:dev
+    environment:
+      PRODUCT_NAME: ${PRODUCT_NAME:-}
+      CONTROL_INTERNAL_URL: https://control:8443
+      NODE_EXTRA_CA_CERTS: /run/secrets/waf/ca.crt
+      TLS_CERT_FILE: /run/secrets/waf/tls.crt
+      TLS_KEY_FILE: /run/secrets/waf/tls.key
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+      - /app/.next/cache:size=64m,mode=1777,noexec,nosuid,nodev
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8442}:8443"
+    volumes:
+      - type: volume
+        source: secrets
+        target: /run/secrets/waf
+        read_only: true
+        volume:
+          subpath: web
+    networks:
+      - edge
+      - panel
+    depends_on:
+      control:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "server.mjs", "healthcheck"]
+      interval: 2s
+      timeout: 4s
+      retries: 40
+
+networks:
+  edge: {}
+  worker_edge: {}
+  panel:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+        - subnet: ${PANEL_SUBNET:-172.31.248.0/28}
+  origin:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  data:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  state:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  agent_edge: {}
+  mesh:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+        - subnet: ${MESH_SUBNET:-172.31.251.0/24}
+          ip_range: ${MESH_DYNAMIC_RANGE:-172.31.251.128/25}
+  ctl:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  cdn:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+        - subnet: ${CDN_SUBNET:-172.31.250.0/24}
+
+volumes:
+  secrets: {}
+  pgdata: {}
+  redisdata: {}
+  controlstate: {}
+  agentstate: {}
+  agentstate2: {}
+  workervault: {}

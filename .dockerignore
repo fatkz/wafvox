@@ -1,0 +1,8 @@
+.git
+.gate-local
+.local
+**/node_modules
+**/.next
+reports
+docs
+**/__pycache__

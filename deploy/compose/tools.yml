@@ -1,0 +1,82 @@
+name: waftools
+x-own: &own
+  - /bin/sh
+  - -c
+  - >-
+    status=0; "$$@" || status=$$?; owner=$$(stat -c %u:%g .);
+    [ "$$owner" = 0:0 ] || find . \( -name node_modules -o -name .next -o -name .git -o -name .local \) -prune -o -user 0 -exec chown -h "$$owner" {} + 2>/dev/null || true;
+    exit $$status
+  - own
+services:
+  gotools:
+    image: ${GO_IMAGE}
+    working_dir: /src
+    environment:
+      GOFLAGS: -mod=readonly -buildvcs=false
+      GOCACHE: /cache/build
+      GOMODCACHE: /cache/mod
+      CGO_ENABLED: "0"
+    volumes:
+      - ../..:/src:ro
+      - gocache:/cache
+  gowrite:
+    extends:
+      service: gotools
+    init: true
+    entrypoint: *own
+    environment:
+      GOFLAGS: -mod=mod -buildvcs=false
+    volumes:
+      - ../..:/src
+  webtools:
+    image: ${NODE_IMAGE}
+    working_dir: /web
+    init: true
+    entrypoint: *own
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      npm_config_update_notifier: "false"
+      npm_config_fund: "false"
+      npm_config_audit: "false"
+    volumes:
+      - ../../web:/web
+      - webmodules:/web/node_modules
+      - webnext:/web/.next
+      - npmcache:/root/.npm
+  browser:
+    image: ${PLAYWRIGHT_IMAGE}
+    working_dir: /web
+    init: true
+    entrypoint: *own
+    ipc: host
+    environment:
+      CI: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      npm_config_update_notifier: "false"
+      npm_config_fund: "false"
+      npm_config_audit: "false"
+    volumes:
+      - ../../web:/web
+      - webmodules:/web/node_modules
+      - webnext:/web/.next
+      - npmcache:/root/.npm
+  helm:
+    image: ${HELM_IMAGE}
+    working_dir: /src
+    network_mode: none
+    read_only: true
+    user: "65532:65532"
+    cap_drop:
+      - ALL
+    environment:
+      HOME: /tmp
+    tmpfs:
+      - /tmp
+    volumes:
+      - ../..:/src:ro
+volumes:
+  gocache:
+  webmodules:
+  webnext:
+  npmcache:

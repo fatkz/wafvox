@@ -1,0 +1,52 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1200
+    }
+  ],
+  "host": [
+    "tests/stage05/host"
+  ],
+  "go": [
+    {
+      "service": "gotools",
+      "packages": [
+        "./tests/contract",
+        "./cmd/adapter",
+        "./cmd/agent"
+      ]
+    },
+    {
+      "service": "gotools",
+      "flags": [
+        "-race"
+      ],
+      "packages": [
+        "./internal/decisionapi",
+        "./internal/adapter",
+        "./internal/ratelimit"
+      ]
+    },
+    {
+      "service": "tester",
+      "packages": [
+        "./tests/stage05"
+      ]
+    }
+  ],
+  "stack": [
+    "agent",
+    "adapter"
+  ],
+  "inputs": [
+    "docs/adapter.md",
+    "docs/decision-api.md",
+    "docs/management-api.md"
+  ]
+}

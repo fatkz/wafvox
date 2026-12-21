@@ -1,0 +1,1420 @@
+{
+  "schema": 1,
+  "profile": {
+    "id": "search-adapter-direct-refusals",
+    "title": "Search through the custom decision adapter with labelled refusals",
+    "section": "14.1 item 1 path 3, validation and security refusal mix",
+    "tier": "short",
+    "path": "decision-adapter",
+    "entry": "adapter",
+    "target": {
+      "service": "adapter",
+      "url_env": "ADAPTER_URL",
+      "server_name": "host",
+      "host_header": true,
+      "identity": false
+    },
+    "workload": {
+      "class": "search",
+      "mix": {
+        "normal": 0.8,
+        "security": 0.1,
+        "validation": 0.1
+      },
+      "seed": 20261244,
+      "body_bytes": [
+        0,
+        0
+      ],
+      "oversize_bytes": [
+        0,
+        0
+      ]
+    },
+    "rates": [
+      50,
+      250
+    ],
+    "duration_seconds": 15,
+    "warmup_seconds": 3,
+    "repetitions": 3,
+    "max_in_flight": 512,
+    "deadline_ms": 1000,
+    "sessions": 200,
+    "requires": [
+      "rates",
+      "latency",
+      "generator_cpu",
+      "origin_counter"
+    ],
+    "enforce_overhead_target": false,
+    "stack": {
+      "runnable": true,
+      "basis": "the adapter service listens on adapter:8443 on the edge network; a block decision inside an HTTP 200 answer of the decision service must not reach the shop"
+    }
+  },
+  "profile_digest": "sha256:fa93f9b08ad66ab50399392a97e9e0092002f31302e47c9b81b7169a38748f29",
+  "state": "measured",
+  "rates": [
+    {
+      "rate": 50,
+      "steps": [
+        {
+          "repetition": 1,
+          "started_at": "2026-12-21T10:06:17Z",
+          "finished_at": "2026-12-21T10:06:35Z",
+          "environment": {
+            "timestamp": "2026-12-21T10:06:17Z",
+            "source_version": "0.0.0-dev+027d9f7",
+            "platform": "linux/arm64",
+            "go_version": "go1.27.5",
+            "cpu_model": "arm64 implementer 0x61 part 0x000 variant 0x0",
+            "cores": 8,
+            "gomaxprocs": 8,
+            "memory_bytes": 8307470336,
+            "network": "isolated compose networks of one host (edge, mesh, origin); generator, entries, agents and shop share the machine",
+            "tls": "TLS 1.3, TLS_AES_128_GCM_SHA256",
+            "clients": 512,
+            "sessions": 200,
+            "rule_version": "",
+            "agent_count": 0,
+            "warmup_seconds": 3,
+            "data": "class search, mix normal 0.80 security 0.10 validation 0.10, seed 20261244, 750 unique requests of 750 started, request bytes 26 to 143 (mean 45), methods GET 750, 0 sessions opened, 1.00 requests per iteration, 900.0 requests per connection",
+            "external": {
+              "review_sampling": "off",
+              "live_writes": "unknown"
+            }
+          },
+          "load": {
+            "name": "adapter",
+            "url": "https://adapter:8443",
+            "intended_rps": 50,
+            "started_rps": 50,
+            "completed_rps": 50,
+            "warmup_seconds": 3,
+            "duration_seconds": 15,
+            "max_in_flight": 512,
+            "deadline_ms": 1000,
+            "planned": 750,
+            "started": 750,
+            "completed": 750,
+            "completed_in_window": 750,
+            "dropped_iterations": 0,
+            "deadline_missed": 0,
+            "errors": 0,
+            "timeouts": 0,
+            "unexpected_status": 0,
+            "wrong_allow": 0,
+            "wrong_refusal": 0,
+            "expected_refusals": 163,
+            "in_flight_at_start": 0,
+            "in_flight_at_end": 0,
+            "unfinished": 0,
+            "warmup_started": 150,
+            "warmup_normal_started": 121,
+            "status_counts": {
+              "200": 587,
+              "400": 72,
+              "403": 91
+            },
+            "kinds": {
+              "normal": {
+                "started": 587,
+                "completed": 587,
+                "expected": 587,
+                "unexpected": 0
+              },
+              "security": {
+                "started": 91,
+                "completed": 91,
+                "expected": 91,
+                "unexpected": 0
+              },
+              "validation": {
+                "started": 72,
+                "completed": 72,
+                "expected": 72,
+                "unexpected": 0
+              }
+            },
+            "methods": {
+              "GET": 750
+            },
+            "http_requests": 900,
+            "requests_per_iteration": 1,
+            "connections_opened": 1,
+            "requests_per_connection": 900,
+            "sessions_opened": 0,
+            "requests_with_session": 0,
+            "unique_requests": 750,
+            "bytes_sent": 34118,
+            "bytes_received": 47399,
+            "request_bytes": {
+              "min": 26,
+              "mean": 45.49066666666667,
+              "max": 143
+            },
+            "max_start_lag_ms": 0.437401,
+            "p99_start_lag_ms": 0.012592,
+            "late_starts": 0,
+            "lag_limit_ms": 5,
+            "generator_cpu_seconds": 11.120292999999947,
+            "generator_cpu_utilisation": 0.07721761672274069,
+            "generator_cpu_measured": true,
+            "generator_saturated": false,
+            "saturation_reasons": [],
+            "aborted": false,
+            "abort_reason": "",
+            "latency": {
+              "min_ms": 0.307902,
+              "mean_ms": 1.568273434666667,
+              "p50_ms": 1.312209,
+              "p90_ms": 2.219909,
+              "p95_ms": 2.888644,
+              "p99_ms": 7.294312,
+              "max_ms": 13.462075
+            },
+            "service": {
+              "min_ms": 0.304544,
+              "mean_ms": 1.5657495853333334,
+              "p50_ms": 1.311675,
+              "p90_ms": 2.218682,
+              "p95_ms": 2.887394,
+              "p99_ms": 7.284299,
+              "max_ms": 13.459966
+            },
+            "latency_histogram": {
+              "bounds": [
+                0.000025,
+                0.00005,
+                0.000075,
+                0.0001,
+                0.00015,
+                0.0002,
+                0.00025,
+                0.0003,
+                0.0004,
+                0.0005,
+                0.0006,
+                0.00075,
+                0.001,
+                0.00125,
+                0.0015,
+                0.002,
+                0.0025,
+                0.003,
+                0.004,
+                0.005,
+                0.0075,
+                0.01,
+                0.015,
+                0.025,
+                0.05,
+                0.1,
+                0.25,
+                0.5,
+                1,
+                2.5,
+                5,
+                10
+              ],
+              "counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                9,
+                9,
+                2,
+                10,
+                70,
+                224,
+                145,
+                179,
+                47,
+                19,
+                17,
+                7,
+                7,
+                2,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sum": 1.176205076
+            },
+            "tls": "TLS 1.3, TLS_AES_128_GCM_SHA256"
+          },
+          "origin": {
+            "before": 149550,
+            "after": 150258,
+            "delta": 708,
+            "normal_sent": 708,
+            "refusals_reaching_origin": 0
+          },
+          "agents": null,
+          "agents_note": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+          "resources": {
+            "agent_cpu_seconds": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            },
+            "agent_cpu_seconds_per_1000_requests": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            },
+            "agent_resident_bytes": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            }
+          }
+        },
+        {
+          "repetition": 2,
+          "started_at": "2026-12-21T10:06:36Z",
+          "finished_at": "2026-12-21T10:06:54Z",
+          "environment": {
+            "timestamp": "2026-12-21T10:06:36Z",
+            "source_version": "0.0.0-dev+027d9f7",
+            "platform": "linux/arm64",
+            "go_version": "go1.27.5",
+            "cpu_model": "arm64 implementer 0x61 part 0x000 variant 0x0",
+            "cores": 8,
+            "gomaxprocs": 8,
+            "memory_bytes": 8307470336,
+            "network": "isolated compose networks of one host (edge, mesh, origin); generator, entries, agents and shop share the machine",
+            "tls": "TLS 1.3, TLS_AES_128_GCM_SHA256",
+            "clients": 512,
+            "sessions": 200,
+            "rule_version": "",
+            "agent_count": 0,
+            "warmup_seconds": 3,
+            "data": "class search, mix normal 0.80 security 0.10 validation 0.10, seed 20261244, 750 unique requests of 750 started, request bytes 26 to 143 (mean 45), methods GET 750, 0 sessions opened, 1.00 requests per iteration, 0.0 requests per connection",
+            "external": {
+              "review_sampling": "off",
+              "live_writes": "unknown"
+            }
+          },
+          "load": {
+            "name": "adapter",
+            "url": "https://adapter:8443",
+            "intended_rps": 50,
+            "started_rps": 50,
+            "completed_rps": 50,
+            "warmup_seconds": 3,
+            "duration_seconds": 15,
+            "max_in_flight": 512,
+            "deadline_ms": 1000,
+            "planned": 750,
+            "started": 750,
+            "completed": 750,
+            "completed_in_window": 750,
+            "dropped_iterations": 0,
+            "deadline_missed": 0,
+            "errors": 0,
+            "timeouts": 0,
+            "unexpected_status": 0,
+            "wrong_allow": 0,
+            "wrong_refusal": 0,
+            "expected_refusals": 163,
+            "in_flight_at_start": 0,
+            "in_flight_at_end": 0,
+            "unfinished": 0,
+            "warmup_started": 150,
+            "warmup_normal_started": 121,
+            "status_counts": {
+              "200": 587,
+              "400": 72,
+              "403": 91
+            },
+            "kinds": {
+              "normal": {
+                "started": 587,
+                "completed": 587,
+                "expected": 587,
+                "unexpected": 0
+              },
+              "security": {
+                "started": 91,
+                "completed": 91,
+                "expected": 91,
+                "unexpected": 0
+              },
+              "validation": {
+                "started": 72,
+                "completed": 72,
+                "expected": 72,
+                "unexpected": 0
+              }
+            },
+            "methods": {
+              "GET": 750
+            },
+            "http_requests": 900,
+            "requests_per_iteration": 1,
+            "connections_opened": 0,
+            "requests_per_connection": 0,
+            "sessions_opened": 0,
+            "requests_with_session": 0,
+            "unique_requests": 750,
+            "bytes_sent": 34118,
+            "bytes_received": 47399,
+            "request_bytes": {
+              "min": 26,
+              "mean": 45.49066666666667,
+              "max": 143
+            },
+            "max_start_lag_ms": 0.016798,
+            "p99_start_lag_ms": 0.010883,
+            "late_starts": 0,
+            "lag_limit_ms": 5,
+            "generator_cpu_seconds": 10.960987999999816,
+            "generator_cpu_utilisation": 0.07611403313494969,
+            "generator_cpu_measured": true,
+            "generator_saturated": false,
+            "saturation_reasons": [],
+            "aborted": false,
+            "abort_reason": "",
+            "latency": {
+              "min_ms": 0.269429,
+              "mean_ms": 0.8749337613333328,
+              "p50_ms": 0.714169,
+              "p90_ms": 1.382656,
+              "p95_ms": 1.695344,
+              "p99_ms": 2.983927,
+              "max_ms": 5.532027
+            },
+            "service": {
+              "min_ms": 0.268461,
+              "mean_ms": 0.8731802106666672,
+              "p50_ms": 0.712338,
+              "p90_ms": 1.38226,
+              "p95_ms": 1.693887,
+              "p99_ms": 2.980978,
+              "max_ms": 5.530288
+            },
+            "latency_histogram": {
+              "bounds": [
+                0.000025,
+                0.00005,
+                0.000075,
+                0.0001,
+                0.00015,
+                0.0002,
+                0.00025,
+                0.0003,
+                0.0004,
+                0.0005,
+                0.0006,
+                0.00075,
+                0.001,
+                0.00125,
+                0.0015,
+                0.002,
+                0.0025,
+                0.003,
+                0.004,
+                0.005,
+                0.0075,
+                0.01,
+                0.015,
+                0.025,
+                0.05,
+                0.1,
+                0.25,
+                0.5,
+                1,
+                2.5,
+                5,
+                10
+              ],
+              "counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                10,
+                47,
+                17,
+                123,
+                208,
+                148,
+                88,
+                54,
+                36,
+                8,
+                4,
+                2,
+                3,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sum": 0.656200321
+            },
+            "tls": "TLS 1.3, TLS_AES_128_GCM_SHA256"
+          },
+          "origin": {
+            "before": 150258,
+            "after": 150966,
+            "delta": 708,
+            "normal_sent": 708,
+            "refusals_reaching_origin": 0
+          },
+          "agents": null,
+          "agents_note": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+          "resources": {
+            "agent_cpu_seconds": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            },
+            "agent_cpu_seconds_per_1000_requests": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            },
+            "agent_resident_bytes": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            }
+          }
+        },
+        {
+          "repetition": 3,
+          "started_at": "2026-12-21T10:06:55Z",
+          "finished_at": "2026-12-21T10:07:13Z",
+          "environment": {
+            "timestamp": "2026-12-21T10:06:55Z",
+            "source_version": "0.0.0-dev+027d9f7",
+            "platform": "linux/arm64",
+            "go_version": "go1.27.5",
+            "cpu_model": "arm64 implementer 0x61 part 0x000 variant 0x0",
+            "cores": 8,
+            "gomaxprocs": 8,
+            "memory_bytes": 8307470336,
+            "network": "isolated compose networks of one host (edge, mesh, origin); generator, entries, agents and shop share the machine",
+            "tls": "TLS 1.3, TLS_AES_128_GCM_SHA256",
+            "clients": 512,
+            "sessions": 200,
+            "rule_version": "",
+            "agent_count": 0,
+            "warmup_seconds": 3,
+            "data": "class search, mix normal 0.80 security 0.10 validation 0.10, seed 20261244, 750 unique requests of 750 started, request bytes 26 to 143 (mean 45), methods GET 750, 0 sessions opened, 1.00 requests per iteration, 0.0 requests per connection",
+            "external": {
+              "review_sampling": "off",
+              "live_writes": "unknown"
+            }
+          },
+          "load": {
+            "name": "adapter",
+            "url": "https://adapter:8443",
+            "intended_rps": 50,
+            "started_rps": 50,
+            "completed_rps": 50,
+            "warmup_seconds": 3,
+            "duration_seconds": 15,
+            "max_in_flight": 512,
+            "deadline_ms": 1000,
+            "planned": 750,
+            "started": 750,
+            "completed": 750,
+            "completed_in_window": 750,
+            "dropped_iterations": 0,
+            "deadline_missed": 0,
+            "errors": 0,
+            "timeouts": 0,
+            "unexpected_status": 0,
+            "wrong_allow": 0,
+            "wrong_refusal": 0,
+            "expected_refusals": 163,
+            "in_flight_at_start": 0,
+            "in_flight_at_end": 0,
+            "unfinished": 0,
+            "warmup_started": 150,
+            "warmup_normal_started": 121,
+            "status_counts": {
+              "200": 587,
+              "400": 72,
+              "403": 91
+            },
+            "kinds": {
+              "normal": {
+                "started": 587,
+                "completed": 587,
+                "expected": 587,
+                "unexpected": 0
+              },
+              "security": {
+                "started": 91,
+                "completed": 91,
+                "expected": 91,
+                "unexpected": 0
+              },
+              "validation": {
+                "started": 72,
+                "completed": 72,
+                "expected": 72,
+                "unexpected": 0
+              }
+            },
+            "methods": {
+              "GET": 750
+            },
+            "http_requests": 900,
+            "requests_per_iteration": 1,
+            "connections_opened": 0,
+            "requests_per_connection": 0,
+            "sessions_opened": 0,
+            "requests_with_session": 0,
+            "unique_requests": 750,
+            "bytes_sent": 34118,
+            "bytes_received": 47399,
+            "request_bytes": {
+              "min": 26,
+              "mean": 45.49066666666667,
+              "max": 143
+            },
+            "max_start_lag_ms": 2.112921,
+            "p99_start_lag_ms": 0.014058,
+            "late_starts": 0,
+            "lag_limit_ms": 5,
+            "generator_cpu_seconds": 10.935985999999957,
+            "generator_cpu_utilisation": 0.07594002857186151,
+            "generator_cpu_measured": true,
+            "generator_saturated": false,
+            "saturation_reasons": [],
+            "aborted": false,
+            "abort_reason": "",
+            "latency": {
+              "min_ms": 0.287351,
+              "mean_ms": 1.1718807000000002,
+              "p50_ms": 0.912155,
+              "p90_ms": 1.691498,
+              "p95_ms": 2.735846,
+              "p99_ms": 6.255804,
+              "max_ms": 11.126298
+            },
+            "service": {
+              "min_ms": 0.287085,
+              "mean_ms": 1.1643307386666673,
+              "p50_ms": 0.911672,
+              "p90_ms": 1.687887,
+              "p95_ms": 2.730144,
+              "p99_ms": 6.254668,
+              "max_ms": 11.084659
+            },
+            "latency_histogram": {
+              "bounds": [
+                0.000025,
+                0.00005,
+                0.000075,
+                0.0001,
+                0.00015,
+                0.0002,
+                0.00025,
+                0.0003,
+                0.0004,
+                0.0005,
+                0.0006,
+                0.00075,
+                0.001,
+                0.00125,
+                0.0015,
+                0.002,
+                0.0025,
+                0.003,
+                0.004,
+                0.005,
+                0.0075,
+                0.01,
+                0.015,
+                0.025,
+                0.05,
+                0.1,
+                0.25,
+                0.5,
+                1,
+                2.5,
+                5,
+                10
+              ],
+              "counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                25,
+                17,
+                36,
+                172,
+                171,
+                149,
+                77,
+                45,
+                10,
+                12,
+                12,
+                7,
+                10,
+                4,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sum": 0.878910525
+            },
+            "tls": "TLS 1.3, TLS_AES_128_GCM_SHA256"
+          },
+          "origin": {
+            "before": 150966,
+            "after": 151674,
+            "delta": 708,
+            "normal_sent": 708,
+            "refusals_reaching_origin": 0
+          },
+          "agents": null,
+          "agents_note": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+          "resources": {
+            "agent_cpu_seconds": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            },
+            "agent_cpu_seconds_per_1000_requests": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            },
+            "agent_resident_bytes": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rate": 250,
+      "steps": [
+        {
+          "repetition": 1,
+          "started_at": "2026-12-21T10:07:14Z",
+          "finished_at": "2026-12-21T10:07:32Z",
+          "environment": {
+            "timestamp": "2026-12-21T10:07:14Z",
+            "source_version": "0.0.0-dev+027d9f7",
+            "platform": "linux/arm64",
+            "go_version": "go1.27.5",
+            "cpu_model": "arm64 implementer 0x61 part 0x000 variant 0x0",
+            "cores": 8,
+            "gomaxprocs": 8,
+            "memory_bytes": 8307470336,
+            "network": "isolated compose networks of one host (edge, mesh, origin); generator, entries, agents and shop share the machine",
+            "tls": "TLS 1.3, TLS_AES_128_GCM_SHA256",
+            "clients": 512,
+            "sessions": 200,
+            "rule_version": "",
+            "agent_count": 0,
+            "warmup_seconds": 3,
+            "data": "class search, mix normal 0.80 security 0.10 validation 0.10, seed 20261244, 3750 unique requests of 3750 started, request bytes 25 to 205 (mean 44), methods GET 3750, 0 sessions opened, 1.00 requests per iteration, 0.0 requests per connection",
+            "external": {
+              "review_sampling": "off",
+              "live_writes": "unknown"
+            }
+          },
+          "load": {
+            "name": "adapter",
+            "url": "https://adapter:8443",
+            "intended_rps": 250,
+            "started_rps": 250,
+            "completed_rps": 250,
+            "warmup_seconds": 3,
+            "duration_seconds": 15,
+            "max_in_flight": 512,
+            "deadline_ms": 1000,
+            "planned": 3750,
+            "started": 3750,
+            "completed": 3750,
+            "completed_in_window": 3750,
+            "dropped_iterations": 0,
+            "deadline_missed": 0,
+            "errors": 0,
+            "timeouts": 0,
+            "unexpected_status": 0,
+            "wrong_allow": 0,
+            "wrong_refusal": 0,
+            "expected_refusals": 744,
+            "in_flight_at_start": 0,
+            "in_flight_at_end": 0,
+            "unfinished": 0,
+            "warmup_started": 750,
+            "warmup_normal_started": 594,
+            "status_counts": {
+              "200": 3006,
+              "400": 376,
+              "403": 368
+            },
+            "kinds": {
+              "normal": {
+                "started": 3006,
+                "completed": 3006,
+                "expected": 3006,
+                "unexpected": 0
+              },
+              "security": {
+                "started": 368,
+                "completed": 368,
+                "expected": 368,
+                "unexpected": 0
+              },
+              "validation": {
+                "started": 376,
+                "completed": 376,
+                "expected": 376,
+                "unexpected": 0
+              }
+            },
+            "methods": {
+              "GET": 3750
+            },
+            "http_requests": 4500,
+            "requests_per_iteration": 1,
+            "connections_opened": 0,
+            "requests_per_connection": 0,
+            "sessions_opened": 0,
+            "requests_with_session": 0,
+            "unique_requests": 3750,
+            "bytes_sent": 166841,
+            "bytes_received": 238985,
+            "request_bytes": {
+              "min": 25,
+              "mean": 44.49093333333333,
+              "max": 205
+            },
+            "max_start_lag_ms": 2.764628,
+            "p99_start_lag_ms": 0.015444,
+            "late_starts": 0,
+            "lag_limit_ms": 5,
+            "generator_cpu_seconds": 23.50920300000007,
+            "generator_cpu_utilisation": 0.1631056902580409,
+            "generator_cpu_measured": true,
+            "generator_saturated": false,
+            "saturation_reasons": [],
+            "aborted": false,
+            "abort_reason": "",
+            "latency": {
+              "min_ms": 0.210576,
+              "mean_ms": 1.1837293520000007,
+              "p50_ms": 0.935235,
+              "p90_ms": 1.888327,
+              "p95_ms": 2.650893,
+              "p99_ms": 5.579476,
+              "max_ms": 11.915398
+            },
+            "service": {
+              "min_ms": 0.207834,
+              "mean_ms": 1.179418425333332,
+              "p50_ms": 0.934132,
+              "p90_ms": 1.883055,
+              "p95_ms": 2.645726,
+              "p99_ms": 5.50133,
+              "max_ms": 11.91504
+            },
+            "latency_histogram": {
+              "bounds": [
+                0.000025,
+                0.00005,
+                0.000075,
+                0.0001,
+                0.00015,
+                0.0002,
+                0.00025,
+                0.0003,
+                0.0004,
+                0.0005,
+                0.0006,
+                0.00075,
+                0.001,
+                0.00125,
+                0.0015,
+                0.002,
+                0.0025,
+                0.003,
+                0.004,
+                0.005,
+                0.0075,
+                0.01,
+                0.015,
+                0.025,
+                0.05,
+                0.1,
+                0.25,
+                0.5,
+                1,
+                2.5,
+                5,
+                10
+              ],
+              "counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                24,
+                58,
+                38,
+                15,
+                179,
+                276,
+                1666,
+                609,
+                305,
+                252,
+                117,
+                74,
+                59,
+                29,
+                37,
+                8,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sum": 4.43898507
+            },
+            "tls": "TLS 1.3, TLS_AES_128_GCM_SHA256"
+          },
+          "origin": {
+            "before": 151674,
+            "after": 155274,
+            "delta": 3600,
+            "normal_sent": 3600,
+            "refusals_reaching_origin": 0
+          },
+          "agents": null,
+          "agents_note": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+          "resources": {
+            "agent_cpu_seconds": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            },
+            "agent_cpu_seconds_per_1000_requests": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            },
+            "agent_resident_bytes": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            }
+          }
+        },
+        {
+          "repetition": 2,
+          "started_at": "2026-12-21T10:07:33Z",
+          "finished_at": "2026-12-21T10:07:51Z",
+          "environment": {
+            "timestamp": "2026-12-21T10:07:33Z",
+            "source_version": "0.0.0-dev+027d9f7",
+            "platform": "linux/arm64",
+            "go_version": "go1.27.5",
+            "cpu_model": "arm64 implementer 0x61 part 0x000 variant 0x0",
+            "cores": 8,
+            "gomaxprocs": 8,
+            "memory_bytes": 8307470336,
+            "network": "isolated compose networks of one host (edge, mesh, origin); generator, entries, agents and shop share the machine",
+            "tls": "TLS 1.3, TLS_AES_128_GCM_SHA256",
+            "clients": 512,
+            "sessions": 200,
+            "rule_version": "",
+            "agent_count": 0,
+            "warmup_seconds": 3,
+            "data": "class search, mix normal 0.80 security 0.10 validation 0.10, seed 20261244, 3750 unique requests of 3750 started, request bytes 25 to 205 (mean 44), methods GET 3750, 0 sessions opened, 1.00 requests per iteration, 0.0 requests per connection",
+            "external": {
+              "review_sampling": "off",
+              "live_writes": "unknown"
+            }
+          },
+          "load": {
+            "name": "adapter",
+            "url": "https://adapter:8443",
+            "intended_rps": 250,
+            "started_rps": 250,
+            "completed_rps": 250,
+            "warmup_seconds": 3,
+            "duration_seconds": 15,
+            "max_in_flight": 512,
+            "deadline_ms": 1000,
+            "planned": 3750,
+            "started": 3750,
+            "completed": 3750,
+            "completed_in_window": 3750,
+            "dropped_iterations": 0,
+            "deadline_missed": 0,
+            "errors": 0,
+            "timeouts": 0,
+            "unexpected_status": 0,
+            "wrong_allow": 0,
+            "wrong_refusal": 0,
+            "expected_refusals": 744,
+            "in_flight_at_start": 0,
+            "in_flight_at_end": 0,
+            "unfinished": 0,
+            "warmup_started": 750,
+            "warmup_normal_started": 594,
+            "status_counts": {
+              "200": 3006,
+              "400": 376,
+              "403": 368
+            },
+            "kinds": {
+              "normal": {
+                "started": 3006,
+                "completed": 3006,
+                "expected": 3006,
+                "unexpected": 0
+              },
+              "security": {
+                "started": 368,
+                "completed": 368,
+                "expected": 368,
+                "unexpected": 0
+              },
+              "validation": {
+                "started": 376,
+                "completed": 376,
+                "expected": 376,
+                "unexpected": 0
+              }
+            },
+            "methods": {
+              "GET": 3750
+            },
+            "http_requests": 4500,
+            "requests_per_iteration": 1,
+            "connections_opened": 0,
+            "requests_per_connection": 0,
+            "sessions_opened": 0,
+            "requests_with_session": 0,
+            "unique_requests": 3750,
+            "bytes_sent": 166841,
+            "bytes_received": 238985,
+            "request_bytes": {
+              "min": 25,
+              "mean": 44.49093333333333,
+              "max": 205
+            },
+            "max_start_lag_ms": 2.562992,
+            "p99_start_lag_ms": 0.016528,
+            "late_starts": 0,
+            "lag_limit_ms": 5,
+            "generator_cpu_seconds": 23.670604999999796,
+            "generator_cpu_utilisation": 0.16422734946433198,
+            "generator_cpu_measured": true,
+            "generator_saturated": false,
+            "saturation_reasons": [],
+            "aborted": false,
+            "abort_reason": "",
+            "latency": {
+              "min_ms": 0.21138,
+              "mean_ms": 0.8333824685333338,
+              "p50_ms": 0.618287,
+              "p90_ms": 1.329891,
+              "p95_ms": 1.792806,
+              "p99_ms": 3.990193,
+              "max_ms": 13.992533
+            },
+            "service": {
+              "min_ms": 0.210502,
+              "mean_ms": 0.8293257760000002,
+              "p50_ms": 0.617337,
+              "p90_ms": 1.326843,
+              "p95_ms": 1.768887,
+              "p99_ms": 3.989527,
+              "max_ms": 13.992305
+            },
+            "latency_histogram": {
+              "bounds": [
+                0.000025,
+                0.00005,
+                0.000075,
+                0.0001,
+                0.00015,
+                0.0002,
+                0.00025,
+                0.0003,
+                0.0004,
+                0.0005,
+                0.0006,
+                0.00075,
+                0.001,
+                0.00125,
+                0.0015,
+                0.002,
+                0.0025,
+                0.003,
+                0.004,
+                0.005,
+                0.0075,
+                0.01,
+                0.015,
+                0.025,
+                0.05,
+                0.1,
+                0.25,
+                0.5,
+                1,
+                2.5,
+                5,
+                10
+              ],
+              "counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                55,
+                172,
+                110,
+                184,
+                1169,
+                779,
+                553,
+                302,
+                141,
+                143,
+                46,
+                26,
+                33,
+                13,
+                12,
+                8,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sum": 3.125184257
+            },
+            "tls": "TLS 1.3, TLS_AES_128_GCM_SHA256"
+          },
+          "origin": {
+            "before": 155274,
+            "after": 158874,
+            "delta": 3600,
+            "normal_sent": 3600,
+            "refusals_reaching_origin": 0
+          },
+          "agents": null,
+          "agents_note": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+          "resources": {
+            "agent_cpu_seconds": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            },
+            "agent_cpu_seconds_per_1000_requests": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            },
+            "agent_resident_bytes": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            }
+          }
+        },
+        {
+          "repetition": 3,
+          "started_at": "2026-12-21T10:07:52Z",
+          "finished_at": "2026-12-21T10:08:10Z",
+          "environment": {
+            "timestamp": "2026-12-21T10:07:52Z",
+            "source_version": "0.0.0-dev+027d9f7",
+            "platform": "linux/arm64",
+            "go_version": "go1.27.5",
+            "cpu_model": "arm64 implementer 0x61 part 0x000 variant 0x0",
+            "cores": 8,
+            "gomaxprocs": 8,
+            "memory_bytes": 8307470336,
+            "network": "isolated compose networks of one host (edge, mesh, origin); generator, entries, agents and shop share the machine",
+            "tls": "TLS 1.3, TLS_AES_128_GCM_SHA256",
+            "clients": 512,
+            "sessions": 200,
+            "rule_version": "",
+            "agent_count": 0,
+            "warmup_seconds": 3,
+            "data": "class search, mix normal 0.80 security 0.10 validation 0.10, seed 20261244, 3750 unique requests of 3750 started, request bytes 25 to 205 (mean 44), methods GET 3750, 0 sessions opened, 1.00 requests per iteration, 0.0 requests per connection",
+            "external": {
+              "review_sampling": "off",
+              "live_writes": "unknown"
+            }
+          },
+          "load": {
+            "name": "adapter",
+            "url": "https://adapter:8443",
+            "intended_rps": 250,
+            "started_rps": 250,
+            "completed_rps": 250,
+            "warmup_seconds": 3,
+            "duration_seconds": 15,
+            "max_in_flight": 512,
+            "deadline_ms": 1000,
+            "planned": 3750,
+            "started": 3750,
+            "completed": 3750,
+            "completed_in_window": 3750,
+            "dropped_iterations": 0,
+            "deadline_missed": 0,
+            "errors": 0,
+            "timeouts": 0,
+            "unexpected_status": 0,
+            "wrong_allow": 0,
+            "wrong_refusal": 0,
+            "expected_refusals": 744,
+            "in_flight_at_start": 0,
+            "in_flight_at_end": 0,
+            "unfinished": 0,
+            "warmup_started": 750,
+            "warmup_normal_started": 594,
+            "status_counts": {
+              "200": 3006,
+              "400": 376,
+              "403": 368
+            },
+            "kinds": {
+              "normal": {
+                "started": 3006,
+                "completed": 3006,
+                "expected": 3006,
+                "unexpected": 0
+              },
+              "security": {
+                "started": 368,
+                "completed": 368,
+                "expected": 368,
+                "unexpected": 0
+              },
+              "validation": {
+                "started": 376,
+                "completed": 376,
+                "expected": 376,
+                "unexpected": 0
+              }
+            },
+            "methods": {
+              "GET": 3750
+            },
+            "http_requests": 4500,
+            "requests_per_iteration": 1,
+            "connections_opened": 0,
+            "requests_per_connection": 0,
+            "sessions_opened": 0,
+            "requests_with_session": 0,
+            "unique_requests": 3750,
+            "bytes_sent": 166841,
+            "bytes_received": 238985,
+            "request_bytes": {
+              "min": 25,
+              "mean": 44.49093333333333,
+              "max": 205
+            },
+            "max_start_lag_ms": 2.519642,
+            "p99_start_lag_ms": 0.04029,
+            "late_starts": 0,
+            "lag_limit_ms": 5,
+            "generator_cpu_seconds": 23.64734199999998,
+            "generator_cpu_utilisation": 0.16406604873947617,
+            "generator_cpu_measured": true,
+            "generator_saturated": false,
+            "saturation_reasons": [],
+            "aborted": false,
+            "abort_reason": "",
+            "latency": {
+              "min_ms": 0.21849,
+              "mean_ms": 1.035047534666667,
+              "p50_ms": 0.685082,
+              "p90_ms": 1.699096,
+              "p95_ms": 2.444436,
+              "p99_ms": 5.94953,
+              "max_ms": 47.210247
+            },
+            "service": {
+              "min_ms": 0.21821,
+              "mean_ms": 1.0297576989333355,
+              "p50_ms": 0.684588,
+              "p90_ms": 1.685929,
+              "p95_ms": 2.436517,
+              "p99_ms": 5.9485,
+              "max_ms": 47.209452
+            },
+            "latency_histogram": {
+              "bounds": [
+                0.000025,
+                0.00005,
+                0.000075,
+                0.0001,
+                0.00015,
+                0.0002,
+                0.00025,
+                0.0003,
+                0.0004,
+                0.0005,
+                0.0006,
+                0.00075,
+                0.001,
+                0.00125,
+                0.0015,
+                0.002,
+                0.0025,
+                0.003,
+                0.004,
+                0.005,
+                0.0075,
+                0.01,
+                0.015,
+                0.025,
+                0.05,
+                0.1,
+                0.25,
+                0.5,
+                1,
+                2.5,
+                5,
+                10
+              ],
+              "counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                40,
+                122,
+                130,
+                134,
+                881,
+                809,
+                631,
+                352,
+                181,
+                198,
+                92,
+                51,
+                58,
+                21,
+                26,
+                8,
+                7,
+                4,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sum": 3.881428255
+            },
+            "tls": "TLS 1.3, TLS_AES_128_GCM_SHA256"
+          },
+          "origin": {
+            "before": 158874,
+            "after": 162474,
+            "delta": 3600,
+            "normal_sent": 3600,
+            "refusals_reaching_origin": 0
+          },
+          "agents": null,
+          "agents_note": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+          "resources": {
+            "agent_cpu_seconds": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            },
+            "agent_cpu_seconds_per_1000_requests": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            },
+            "agent_resident_bytes": {
+              "state": "NOT_RUN",
+              "reason": "this path does not pass the gateway of the agents, no agent metrics belong to it",
+              "value": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

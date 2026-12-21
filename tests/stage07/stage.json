@@ -1,0 +1,61 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1200
+    }
+  ],
+  "host": [
+    "tests/stage07/host"
+  ],
+  "go": [
+    {
+      "service": "gotools",
+      "flags": [
+        "-race"
+      ],
+      "packages": [
+        "./internal/policysync",
+        "./internal/nldraft",
+        "./internal/openapi"
+      ]
+    },
+    {
+      "service": "gotools",
+      "packages": [
+        "./internal/engine",
+        "./internal/gateway",
+        "./internal/policy",
+        "./cmd/agent"
+      ]
+    },
+    {
+      "service": "tester",
+      "flags": [
+        "-race"
+      ],
+      "packages": [
+        "./internal/control/policies"
+      ]
+    },
+    {
+      "service": "tester",
+      "packages": [
+        "./tests/stage07"
+      ]
+    }
+  ],
+  "stack": [
+    "control",
+    "agent"
+  ],
+  "inputs": [
+    "docs/policy.md",
+    "deploy/**"
+  ]
+}

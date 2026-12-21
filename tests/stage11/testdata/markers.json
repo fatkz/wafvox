@@ -1,0 +1,11 @@
+{
+  "cookie": "cookie-mark-7f3a91c2d4",
+  "bearer": "bearer-mark-51c0aa9e7b",
+  "client_header": "clienthdr-mark-88d2e4f6a1",
+  "email": "carol.private@example.org",
+  "second_email": "dave.hidden@example.net",
+  "number": "5551234567890",
+  "name": "Zebulon Quartzfield",
+  "file": "PIXELMARK-3c9e-private-bytes",
+  "order_note": "ordernote-mark-2b7d55e0c3"
+}

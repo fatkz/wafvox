@@ -1,0 +1,55 @@
+{
+  "id": "json-nginx-inline-validation",
+  "title": "Small JSON orders through NGINX with validation and size refusals",
+  "section": "14.1 item 2 small JSON class, validation refusal mix",
+  "tier": "short",
+  "path": "agent-inline",
+  "entry": "nginx",
+  "target": {
+    "service": "nginx",
+    "url_env": "NGINX_URL",
+    "server_name": "host",
+    "host_header": true,
+    "identity": false
+  },
+  "workload": {
+    "class": "json",
+    "mix": {
+      "normal": 0.8,
+      "validation": 0.2
+    },
+    "seed": 20261224,
+    "body_bytes": [
+      1024,
+      4096
+    ],
+    "oversize_bytes": [
+      4097,
+      16384
+    ]
+  },
+  "rates": [
+    50,
+    250
+  ],
+  "duration_seconds": 15,
+  "warmup_seconds": 3,
+  "repetitions": 3,
+  "max_in_flight": 512,
+  "deadline_ms": 1000,
+  "sessions": 200,
+  "requires": [
+    "rates",
+    "latency",
+    "generator_cpu",
+    "origin_counter",
+    "agent_overhead",
+    "agent_cpu",
+    "agent_memory"
+  ],
+  "enforce_overhead_target": false,
+  "stack": {
+    "runnable": true,
+    "basis": "deploy/nginx/conf.d/waf.conf routes shop.example.com to the agent pool (agent and agent2 on the mesh network) and the tester container reaches nginx:8443 on the edge network; bodies from 4,097 to 16,384 bytes are sent as labelled refusals and must receive 413"
+  }
+}

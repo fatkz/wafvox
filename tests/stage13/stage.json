@@ -1,0 +1,45 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1800
+    }
+  ],
+  "host": [
+    "tests/stage13/host"
+  ],
+  "go": [
+    {
+      "name": "end-to-end",
+      "service": "tester",
+      "flags": [
+        "-timeout",
+        "20m"
+      ],
+      "timeout": 1800,
+      "packages": [
+        "./tests/stage13"
+      ]
+    }
+  ],
+  "after": [
+    "tests/stage13/after"
+  ],
+  "stack": [
+    "control"
+  ],
+  "inputs": [
+    "cmd/**",
+    "internal/**",
+    "migrations/**",
+    "deploy/**",
+    "docs/**",
+    "LICENSE",
+    "README.md"
+  ]
+}

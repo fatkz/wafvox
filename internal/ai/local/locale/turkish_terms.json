@@ -1,0 +1,15 @@
+{
+  "range_joiners": ["ile"],
+  "maximum": ["en fazla", "en çok"],
+  "minimum": ["en az"],
+  "vague": ["kısa", "uzun", "makul", "bazı", "uygun"],
+  "body": ["gövde"],
+  "header": ["başlık"],
+  "path": ["yol parametresi"],
+  "required": ["zorunlu"],
+  "not_required": ["zorunlu değil"],
+  "multi": ["çoklu", "birden fazla"],
+  "integer": ["tam sayı", "tamsayı"],
+  "number": ["ondalık", "sayı"],
+  "boolean": ["mantıksal"]
+}

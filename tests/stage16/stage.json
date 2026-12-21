@@ -1,0 +1,78 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1800
+    }
+  ],
+  "host": [
+    "tests/stage16/host"
+  ],
+  "go": [
+    {
+      "name": "generator",
+      "service": "gotools",
+      "flags": [
+        "-race"
+      ],
+      "timeout": 1500,
+      "packages": [
+        "./cmd/loadgen/...",
+        "./internal/telemetry"
+      ]
+    },
+    {
+      "name": "reader",
+      "service": "gotools",
+      "timeout": 1500,
+      "packages": [
+        "./tools/perf/...",
+        "./tests/stage16"
+      ]
+    },
+    {
+      "name": "short-profiles",
+      "service": "tester",
+      "flags": [
+        "-timeout",
+        "25m"
+      ],
+      "timeout": 1800,
+      "before": [
+        [
+          "sh",
+          "-c",
+          "CONTROL_ALERT_INTERVAL=1m sh scripts/compose.sh up -d --no-deps --wait --quiet-pull control"
+        ]
+      ],
+      "after": [
+        [
+          "sh",
+          "scripts/compose.sh",
+          "up",
+          "-d",
+          "--no-deps",
+          "--wait",
+          "--quiet-pull",
+          "control"
+        ]
+      ],
+      "packages": [
+        "./tests/stage16/stack"
+      ]
+    }
+  ],
+  "inputs": [
+    "cmd/**",
+    "internal/**",
+    "tools/perf/**",
+    "benchmarks/**",
+    "deploy/**",
+    "docs/performance.md"
+  ]
+}

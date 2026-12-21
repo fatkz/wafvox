@@ -1,0 +1,7 @@
+{
+  "language": "en",
+  "sentence": "q is required. ",
+  "field_template": "%s is required. ",
+  "enum_template": "sort values: %s",
+  "response_template": "The response may only contain %s."
+}

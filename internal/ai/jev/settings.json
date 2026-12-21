@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-12-18",
+  "sources": {
+    "index": "https://docs.typesafe.ai/llms.txt",
+    "api": "https://docs.typesafe.ai/api/system-one",
+    "models": "https://docs.typesafe.ai/models",
+    "errors": "https://docs.typesafe.ai/api/errors",
+    "noul": "https://docs.typesafe.ai/primitives/noul",
+    "retries": "https://docs.typesafe.ai/sdk/python/api/retries",
+    "exceptions": "https://docs.typesafe.ai/sdk/python/api/exceptions"
+  },
+  "models": {
+    "jev-1.16.0": {
+      "per_request_context_tokens": 64000,
+      "per_question_context_tokens": 32000,
+      "local_requests_per_minute": 300,
+      "local_input_tokens_per_minute": 1000000,
+      "prices": [
+        {
+          "name": "introductory",
+          "from": "2026-12-16T00:00:00Z",
+          "until": "2027-01-01T00:00:00Z",
+          "input_usd_per_mtok": "0.021",
+          "output_usd_per_mtok": "0"
+        },
+        {
+          "name": "standard",
+          "from": "2027-01-01T00:00:00Z",
+          "input_usd_per_mtok": "0.042",
+          "output_usd_per_mtok": "0"
+        }
+      ]
+    }
+  }
+}

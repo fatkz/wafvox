@@ -1,0 +1,692 @@
+{
+  "language": "tr",
+  "detect_letters": "çğıöşüÇĞİÖŞÜ",
+  "case_map": [
+    [
+      "I",
+      "ı"
+    ],
+    [
+      "İ",
+      "i"
+    ]
+  ],
+  "normalize": [
+    [
+      "ğ",
+      "ğ"
+    ],
+    [
+      "ş",
+      "ş"
+    ],
+    [
+      "ç",
+      "ç"
+    ],
+    [
+      "ö",
+      "ö"
+    ],
+    [
+      "ü",
+      "ü"
+    ],
+    [
+      "i̇",
+      "i"
+    ],
+    [
+      "â",
+      "a"
+    ],
+    [
+      "â",
+      "a"
+    ],
+    [
+      "î",
+      "i"
+    ],
+    [
+      "û",
+      "u"
+    ]
+  ],
+  "number_suffixes": [
+    "den",
+    "dan",
+    "ten",
+    "tan"
+  ],
+  "apostrophe_suffixes": [
+    "*"
+  ],
+  "thousands_separator": ".",
+  "number_words": {
+    "0": "sıfır",
+    "1": "bir",
+    "2": "iki",
+    "3": "üç",
+    "4": "dört",
+    "5": "beş",
+    "6": "altı",
+    "7": "yedi",
+    "8": "sekiz",
+    "9": "dokuz",
+    "10": "on",
+    "20": "yirmi",
+    "30": "otuz",
+    "40": "kırk",
+    "50": "elli",
+    "60": "altmış",
+    "70": "yetmiş",
+    "80": "seksen",
+    "90": "doksan",
+    "100": "yüz",
+    "1000": "bin"
+  },
+  "soft_words": [
+    "tekrar",
+    "yer",
+    "alt",
+    "json",
+    "istek",
+    "yol",
+    "url",
+    "adres",
+    "sorgu"
+  ],
+  "function_words": [
+    "zorunlu",
+    "zorunludur",
+    "gerekli",
+    "gereklidir",
+    "opsiyonel",
+    "olsun",
+    "olabilir",
+    "olamaz",
+    "karakter",
+    "karakteri",
+    "metin",
+    "kabul",
+    "izin",
+    "sadece",
+    "ama",
+    "fakat",
+    "ancak",
+    "kez",
+    "veya",
+    "ile",
+    "ve",
+    "tek",
+    "rakam",
+    "harf",
+    "parametre",
+    "parametresi",
+    "tam"
+  ],
+  "stopwords": [],
+  "suffixes": {
+    "locative": [
+      "de",
+      "da",
+      "te",
+      "ta"
+    ]
+  },
+  "purpose": {
+    "endings": [
+      "ılır",
+      "ilir",
+      "ulur",
+      "ülür",
+      "nır",
+      "nir",
+      "nur",
+      "nür"
+    ],
+    "blocked_stems": [
+      "engel",
+      "yakala",
+      "koru",
+      "güven",
+      "şüphe",
+      "saldır",
+      "enjeksiyon",
+      "zararlı",
+      "tehdit",
+      "filtre",
+      "temizle",
+      "blok",
+      "yasak",
+      "redde",
+      "izin",
+      "doğrula",
+      "denetle",
+      "kısıtla",
+      "sınırla",
+      "kontrol",
+      "önle",
+      "durdur",
+      "hızlı",
+      "yavaş",
+      "performans"
+    ]
+  },
+  "sets": {
+    "only": [
+      "sadece|yalnızca|yalnız"
+    ],
+    "connectors": [
+      "ve|ama|fakat|ancak"
+    ],
+    "list_joiners": [
+      "ve"
+    ],
+    "soft_joiners": [
+      "ile|ila"
+    ],
+    "fill_back": [
+      "olsun|olmalı|olmalıdır|olacak|olacaktır|olsunlar"
+    ],
+    "fill_forward": [
+      "ayrıca|hem|ise|için|bu|alan|alanı|alanın|alanının|alanları|parametre|parametresi|parametresinin|parametreleri|değeri|değerinin|uzunluğu|türü|tipi|de|da"
+    ],
+    "purpose_neutral": [
+      "ve|ile|için|bu|bir|her|veya|da|de|ya|en|çok|hem|ayrıca|ama"
+    ],
+    "purpose_heads": [
+      "amaç|amacı|açıklama|tanım|özet"
+    ],
+    "required_word": [
+      "zorunlu|zorunludur|gerekli|gereklidir|şart|şarttır|mecburi|mecburidir"
+    ],
+    "required_phrase": [
+      "zorunlu|zorunludur|gerekli|gereklidir|şart|şarttır|mecburi|mecburidir",
+      "boş bırakılamaz|geçilemez"
+    ],
+    "negation": [
+      "değil|değildir|olmasın|olmamalı|olmamalıdır"
+    ],
+    "optional_phrase": [
+      "isteğe bağlı|bağlıdır",
+      "opsiyonel|opsiyoneldir|seçimlik|seçimliktir",
+      "boş bırakılabilir|geçilebilir"
+    ],
+    "single_phrase": [
+      "tek değerli|değerlidir|değer|sefer|seferde|kez|kere|defa",
+      "bir kez|kere|defa",
+      "en fazla|çok bir kez|kere|defa",
+      "tekrarlanamaz|tekrarlanmaz|tekil|tekildir",
+      "tekrar edemez|etmez"
+    ],
+    "multi_phrase": [
+      "çok değerli|değerlidir",
+      "birden fazla|çok",
+      "birden fazla|çok kez|kere|defa|değer|değerli",
+      "tekrarlanabilir|tekrarlanabilirdir|çoklu|çokludur",
+      "tekrar edebilir",
+      "çoklu değer|değerli"
+    ],
+    "send_follow": [
+      "gönderilebilir|gönderilir|gönderilsin|verilebilir|verilir|yazılabilir|bulunabilir|gelebilir|kullanılabilir|geçebilir|alabilir|alır|taşıyabilir|içerebilir",
+      "yer alabilir|alır",
+      "değer alabilir|alır|taşıyabilir|içerebilir"
+    ],
+    "article": [
+      "bir"
+    ],
+    "type_tail": [
+      "türünde|türündedir|tipinde|tipindedir|değer|değerdir|değeridir"
+    ],
+    "integer_word": [
+      "tam sayı|sayıdır|sayısı|sayısıdır",
+      "tamsayı|tamsayıdır|integer|int"
+    ],
+    "number_word": [
+      "sayı|sayıdır|sayısal|sayısaldır|ondalık|ondalıktır|ondalıklı|ondalıklıdır|number",
+      "ondalık|ondalıklı sayı|sayıdır"
+    ],
+    "string_word": [
+      "metin|metindir|metinsel|metinseldir|yazı|yazıdır|string"
+    ],
+    "boolean_word": [
+      "mantıksal|mantıksaldır|boolean|bool|evet-hayır|evet/hayır|doğru-yanlış|doğru/yanlış",
+      "mantıksal değer|değerdir"
+    ],
+    "min_prefix": [
+      "en az|düşük",
+      "asgari|minimum"
+    ],
+    "max_prefix": [
+      "en fazla|çok|yüksek",
+      "azami|maksimum|maximum"
+    ],
+    "char": [
+      "karakter|karakterdir|karakterli|karakterlidir|karakterlik|harf|harfli|harftir"
+    ],
+    "char_acc": [
+      "karakteri|karakterini|harfi"
+    ],
+    "char_abl": [
+      "karakterden|harften"
+    ],
+    "char_dat": [
+      "karaktere|harfe"
+    ],
+    "between": [
+      "arası|arasında|arasındadır|arasıdır"
+    ],
+    "range_word": [
+      "aralığında|aralığındadır|aralıkta|aralıktadır"
+    ],
+    "length_tail": [
+      "uzunluğunda|uzunluğundadır|uzunlukta|uzunluktadır|arası|arasında|arasındadır|aralığında|aralığındadır"
+    ],
+    "len_follow": [
+      "kabul et|edilir|edilsin|eder",
+      "olabilir|içerebilir|girilebilir|yazılabilir",
+      "izin ver|verilir|verilsin"
+    ],
+    "range_follow": [
+      "olabilir|alabilir",
+      "değer alabilir|alır",
+      "kabul et|edilir|edilsin"
+    ],
+    "exceed_neg": [
+      "geçmesin|geçemez|geçmemeli|geçmemelidir|aşmasın|aşamaz|aşmamalı|aşmamalıdır"
+    ],
+    "below_neg": [],
+    "cannot": [
+      "olamaz|olmasın|olmamalı|olmamalıdır"
+    ],
+    "long": [
+      "uzun|fazla|büyük|çok"
+    ],
+    "short": [
+      "kısa|az|küçük"
+    ],
+    "small": [
+      "küçük|az|düşük|aşağı"
+    ],
+    "big": [
+      "büyük|fazla|yüksek|çok"
+    ],
+    "until": [
+      "kadar"
+    ],
+    "exact": [
+      "tam"
+    ],
+    "accept": [],
+    "enum_end": [
+      "olabilir|olmalı|olmalıdır|olsun|alabilir|seçilebilir",
+      "değerlerini alabilir|alır",
+      "değerlerinden biri",
+      "değerlerinden biri olabilir|olmalı|olmalıdır|olsun",
+      "kabul edilir|edilsin|et",
+      "değerleri|değerlerini kabul edilir|edilsin|et"
+    ],
+    "enum_head": [
+      "değerleri|değerler|seçenekler|seçenekleri",
+      "izinli|geçerli|olası değerler|değerleri",
+      "alabileceği değerler",
+      "şu değerleri alabilir"
+    ],
+    "digit_word": [
+      "rakam|rakamlar|rakamdan|rakamlardan|rakamları"
+    ],
+    "digit_abl": [
+      "rakamdan|rakamlardan"
+    ],
+    "consist": [
+      "oluşsun|oluşur|oluşmalı|oluşmalıdır"
+    ],
+    "digit_follow": [
+      "olabilir|içersin|içerebilir|içermeli|içermelidir|oluşsun|oluşur|oluşmalı|oluşmalıdır|girilebilir|yazılabilir",
+      "kabul et|edilir|edilsin",
+      "izin ver|verilir|verilsin"
+    ],
+    "deny_html": [
+      "html",
+      "html etiketi|etiketini|etiketine|etiketleri|etiketlerini|etiketlerine|etiket|etiketler|kodu|kodunu|kodları|kodlarını|içeriği|içeriğini"
+    ],
+    "deny_control": [
+      "kontrol|denetim karakteri|karakterini|karakterine|karakterleri|karakterlerini|karakterlerine|karakter|karakterler"
+    ],
+    "deny_verb": [
+      "kabul etme|etmesin|edilmez|edilmesin|edilmemeli|edilmemelidir",
+      "içermesin|içeremez|içermemeli|içermemelidir|barındırmasın|barındıramaz|olmasın|olamaz|bulunmasın|bulunamaz|yasak|yasaktır|yasakla|yasaklansın|reddet|reddedilsin|reddedilir|engelle|engellensin|engellenir|geçmesin|geçemez|taşımasın|taşıyamaz",
+      "izin verme|verilmez|verilmesin|yok",
+      "yasak olsun"
+    ],
+    "deny_tail": [],
+    "class_noun": [
+      "işareti|işaretine|işaretini|işaretleri|işaretlerine|işaretlerini|karakter|karaktere|karakteri|karakterine|karakterini|karakterler|karakterlere|karakterleri|karakterlerine|karakterlerini|harf|harfe|harfi|harfine|harfini|harfler|harflere|harfleri|harflerine|harflerini"
+    ],
+    "class_article": [],
+    "class_sep": [
+      ", ve",
+      ",",
+      "ve"
+    ],
+    "allow_verb": [
+      "izin ver|verilir|verilsin|verilmeli|var",
+      "kabul et|edilir|edilsin|eder",
+      "serbest|serbesttir",
+      "serbest olsun|bırak|bırakılsın",
+      "içerebilir|kullanılabilir|geçebilir|bulunabilir|olabilir|yazılabilir|girilebilir"
+    ],
+    "allow_tail": [],
+    "response_ctx": [
+      "yanıtta|sonuçta|cevapta|çıktıda|dönüşte|yanıtında|sonucunda|response",
+      "yanıt|cevap gövdesinde|içinde",
+      "dönen yanıtta|sonuçta|cevapta"
+    ],
+    "response_head": [
+      "yanıt|cevap|response alanları"
+    ],
+    "array_word": [
+      "dizisindeki|dizisinde|listesindeki|listesinde|dizisinin|listesinin"
+    ],
+    "each": [
+      "her",
+      "her bir"
+    ],
+    "response_verb": [
+      "bulunabilir|bulunur|bulunsun|bulunmalı|bulunmalıdır|olabilir|olsun|olmalı|döner|dönsün|dönebilir|dönmeli|döndürülür|döndürülsün|gönderilir|gönderilsin|gösterilir|gösterilsin",
+      "yer alabilir|alır|alsın|almalı"
+    ],
+    "item_stop": [
+      "bulunabilir|bulunur|bulunsun|bulunmalı|bulunmalıdır|olabilir|olsun|olmalı|döner|dönsün|dönebilir|dönmeli|döndürülür|döndürülsün|gönderilir|gönderilsin|gösterilir|gösterilsin",
+      "yer alabilir|alır|alsın|almalı"
+    ],
+    "value_sep": [
+      ", ve|veya",
+      ", ya da",
+      ",",
+      "ve|veya",
+      "ya da"
+    ],
+    "item_sep": [
+      ", ve|veya",
+      ", ya da",
+      ",",
+      "ve|veya",
+      "ya da",
+      "ile|ila"
+    ],
+    "object_sep": [
+      ", ve|veya",
+      ", ya da",
+      ",",
+      "ve|veya",
+      "ya da"
+    ],
+    "route_join": [
+      "adresi|adresinde|adresine|adresidir|rotası|rotasında|isteği|isteğinde|isteğiyle|yolu|yolunda|endpoint|endpointi|endpointinde|ile|için",
+      "uç noktası|noktasında|noktasıdır|noktasına"
+    ],
+    "body_place": [
+      "gövdede|gövdedeki|gövdesinde|gövdesindeki|body",
+      "json|istek gövdesinde|gövdesindeki|body",
+      "json istek gövdesinde|gövdesindeki",
+      "gövde içinde|içindeki|alanı|alanları"
+    ],
+    "path_place": [
+      "yolda|yoldaki|path",
+      "yol|path içinde|içindeki|parametresi|parametreleri",
+      "url|adres yolunda|yolundaki"
+    ],
+    "query_place": [
+      "sorguda|sorgudaki|query",
+      "sorgu|query içinde|içindeki|parametresi|parametreleri|dizgisinde|string"
+    ],
+    "single_lead": [],
+    "multi_lead": [],
+    "bare_number": [],
+    "response_may": [],
+    "response_contain": []
+  },
+  "patterns": {
+    "response_fields": [
+      "@response_head : <items> @response_verb?",
+      "@response_ctx? <array> @array_word @each <any~locative> @only <items> @response_verb",
+      "@response_ctx? <array> @array_word @only <items> @response_verb",
+      "@response_ctx @only <items> @response_verb"
+    ],
+    "pattern_digits": [
+      "@only @digit_word @digit_follow?",
+      "@digit_abl @consist"
+    ],
+    "single": [
+      "@only? @single_phrase @send_follow?"
+    ],
+    "multi": [
+      "@multi_phrase @send_follow?"
+    ],
+    "enum": [
+      "@only <values> @enum_end",
+      "@enum_head : <values> @enum_end?",
+      "@enum_head <values> @enum_end"
+    ],
+    "deny": [
+      "<objects> @deny_verb"
+    ],
+    "length": [
+      "@only? <min> -|ile|ila <max> @between? @char @length_tail? @len_follow?",
+      "@only? <min> ve <max> @between @char @length_tail? @len_follow?",
+      "@only? <min> ve <max> @char @length_tail @len_follow?",
+      "@only? <max> @char_acc @exceed_neg @length_tail? @len_follow?",
+      "@only? <max> @char_abl @long @cannot @length_tail? @len_follow?",
+      "@only? <min> @char_abl @short @cannot @length_tail? @len_follow?",
+      "@only? <max> @char_dat @until @length_tail? @len_follow?",
+      "@only? @min_prefix <min> ,|ve? @max_prefix <max> @char @length_tail? @len_follow?",
+      "@only? @min_prefix <min> @char @length_tail? @len_follow?",
+      "@only? @max_prefix <max> @char @length_tail? @len_follow?",
+      "@only? @exact <exact> @char @length_tail? @len_follow?"
+    ],
+    "range": [
+      "@only? <min> -|ile|ila|ve <max> @between @range_follow?",
+      "@only? <min> -|ile|ila|ve <max> @range_word @range_follow?",
+      "@only? <min> @small @cannot @range_follow?",
+      "@only? <max> @big @cannot @range_follow?",
+      "@only? <max> @exceed_neg @range_follow?",
+      "@only? @min_prefix <min> ,|ve? @max_prefix <max> @range_follow?",
+      "@only? @min_prefix <min> @range_follow?",
+      "@only? @max_prefix <max> @range_follow?"
+    ],
+    "required": [
+      "@required_phrase"
+    ],
+    "optional": [
+      "@required_word @negation",
+      "@optional_phrase"
+    ],
+    "type_integer": [
+      "@article? @integer_word @type_tail?"
+    ],
+    "type_number": [
+      "@article? @number_word @type_tail?"
+    ],
+    "type_string": [
+      "@article? @string_word @type_tail?"
+    ],
+    "type_boolean": [
+      "@article? @boolean_word @type_tail?"
+    ],
+    "allow_chars": [
+      "<classes> @allow_verb"
+    ],
+    "location_body": [
+      "@body_place"
+    ],
+    "location_path": [
+      "@path_place"
+    ],
+    "location_query": [
+      "@query_place"
+    ]
+  },
+  "classes": {
+    "turkish": {
+      "label": "Türkçe harf",
+      "phrases": [
+        "türkçe|türkçeye|türkçeyi"
+      ]
+    },
+    "quote": {
+      "label": "tırnak",
+      "phrases": [
+        "tırnak|tırnağa|tırnağı|tırnaklar|tırnaklara|tırnakları|apostrof|apostrofa|kesme",
+        "tek|çift tırnak|tırnağa|tırnağı|tırnaklar|tırnaklara|tırnakları"
+      ]
+    },
+    "plus": {
+      "label": "artı",
+      "phrases": [
+        "artı|artıya|artıyı"
+      ]
+    },
+    "space": {
+      "label": "boşluk",
+      "phrases": [
+        "boşluk|boşluğa|boşluğu|boşluklar|boşluklara"
+      ]
+    },
+    "hyphen": {
+      "label": "tire",
+      "phrases": [
+        "tire|tireye|tireyi"
+      ]
+    },
+    "dot": {
+      "label": "nokta",
+      "phrases": [
+        "nokta|noktaya|noktayı"
+      ]
+    },
+    "comma": {
+      "label": "virgül",
+      "phrases": [
+        "virgül|virgüle|virgülü"
+      ]
+    },
+    "underscore": {
+      "label": "alt çizgi",
+      "phrases": [
+        "alt çizgi|çizgiye|çizgiyi"
+      ]
+    },
+    "letter": {
+      "label": "harf",
+      "phrases": [
+        "harf|harfe|harfi|harfler|harflere|harfleri",
+        "büyük|küçük harf|harfe|harfi|harfler|harflere|harfleri"
+      ]
+    },
+    "digit": {
+      "label": "rakam",
+      "phrases": [
+        "rakam|rakama|rakamı|rakamlar|rakamlara|rakamları"
+      ]
+    }
+  },
+  "type_names": {
+    "string": "metin",
+    "integer": "tam sayı",
+    "number": "sayı",
+    "boolean": "mantıksal"
+  },
+  "location_names": {
+    "query": "sorgu parametresi",
+    "path": "yol parametresi",
+    "body": "gövde alanı",
+    "blocked": "tanımsız"
+  },
+  "messages": {
+    "quote": "«%s»",
+    "input_too_long": "Metin en fazla %d bayt olabilir; hiçbir şey yorumlanmadı.",
+    "invalid_utf8": "Metin geçerli UTF-8 değil; hiçbir şey yorumlanmadı.",
+    "foreign_words": "Bu ifade başka bir dilden kelimeler içeriyor; tek dilde yazın. Bu ifadeden kural çıkarılmadı.",
+    "decimal_bound": "Ondalık veya çok büyük sayı sınır olarak kullanılamaz; bu ifadeden kural çıkarılmadı.",
+    "unknown_with_hint": "Anlaşılmayan ifade: %s. Alan adıysa ters tırnak içinde yazın.",
+    "unknown_plain": "Anlaşılmayan ifade: %s. Bu ifadeden kural çıkarılmadı.",
+    "no_constraint": "Bu ifadede uygulanabilir bir kısıt bulunamadı.",
+    "adjacent_names": "Art arda yazılan kelimelerden hangisinin alan adı olduğu belirsiz; alan adını ters tırnak içinde yazın.",
+    "new_name_unseparated": "%s yeni bir alan adıysa önceki kısıttan virgül veya \"ve\" ile ayırın ya da ters tırnak içinde yazın.",
+    "location_without_constraint": "Konum ifadesinden sonra kısıt yazılmamış; bu ifadeden kural çıkarılmadı.",
+    "name_without_constraint": "Alan adından sonra kısıt yazılmamış; bu ifadeden kural çıkarılmadı.",
+    "location_set": "Bundan sonra adı geçen yeni alanlar %s olarak eklenir.",
+    "no_target": "Bu kısıtın hangi alana ait olduğu belirtilmemiş; alan adını yazın (örnek: `q` zorunlu olsun).",
+    "need_text": "%s alanı %s türünde; metin kısıtı uygulanamaz.",
+    "need_number": "%s alanı %s türünde; sayı aralığı uygulanamaz.",
+    "enum_not_integer": "%s alanının izinli değerleri tam sayı değil; sayı aralığı uygulanamaz.",
+    "type_fixed": "%s alanı daha önce %s olarak tanımlandı; ilk tanım korundu.",
+    "type_has_text": "%s alanı metin kısıtı taşıyor; %s türüne çevrilemez.",
+    "type_has_range": "%s alanı sayı aralığı taşıyor; %s türüne çevrilemez.",
+    "type_has_enum": "%s alanı izinli değer listesi taşıyor; mantıksal türe çevrilemez.",
+    "type_enum_mismatch": "%s alanının izinli değerleri %s değil; tür değiştirilmedi.",
+    "bound_fixed": "%s için %s daha önce %d olarak verildi; ilk değer korundu.",
+    "bound_min_length": "en az uzunluk",
+    "bound_max_length": "en fazla uzunluk",
+    "bound_minimum": "alt sınır",
+    "bound_maximum": "üst sınır",
+    "path_not_optional": "%s yol parametresidir; isteğe bağlı olamaz.",
+    "required_fixed": "%s daha önce %s olarak tanımlandı; ilk tanım korundu.",
+    "word_required": "zorunlu",
+    "word_optional": "isteğe bağlı",
+    "word_single": "tek değerli",
+    "word_multi": "çok değerli",
+    "path_not_multi": "%s yol parametresidir; çok değerli olamaz.",
+    "body_not_multi": "%s JSON gövde alanıdır; çok değerli olamaz.",
+    "cardinality_fixed": "%s daha önce %s olarak tanımlandı; ilk tanım korundu.",
+    "length_inverted": "%s için en az uzunluk %d, en fazla uzunluk %d olamaz; sınır eklenmedi.",
+    "range_inverted": "%s için alt sınır %d, üst sınır %d olamaz; sınır eklenmedi.",
+    "inferred_integer": "Tür belirtilmediği için tam sayı kabul edildi.",
+    "enum_boolean": "%s mantıksal değerdir; izinli değer listesi taşıyamaz.",
+    "enum_type_mismatch": "%s alanı %s türünde; %q değeri bu türe uymuyor.",
+    "enum_fixed": "%s için izinli değerler daha önce verildi; ilk liste korundu.",
+    "allow_digits_only": "%s yalnızca rakam kabul ediyor; %s serbest bırakılamaz.",
+    "digits_allowed_conflict": "%s için %s daha önce serbest bırakıldı; yalnızca rakam kuralı eklenmedi.",
+    "span_exact": "tam %d",
+    "span_between": "%d–%d",
+    "span_min": "en az %d",
+    "span_max": "en fazla %d",
+    "done_required": "%s zorunlu olarak işaretlendi.",
+    "done_optional": "%s isteğe bağlı olarak işaretlendi.",
+    "done_single": "%s tek değerli kabul edilir.",
+    "done_multi": "%s birden fazla değer alabilir.",
+    "done_type": "%s türü %s olarak ayarlandı.",
+    "done_length": "%s uzunluğu %s karakter olarak sınırlandı.",
+    "done_range": "%s değeri %s olarak sınırlandı.",
+    "done_enum": "%s yalnızca şu değerleri alabilir: %s.",
+    "done_deny_html": "%s içinde HTML etiketi reddedilir.",
+    "done_deny_control": "%s içinde kontrol karakteri reddedilir.",
+    "done_allow_chars": "%s için %s serbest; bunları reddeden desen veya yasak eklenmedi.",
+    "done_pattern_digits": "%s yalnızca rakamlardan oluşabilir.",
+    "inverted": "Aralık ters yazılmış: %d, %d değerinden büyük.",
+    "length_limit": "Uzunluk sınırı 0 ile %d karakter arasında olmalıdır.",
+    "enum_too_many": "İzinli değer listesi en fazla %d değer taşıyabilir.",
+    "enum_value_invalid": "İzinli değer çok uzun veya kontrol karakteri içeriyor.",
+    "blocked_location": "Önceki konum ifadesi uygulanamadığı için %s alanı oluşturulmadı.",
+    "path_missing": "Yol şablonunda {%s} yok; yol parametresi oluşturulmadı.",
+    "query_limit": "En fazla %d sorgu parametresi tanımlanabilir; %s eklenmedi.",
+    "body_limit": "En fazla %d gövde alanı tanımlanabilir; %s eklenmedi.",
+    "already_located": "%s zaten %s olarak tanımlı; konumu değiştirilmedi.",
+    "path_invalid": "Yol şablonu geçersiz; /urunler/{id} biçiminde, sorgu ve boş parça içermeyen bir yol yazın.",
+    "route_set": "Yöntem %s, yol %s olarak ayarlandı.",
+    "route_fixed": "Yöntem ve yol daha önce %s %s olarak verildi; ilk tanım korundu.",
+    "response_invalid": "Yanıt alanı adı geçersiz: %q.",
+    "response_limit": "Yanıt alan listesi en fazla %d alan taşıyabilir.",
+    "response_known": "Bu yanıt alanları zaten listede.",
+    "response_added": "Yanıtta izin verilen alanlara eklendi: %s.",
+    "purpose_fixed": "Amaç daha önce yazıldı; ilk amaç korundu.",
+    "purpose_invalid": "Amaç metni en fazla %d karakter olabilir ve kontrol karakteri içeremez.",
+    "purpose_set": "Uç noktanın amacı olarak kaydedildi; kural üretmez.",
+    "body_needs_method": "Gövde alanı tanımlamak için metinde gövde taşıyabilen bir yöntem ve yol yazılmalıdır (örnek: POST /siparisler).",
+    "body_method_forbidden": "%s isteği gövde taşıyamaz; gövde alanı tanımlanmadı.",
+    "path_needs_template": "Yol parametresi için {ad} içeren bir yol şablonu yazılmalıdır (örnek: GET /urunler/{id})."
+  }
+}

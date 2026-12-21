@@ -1,0 +1,7 @@
+{
+  "language": "tr",
+  "sentence": "q zorunlu. ",
+  "field_template": "%s zorunlu. ",
+  "enum_template": "sort değerleri: %s",
+  "response_template": "Yanıtta sadece %s bulunabilir."
+}

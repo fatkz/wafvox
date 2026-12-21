@@ -1,0 +1,245 @@
+{{- if .Values.controlPlane.enabled }}
+{{- $ctx := dict "root" $ "name" "control" }}
+{{- $c := .Values.controlPlane }}
+{{- $name := include "wafvox.component" $ctx }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  replicas: {{ $c.replicas }}
+  revisionHistoryLimit: {{ $c.revisionHistoryLimit }}
+  selector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      {{- include "wafvox.podMeta" (dict "ctx" $ctx "settings" $c) | nindent 6 }}
+    spec:
+      serviceAccountName: {{ $name }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: {{ $c.terminationGracePeriodSeconds }}
+      securityContext:
+        {{- include "wafvox.podSecurity" (dict "uid" 65532 "gid" 65532) | nindent 8 }}
+      {{- include "wafvox.scheduling" (dict "root" $ "settings" $c) | nindent 6 }}
+      containers:
+        - name: control
+          image: {{ include "wafvox.image" $c.image }}
+          imagePullPolicy: {{ $c.image.pullPolicy }}
+          args:
+            - serve
+          env:
+            - name: PRODUCT_NAME
+              value: {{ .Values.productName | quote }}
+            - name: HEALTH_LISTEN
+              value: ":8081"
+            - name: PGHOST
+              value: {{ include "wafvox.postgresHost" $ | quote }}
+            - name: PGDATABASE
+              value: {{ .Values.postgres.external.database | quote }}
+            - name: CONTROL_PUBLIC_URL
+              value: {{ $c.publicUrl | quote }}
+            - name: CONTROL_LINK_URL
+              value: {{ first $c.allowedOrigins | quote }}
+            - name: CONTROL_ALLOWED_ORIGINS
+              value: {{ join "," $c.allowedOrigins | quote }}
+            {{- with $c.trustedProxies }}
+            - name: CONTROL_TRUSTED_PROXIES
+              value: {{ join "," . | quote }}
+            {{- end }}
+            - name: CONTROL_CANARY_AGENTS
+              value: {{ $c.canaryAgents | quote }}
+            - name: CONTROL_AGENT_RETENTION
+              value: {{ $c.agentRetention | quote }}
+            {{- if .Values.clickhouse.enabled }}
+            - name: CONTROL_CLICKHOUSE_URL
+              value: {{ .Values.clickhouse.external.url | quote }}
+            - name: CONTROL_CLICKHOUSE_DATABASE
+              value: {{ .Values.clickhouse.external.database | quote }}
+            {{- end }}
+            {{- with $c.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          ports:
+            - name: api
+              containerPort: 8443
+              protocol: TCP
+            - name: agents
+              containerPort: 8444
+              protocol: TCP
+            - name: health
+              containerPort: 8081
+              protocol: TCP
+          {{- include "wafvox.probes" (dict "probes" $c.probes "port" "health" "scheme" "HTTP" "startPath" "/healthz" "readyPath" "/readyz" "livePath" "/healthz") | nindent 10 }}
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 5
+          resources:
+            {{- toYaml $c.resources | nindent 12 }}
+          securityContext:
+            {{- include "wafvox.containerSecurity" $ | nindent 12 }}
+          volumeMounts:
+            - name: secrets
+              mountPath: /run/secrets/waf
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: secrets
+          projected:
+            defaultMode: 288
+            sources:
+              - secret:
+                  name: {{ include "wafvox.secretName" (dict "root" $ "value" $c.secrets.tls "suffix" "control-tls") }}
+                  items:
+                    - key: tls.crt
+                      path: tls.crt
+                    - key: tls.key
+                      path: tls.key
+              - secret:
+                  name: {{ include "wafvox.secretName" (dict "root" $ "value" $c.secrets.material "suffix" "control") }}
+                  items:
+                    - key: app_password
+                      path: app_password
+                    - key: policy_signing.key
+                      path: policy_signing.key
+                    - key: mfa.key
+                      path: mfa.key
+                    - key: agent_ca.crt
+                      path: agent_ca.crt
+                    - key: agent_ca.key
+                      path: agent_ca.key
+              {{- if .Values.clickhouse.enabled }}
+              - secret:
+                  name: {{ include "wafvox.secretName" (dict "root" $ "value" .Values.clickhouse.secrets.credentials "suffix" "clickhouse") }}
+                  items:
+                    - key: clickhouse_password
+                      path: clickhouse_password
+              {{- end }}
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+  {{- with $c.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ $c.service.type }}
+  selector:
+    {{- include "wafvox.selector" $ctx | nindent 4 }}
+  ports:
+    - name: api
+      port: {{ $c.service.port }}
+      targetPort: api
+      protocol: TCP
+    - name: agents
+      port: {{ $c.service.agentPort }}
+      targetPort: agents
+      protocol: TCP
+{{- if and $c.podDisruptionBudget.enabled (gt (int $c.replicas) 1) }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  maxUnavailable: {{ $c.podDisruptionBudget.maxUnavailable }}
+  selector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+{{- end }}
+{{- if $c.ingress.enabled }}
+---
+{{ include "wafvox.ingress" (dict "ctx" $ctx "ingress" $c.ingress "service" $name "portName" "api") }}
+{{- end }}
+{{- if ne .Values.migrations.mode "none" }}
+{{- $mctx := dict "root" $ "name" "migrate" }}
+{{- $m := .Values.migrations }}
+{{- $hook := eq $m.mode "hook" }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "wafvox.component" $mctx }}{{ if not $hook }}-{{ .Release.Revision }}{{ end }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $mctx | nindent 4 }}
+  {{- if $hook }}
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "0"
+    helm.sh/hook-delete-policy: before-hook-creation
+  {{- end }}
+spec:
+  backoffLimit: {{ $m.backoffLimit }}
+  activeDeadlineSeconds: {{ $m.activeDeadlineSeconds }}
+  ttlSecondsAfterFinished: {{ $m.ttlSecondsAfterFinished }}
+  template:
+    metadata:
+      labels:
+        {{- include "wafvox.selector" $mctx | nindent 8 }}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ include "wafvox.component" $mctx }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        {{- include "wafvox.podSecurity" (dict "uid" 65532 "gid" 65532) | nindent 8 }}
+      {{- include "wafvox.scheduling" (dict "root" $ "settings" $c) | nindent 6 }}
+      containers:
+        - name: migrate
+          image: {{ include "wafvox.image" $c.image }}
+          imagePullPolicy: {{ $c.image.pullPolicy }}
+          args:
+            - migrate
+          env:
+            - name: PGHOST
+              value: {{ include "wafvox.postgresHost" $ | quote }}
+            - name: PGDATABASE
+              value: {{ .Values.postgres.external.database | quote }}
+            - name: PGSUPERUSER
+              value: {{ .Values.postgres.external.superuser | quote }}
+          resources:
+            {{- toYaml $m.resources | nindent 12 }}
+          securityContext:
+            {{- include "wafvox.containerSecurity" $ | nindent 12 }}
+          volumeMounts:
+            - name: secrets
+              mountPath: /run/secrets/waf
+              readOnly: true
+      volumes:
+        - name: secrets
+          secret:
+            secretName: {{ include "wafvox.secretName" (dict "root" $ "value" $m.existingSecret "suffix" "migrate") }}
+            defaultMode: 288
+            items:
+              - key: superuser_password
+                path: superuser_password
+              - key: owner_password
+                path: owner_password
+              - key: app_password
+                path: app_password
+{{- end }}
+{{- end }}

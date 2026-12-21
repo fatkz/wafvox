@@ -1,0 +1,136 @@
+{{- if .Values.web.enabled }}
+{{- $ctx := dict "root" $ "name" "web" }}
+{{- $w := .Values.web }}
+{{- $name := include "wafvox.component" $ctx }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  replicas: {{ $w.replicas }}
+  revisionHistoryLimit: {{ $w.revisionHistoryLimit }}
+  selector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      {{- include "wafvox.podMeta" (dict "ctx" $ctx "settings" $w) | nindent 6 }}
+    spec:
+      serviceAccountName: {{ $name }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: {{ $w.terminationGracePeriodSeconds }}
+      securityContext:
+        {{- include "wafvox.podSecurity" (dict "uid" 65532 "gid" 65532) | nindent 8 }}
+      {{- include "wafvox.scheduling" (dict "root" $ "settings" $w) | nindent 6 }}
+      containers:
+        - name: web
+          image: {{ include "wafvox.image" $w.image }}
+          imagePullPolicy: {{ $w.image.pullPolicy }}
+          args:
+            - serve
+          env:
+            - name: PRODUCT_NAME
+              value: {{ .Values.productName | quote }}
+            - name: PORT
+              value: "8443"
+            - name: CONTROL_INTERNAL_URL
+              value: {{ include "wafvox.controlApiUrl" $ | quote }}
+            - name: NODE_EXTRA_CA_CERTS
+              value: /run/secrets/waf/ca.crt
+            - name: TLS_CERT_FILE
+              value: /run/secrets/waf/tls.crt
+            - name: TLS_KEY_FILE
+              value: /run/secrets/waf/tls.key
+            {{- with $w.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          ports:
+            - name: https
+              containerPort: 8443
+              protocol: TCP
+          {{- include "wafvox.probes" (dict "probes" $w.probes "port" "https" "scheme" "HTTPS" "startPath" "/login" "readyPath" "/login" "livePath" "/login") | nindent 10 }}
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 5
+          resources:
+            {{- toYaml $w.resources | nindent 12 }}
+          securityContext:
+            {{- include "wafvox.containerSecurity" $ | nindent 12 }}
+          volumeMounts:
+            - name: secrets
+              mountPath: /run/secrets/waf
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            - name: cache
+              mountPath: /app/.next/cache
+      volumes:
+        - name: secrets
+          secret:
+            secretName: {{ include "wafvox.secretName" (dict "root" $ "value" $w.secrets.tls "suffix" "web") }}
+            defaultMode: 288
+            items:
+              - key: tls.crt
+                path: tls.crt
+              - key: tls.key
+                path: tls.key
+              - key: ca.crt
+                path: ca.crt
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 64Mi
+        - name: cache
+          emptyDir:
+            sizeLimit: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+  {{- with $w.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ $w.service.type }}
+  selector:
+    {{- include "wafvox.selector" $ctx | nindent 4 }}
+  ports:
+    - name: https
+      port: {{ $w.service.port }}
+      targetPort: https
+      protocol: TCP
+{{- if and $w.podDisruptionBudget.enabled (gt (int $w.replicas) 1) }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wafvox.labels" $ctx | nindent 4 }}
+spec:
+  maxUnavailable: {{ $w.podDisruptionBudget.maxUnavailable }}
+  selector:
+    matchLabels:
+      {{- include "wafvox.selector" $ctx | nindent 6 }}
+{{- end }}
+{{- if $w.ingress.enabled }}
+---
+{{ include "wafvox.ingress" (dict "ctx" $ctx "ingress" $w.ingress "service" $name "portName" "https") }}
+{{- end }}
+{{- end }}

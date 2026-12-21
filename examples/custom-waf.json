@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "connector": "custom_rest",
+  "name": "Custom WAF / test",
+  "base_url": "https://waf.example.invalid",
+  "mode": "dry_run",
+  "auth": {"type": "bearer", "secret_ref": "agent://secret/custom-waf-demo"},
+  "scope": {"environment": "test", "host": "shop.example.com", "method": "GET", "path": "/search"},
+  "timeout_ms": 2000,
+  "max_attempts": 3,
+  "max_ttl_seconds": 600,
+  "follow_redirects": false,
+  "operations": {
+    "ban": {
+      "method": "POST",
+      "path": "/api/v1/restrictions",
+      "headers": {"Idempotency-Key": "{operation_id}"},
+      "body": {"address": "{ip}", "host": "{host}", "method": "{method}", "path": "{path}", "ttl_seconds": "{remaining_seconds}", "expires_at": "{expires_at}", "reason_code": "{reason_code}", "external_id": "{action_id}"},
+      "accept": [201, 202],
+      "remote_id_pointer": "/data/id"
+    },
+    "status": {
+      "method": "GET",
+      "path": "/api/v1/restrictions/{remote_id}",
+      "accept": [200],
+      "state_pointer": "/data/state",
+      "active": ["active"],
+      "removed": ["revoked", "expired"]
+    },
+    "unban": {
+      "method": "DELETE",
+      "path": "/api/v1/restrictions/{remote_id}",
+      "headers": {"Idempotency-Key": "{operation_id}"},
+      "accept": [200, 202, 204]
+    }
+  }
+}

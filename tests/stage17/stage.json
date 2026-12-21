@@ -1,0 +1,48 @@
+{
+  "setup": [
+    {
+      "name": "setup",
+      "argv": [
+        "sh",
+        "scripts/stack.sh",
+        "up"
+      ],
+      "timeout": 1800
+    }
+  ],
+  "host": [
+    "tests/stage17/host"
+  ],
+  "go": [
+    {
+      "name": "end-to-end",
+      "service": "tester",
+      "flags": [
+        "-timeout",
+        "25m"
+      ],
+      "timeout": 1800,
+      "packages": [
+        "./tests/stage17"
+      ]
+    }
+  ],
+  "junit": [
+    {
+      "prefix": "panel",
+      "argv": [
+        "sh",
+        "tests/stage17/panel.sh"
+      ],
+      "report": "reports/junit/stage-17-panel.xml",
+      "timeout": 3600
+    }
+  ],
+  "after": [
+    "tests/stage17/drill",
+    "tests/stage17/after"
+  ],
+  "inputs": [
+    "**"
+  ]
+}

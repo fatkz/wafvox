@@ -1,0 +1,94 @@
+{
+  "mode": "dry_run",
+  "network_requests": 0,
+  "note": "Ordering example. Removal applies only once the last reason is gone. Provider responses are not simulated. Identifiers are illustrative.",
+  "custom": [
+    {
+      "operation": "ban",
+      "method": "POST",
+      "url": "https://waf.example.invalid/api/v1/restrictions",
+      "headers": {
+        "Authorization": "Bearer [REDACTED]",
+        "Idempotency-Key": "act_demo_000001-ban",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "address": "192.0.2.25",
+        "host": "shop.example.com",
+        "method": "GET",
+        "path": "/search",
+        "ttl_seconds": 600,
+        "expires_at": "2026-12-17T18:10:00Z",
+        "reason_code": "REPEATED_VERIFIED_HIGH",
+        "external_id": "act_demo_000001"
+      }
+    },
+    {
+      "operation": "status",
+      "method": "GET",
+      "url": "https://waf.example.invalid/api/v1/restrictions/example-9472",
+      "headers": {
+        "Authorization": "Bearer [REDACTED]"
+      }
+    },
+    {
+      "operation": "unban",
+      "method": "DELETE",
+      "url": "https://waf.example.invalid/api/v1/restrictions/example-9472",
+      "headers": {
+        "Authorization": "Bearer [REDACTED]",
+        "Idempotency-Key": "act_demo_000001-unban"
+      }
+    },
+    {
+      "operation": "status",
+      "method": "GET",
+      "url": "https://waf.example.invalid/api/v1/restrictions/example-9472",
+      "headers": {
+        "Authorization": "Bearer [REDACTED]"
+      }
+    }
+  ],
+  "cloudflare": [
+    {
+      "method": "GET",
+      "url": "https://api.cloudflare.com/client/v4/accounts/{account_id}/rules/lists/{list_id}/items?search=192.0.2.25"
+    },
+    {
+      "method": "POST",
+      "url": "https://api.cloudflare.com/client/v4/accounts/{account_id}/rules/lists/{list_id}/items",
+      "body": [
+        {
+          "ip": "192.0.2.25"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://api.cloudflare.com/client/v4/accounts/{account_id}/rules/lists/bulk_operations/{operation_id}"
+    },
+    {
+      "method": "GET",
+      "url": "https://api.cloudflare.com/client/v4/accounts/{account_id}/rules/lists/{list_id}/items?search=192.0.2.25"
+    },
+    {
+      "method": "DELETE",
+      "url": "https://api.cloudflare.com/client/v4/accounts/{account_id}/rules/lists/{list_id}/items",
+      "body": {
+        "items": [
+          {
+            "id": "{owned_item_id}"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://api.cloudflare.com/client/v4/accounts/{account_id}/rules/lists/bulk_operations/{operation_id}"
+    },
+    {
+      "method": "GET",
+      "url": "https://api.cloudflare.com/client/v4/accounts/{account_id}/rules/lists/{list_id}/items?search=192.0.2.25"
+    }
+  ]
+}

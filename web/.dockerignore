@@ -1,0 +1,10 @@
+node_modules
+.next
+cache
+e2e
+test-results
+playwright-report
+playwright.config.ts
+tsconfig.tsbuildinfo
+Dockerfile
+.dockerignore
